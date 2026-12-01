@@ -1,0 +1,1160 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>İlahiyat Cep Kitabı</title>
+<meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="theme-color" content="#1b2a24">
+<link rel="manifest" href="manifest.json"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-180.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800&family=Figtree:wght@400;500;600;700&family=Amiri:wght@400;700&display=swap" rel="stylesheet">
+<style>
+
+/*
+VOICE: Arkadaşça bir ders anlatıcısı; net, enerjik, sıkmayan.
+IDEA: Bordo ciltli bir hukuk cep kitabı; her ünite bir bölüm, sayfa kenarında fosforlu kalem işaretleri.
+PICTURE: Her ünitenin başında konuyu tek bakışta özetleyen büyük şema (kural ağacı, normlar piramidi, zaman çizgisi, mahkeme merdiveni).
+COLOUR and TYPE: Bordo #7a1f2b ana alan, mürekkep mavisi #2f5d8a destek, safran #e8a317 vurgu (fosforlu kalem); Archivo başlık, Figtree metin.
+LAYOUT: Telefonda tek sütun; üstte ünite sekmeleri, altta içerik kartları, şemalar tam genişlik.
+*/
+:root{color-scheme:light dark;
+--bg:light-dark(#fbfaf8,#141113);--ink:light-dark(#1d1a1c,#f1ece9);--mut:light-dark(#5f585c,#b6adb1);
+--card:light-dark(#ffffff,#1f1a1d);--line:light-dark(#e6e0dc,#3a3135);
+--bord:#7a1f2b;--bord2:light-dark(#f6e7e9,#3a1a20);--blue:light-dark(#2f5d8a,#8db7e3);--blue2:light-dark(#e8f0f8,#18283a);
+--saf:#e8a317;--saf2:light-dark(#fff3d6,#3a2e12);--grn2:light-dark(#e6f4ea,#173022);--grn:light-dark(#1d7a3e,#7fd19c);
+--red:light-dark(#b3261e,#ff8a80);--pur2:light-dark(#efe8f8,#2b2238);--pur:light-dark(#5b3a8c,#c4a8f0)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:120px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 Figtree,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Archivo,Figtree,sans-serif;line-height:1.1;text-wrap:balance;margin:0}
+b,strong{font-weight:700}
+mark{background:linear-gradient(transparent 45%,color-mix(in srgb,var(--saf) 55%,transparent) 45%);color:inherit;padding:0 2px}
+.wrap{max-width:760px;margin:0 auto;padding:0 16px}
+/* üst bant */
+header.top{background:var(--bord);color:#fff;position:sticky;top:0;z-index:5;box-shadow:0 2px 10px rgba(0,0,0,.18)}
+.toprow{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 16px 6px;max-width:760px;margin:0 auto}
+.toprow h1{font-size:19px;font-weight:800;letter-spacing:.2px}
+.toprow .prog{font-size:13px;opacity:.9;white-space:nowrap}
+nav.tabs{display:flex;gap:6px;overflow-x:auto;padding:6px 16px 10px;max-width:760px;margin:0 auto;scrollbar-width:none}
+nav.tabs::-webkit-scrollbar{display:none}
+nav.tabs a{flex:none;color:#fff;text-decoration:none;font-weight:600;font-size:14.5px;padding:9px 14px;border-radius:999px;background:rgba(255,255,255,.12);min-height:40px;display:flex;align-items:center;gap:6px}
+nav.tabs a.on{background:#fff;color:var(--bord)}
+nav.tabs a .ok{width:8px;height:8px;border-radius:50%;background:var(--saf);display:none}
+nav.tabs a.done .ok{display:inline-block}
+/* görünümler */
+.view{display:none;padding-bottom:60px}.view.on{display:block}
+.hero{background:var(--bord);color:#fff;padding:22px 0 26px}
+.hero .k{font-size:14px;opacity:.85;font-weight:600}
+.hero h2{font-size:clamp(28px,7vw,40px);margin:6px 0 10px;font-weight:800}
+.hero p{margin:0;opacity:.92;max-width:60ch}
+.sec{margin:26px 0 0}
+.sec>h3{font-size:21px;margin-bottom:10px;color:var(--bord)}
+:root[data-theme=dark] .sec>h3{color:#f0a3ae}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .sec>h3{color:#f0a3ae}}
+p{margin:0 0 10px}
+ul.l{margin:0 0 10px;padding-left:20px}ul.l li{margin:3px 0}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 15px;margin:12px 0}
+.box{border-radius:14px;padding:13px 15px;margin:12px 0;break-inside:avoid}
+.box .tag{display:inline-block;font-size:12.5px;font-weight:700;padding:3px 9px;border-radius:999px;margin-bottom:6px}
+.box p:last-child,.box ul:last-child{margin-bottom:0}
+.krit{background:var(--bord2)}.krit .tag{background:var(--bord);color:#fff}
+.ipu{background:var(--saf2)}.ipu .tag{background:var(--saf);color:#1d1a1c}
+.orn{background:var(--blue2)}.orn .tag{background:var(--blue);color:#fff}
+:root .orn .tag{color:light-dark(#fff,#0f1a26)}
+.dik{background:var(--pur2)}.dik .tag{background:var(--pur);color:light-dark(#fff,#1a1226)}
+/* şemalar */
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+@media(max-width:420px){.grid3{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.tile{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:11px 12px}
+.tile h4{margin:0 0 4px;font:700 16px Archivo,sans-serif}
+.tile small{color:var(--mut);display:block;line-height:1.4;font-size:14px}
+.pill{display:inline-block;font-size:12.5px;font-weight:700;border-radius:999px;padding:2px 8px;margin-top:6px}
+.man{background:var(--blue2);color:var(--blue)}.mad{background:var(--bord);color:#fff}
+.tile.big{grid-column:1/-1;border:2px solid var(--bord)}
+.flow{display:flex;flex-direction:column;gap:0}
+.step{display:grid;grid-template-columns:38px 1fr;gap:10px;align-items:start;position:relative;padding-bottom:12px}
+.step:not(:last-child)::after{content:"";position:absolute;left:18px;top:38px;bottom:0;width:2px;background:var(--line)}
+.dot{width:38px;height:38px;border-radius:50%;background:var(--bord);color:#fff;display:flex;align-items:center;justify-content:center;font:800 15px Archivo,sans-serif}
+.step b{display:block}
+.step span{color:var(--mut);font-size:15px}
+.dot.y{background:var(--saf);color:#1d1a1c}.dot.b{background:var(--blue);color:#fff}
+.pyr{display:flex;flex-direction:column;align-items:center;gap:5px;margin:8px 0}
+.pyr div{background:var(--bord);color:#fff;text-align:center;border-radius:8px;padding:9px 6px;font-weight:700;font-size:15px}
+.pyr small{display:block;font-weight:500;opacity:.88;font-size:12.5px}
+.tree{border:2px solid var(--bord);border-radius:14px;padding:12px;text-align:center}
+.tree .root{font:800 17px Archivo,sans-serif;color:var(--bord)}
+.kids{display:grid;gap:8px;margin-top:10px}
+.ladder{display:flex;flex-direction:column;gap:6px}
+.rung{border-radius:12px;padding:11px 13px;color:#fff}
+.rung b{display:block;font-size:16px}.rung span{font-size:14px;opacity:.92}
+.r3{background:#4a121a}.r2{background:#7a1f2b}.r1{background:#a3404d}
+.i3{background:#1d3c5c}.i2{background:#2f5d8a}.i1{background:#4f7fae}
+.arrow{text-align:center;color:var(--mut);font-size:13px;font-weight:600}
+.big-n{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.big-n div{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px;text-align:center}
+.big-n b{display:block;font:800 clamp(30px,9vw,42px)/1 Archivo,sans-serif;color:var(--bord)}
+:root .big-n b{color:var(--bord)}
+.big-n span{font-size:14px;color:var(--mut)}
+.tl{border-left:3px solid var(--bord);margin-left:8px;padding-left:16px}
+.tl div{position:relative;margin-bottom:12px}
+.tl div::before{content:"";position:absolute;left:-24px;top:5px;width:13px;height:13px;border-radius:50%;background:var(--saf);border:2px solid var(--bord)}
+.tl b{font-family:Archivo,sans-serif;color:var(--bord)}
+:root .tl b{color:var(--bord)}
+.vs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0;border:1px solid var(--line);border-radius:12px;overflow:hidden;margin:12px 0}
+.vs>div{padding:11px 12px;background:var(--card)}
+.vs>div+div{border-left:1px solid var(--line)}
+.vs h4{margin:0 0 4px;font:700 15.5px Archivo,sans-serif}
+.vs small{font-size:14px;color:var(--mut);display:block;line-height:1.45}
+.vs .hd{grid-column:1/-1;background:var(--bord);color:#fff;font-weight:700;font-size:14px;padding:7px 12px;border-left:0!important}
+/* kartlar */
+.flips{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.flip{perspective:800px;min-height:120px;cursor:pointer;border:0;background:none;padding:0;font:inherit;color:inherit;text-align:center}
+.flip .in{position:relative;width:100%;height:100%;min-height:120px;transition:transform .45s;transform-style:preserve-3d}
+.flip.on .in{transform:rotateY(180deg)}
+.flip .f,.flip .b{position:absolute;inset:0;backface-visibility:hidden;border-radius:12px;display:flex;align-items:center;justify-content:center;padding:10px;font-size:15px;line-height:1.35}
+.flip .f{background:var(--bord);color:#fff;font-weight:700;font-family:Archivo,sans-serif;font-size:16px}
+.flip .b{background:var(--saf2);border:1px solid var(--saf);transform:rotateY(180deg)}
+.flip:focus-visible{outline:3px solid var(--saf);outline-offset:3px;border-radius:12px}
+@media (prefers-reduced-motion:reduce){.flip .in{transition:none}}
+/* tablo */
+table{width:100%;border-collapse:collapse;font-size:15px}
+th,td{text-align:left;padding:8px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+th{background:var(--bord);color:#fff;font-weight:700}
+.cmp{margin:14px 0;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--card)}
+.cmp h4{margin:0;padding:10px 13px;background:var(--bord2);font:700 16px Archivo,sans-serif}
+.cmp .g{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+.cmp .g div{padding:10px 13px;font-size:15px}
+.cmp .g div+div{border-left:1px solid var(--line)}
+.cmp .g b{display:block;color:var(--blue);margin-bottom:2px}
+.cmp .k{padding:8px 13px;font-size:14px;background:var(--saf2);border-top:1px solid var(--line)}
+/* test */
+.filt{display:flex;flex-wrap:wrap;gap:6px;margin:14px 0}
+.filt button,.btn{font:600 15px Figtree,sans-serif;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:9px 14px;min-height:44px;cursor:pointer}
+.filt button.on{background:var(--bord);color:#fff;border-color:var(--bord)}
+.q{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;margin:12px 0}
+.q .n{font-size:13px;color:var(--mut);font-weight:600}
+.q h4{margin:4px 0 10px;font:600 16.5px/1.4 Figtree,sans-serif}
+.opt{display:block;width:100%;text-align:left;font:500 15.5px/1.35 Figtree,sans-serif;background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:11px 12px;margin:6px 0;min-height:44px;cursor:pointer}
+.opt:focus-visible,.btn:focus-visible,.filt button:focus-visible,nav.tabs a:focus-visible{outline:3px solid var(--saf);outline-offset:2px}
+.opt.dogru{background:var(--grn2);border-color:var(--grn);font-weight:700}
+.opt.yanlis{background:var(--bord2);border-color:var(--red);text-decoration:line-through}
+.exp{display:none;margin-top:8px;font-size:15px;padding:10px 12px;border-radius:10px;background:var(--saf2)}
+.q.done .exp{display:block}
+.score{position:sticky;bottom:12px;background:var(--ink);color:var(--bg);border-radius:999px;padding:10px 16px;font-weight:700;display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:16px}
+.score button{background:var(--saf);color:#1d1a1c;border:0;border-radius:999px;padding:8px 14px;font:700 14px Figtree,sans-serif;min-height:40px;cursor:pointer}
+.donebtn{display:flex;justify-content:center;margin:28px 0 0}
+.donebtn button{background:var(--bord);color:#fff;border:0;border-radius:999px;padding:13px 22px;font:700 16px Figtree,sans-serif;min-height:48px;cursor:pointer}
+.donebtn button.ok{background:var(--grn);color:#fff}
+.legend{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0}
+.legend span{font-size:13px;font-weight:700;padding:4px 10px;border-radius:999px}
+.home .unit{display:block;text-decoration:none;color:inherit;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 15px;margin:10px 0}
+.home .unit b{font:800 18px Archivo,sans-serif;display:block}
+.home .unit span{color:var(--mut);font-size:15px}
+.home .unit.done{border-color:var(--grn)}
+.home .unit .st{float:right;font-size:13px;font-weight:700;color:var(--grn);display:none}
+.home .unit.done .st{display:inline}
+.foot{color:var(--mut);font-size:13px;text-align:center;margin-top:30px}
+
+.step span b{display:inline}
+
+body{--hl:#9fd8bd}
+body[data-c=in]{--bord:#1f6b4f;--bord2:light-dark(#e4f3ec,#14301f);--hl:#8fd8b5}
+body[data-c=ib]{--bord:#145c7a;--bord2:light-dark(#e2f0f6,#11293a);--hl:#8cc9e6}
+body[data-c=ah]{--bord:#7a2e5c;--bord2:light-dark(#f6e6ef,#35172a);--hl:#e6a6cb}
+body[data-c=ta]{--bord:#8a4b14;--bord2:light-dark(#f7ecdf,#36230f);--hl:#efbd8a}
+body[data-c=ha]{--bord:#2c3e8c;--bord2:light-dark(#e7eaf8,#1a2147);--hl:#a9b7f2}
+body[data-c=ar]{--bord:#9c2a2a;--bord2:light-dark(#f8e5e5,#3a1616);--hl:#f2a3a3}
+body[data-c=home]{--bord:#1b2a24;--bord2:light-dark(#e9efec,#1f2a26)}
+.sec>h3,.tl b,.big-n b{color:var(--bord)}
+:root[data-theme=dark] .sec>h3,:root[data-theme=dark] .tl b,:root[data-theme=dark] .big-n b{color:var(--hl)!important}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .sec>h3,:root:not([data-theme=light]) .tl b,:root:not([data-theme=light]) .big-n b{color:var(--hl)!important}}
+header.top{padding-top:env(safe-area-inset-top)}
+.back{color:#fff;text-decoration:none;font-weight:700;font-size:14px;opacity:.9;white-space:nowrap;min-height:40px;display:flex;align-items:center}
+nav.tabs:empty{display:none}
+.courses{display:grid;gap:12px;margin:16px 0;grid-template-columns:repeat(auto-fill,minmax(300px,1fr))}
+.course{display:block;text-decoration:none;color:#fff;border-radius:18px;padding:16px 16px 14px;position:relative;overflow:hidden}
+.course .day{font-size:13px;font-weight:700;opacity:.9}
+.course b{display:block;font:800 21px/1.15 Archivo,sans-serif;margin:4px 0 2px}
+.course .code{font-size:13px;opacity:.85}
+.course .bar{height:8px;border-radius:99px;background:rgba(255,255,255,.25);margin-top:12px;overflow:hidden}
+.course .bar i{display:block;height:100%;background:#fff;border-radius:99px;width:0;transition:width .4s}
+.course .pc{font-size:13px;font-weight:600;margin-top:6px;opacity:.95}
+.course::after{content:"";position:absolute;right:-30px;top:-30px;width:120px;height:120px;border-radius:50%;background:rgba(255,255,255,.08)}
+.plan{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:4px 14px;margin:14px 0}
+.plan div{display:grid;grid-template-columns:110px 1fr;gap:10px;padding:10px 0;border-bottom:1px solid var(--line);font-size:15px}
+.plan div:last-child{border-bottom:0}
+.plan b{font-family:Archivo,sans-serif}
+.home-hero{background:#1b2a24;color:#fff;padding:22px 0 24px}
+.home-hero h2{font-size:clamp(28px,7vw,40px);margin:6px 0 8px;font-weight:800}
+.home-hero p{margin:0;opacity:.9}
+.dots{display:flex;gap:6px;margin-top:14px}.dots span{width:34px;height:6px;border-radius:9px}
+.cik{background:var(--grn2)}.cik .tag{background:var(--grn);color:#fff}
+:root .cik .tag{color:light-dark(#fff,#0d2416)}
+.ar{font-family:Amiri,'Noto Naskh Arabic','Geeza Pro',serif;direction:rtl;unicode-bidi:isolate;font-size:1.55em;line-height:1.7}
+.arc{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:10px}
+.arc>div{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 12px;text-align:center}
+.arc .ar{display:block;font-size:30px;color:var(--bord)}
+.arc i{display:block;font-style:normal;font-weight:700;font-size:15px}
+.arc small{display:block;color:var(--mut);font-size:14px}
+table.t{margin:10px 0;background:var(--card);border-radius:12px;overflow:hidden}
+table.t td .ar{font-size:24px}
+/* ezber */
+.ez{max-width:640px;margin:20px auto}
+.ezcard{min-height:230px;border-radius:18px;background:var(--bord);color:#fff;display:flex;align-items:center;justify-content:center;text-align:center;padding:24px;font:700 22px/1.35 Archivo,sans-serif;cursor:pointer;border:0;width:100%}
+.ezcard.bk{background:var(--saf2);color:var(--ink);font:500 19px/1.5 Figtree,sans-serif;border:2px solid var(--saf)}
+.ezbtns{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+.ezbtns button{min-height:54px;border-radius:14px;border:0;font:700 16px Figtree,sans-serif;cursor:pointer}
+.ezno{background:var(--bord2);color:var(--ink)}.ezyes{background:var(--grn);color:#fff}
+.ezinfo{display:flex;justify-content:space-between;color:var(--mut);font-size:14px;margin:10px 2px}
+.ezbar{height:8px;border-radius:99px;background:var(--line);overflow:hidden}.ezbar i{display:block;height:100%;background:var(--grn)}
+body[data-c=ar] .opt,body[data-c=ar] .q h4{font-size:19px;unicode-bidi:plaintext}
+body[data-c=ar] .ezcard{font-family:Amiri,Archivo,serif}
+.empty{color:var(--mut);text-align:center;padding:30px 10px}
+/* tablet: geniş düzen */
+@media (min-width:900px){
+ body{font-size:17.5px}
+ .wrap{max-width:1180px;padding:0 28px}
+ .ucols{column-count:2;column-gap:34px}
+ .ucols>.sec{break-inside:avoid-column;margin-top:0;padding-top:22px}
+ .ucols>.sec .flips{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .qs{display:grid;grid-template-columns:1fr 1fr;gap:0 16px;align-items:start}
+ .hero{padding:28px 0 30px}
+ nav.tabs a{font-size:15.5px}
+ .toprow,nav.tabs{max-width:1180px}
+ .flips.wide{grid-template-columns:repeat(4,minmax(0,1fr))}
+}
+@media (min-width:900px) and (orientation:portrait){.ucols{column-count:1}}
+</style>
+</head>
+<body data-c="home">
+<header class="top">
+  <div class="toprow"><span id="hleft"></span><h1 id="htitle">İlahiyat Cep Kitabı</h1><span class="prog" id="prog"></span></div>
+  <nav class="tabs" id="tabs"></nav>
+</header>
+<section class="view" id="v-home">
+  <div class="home-hero"><div class="wrap">
+    <div style="font-size:14px;opacity:.85;font-weight:600">AÖF İlahiyat · Ara sınav · 1–5. üniteler</div>
+    <h2>Altı ders, tek uygulama</h2>
+    <p>Derse dokun, üniteden başla. Kartlarla ezberle, testle kendini dene, yanlışlarına geri dön.</p>
+    <div class="dots" id="dots"></div>
+  </div></div>
+  <div class="wrap">
+    <div class="courses" id="courses"></div>
+    <div class="sec"><h3 style="color:var(--ink)">Nasıl çalışmalı?</h3>
+      <div class="plan" id="plan"></div>
+    </div>
+    <div class="legend">
+      <span style="background:var(--bord);color:#fff">Sınavda çıkar</span>
+      <span style="background:var(--saf);color:#1d1a1c">Hafıza ipucu</span>
+      <span style="background:#2f5d8a;color:#fff">Örnek</span>
+      <span style="background:#5b3a8c;color:#fff">Dikkat, tuzak</span>
+      <span style="background:#1d7a3e;color:#fff">Sınavda çıktı</span>
+    </div>
+    <p class="foot">Kaynak: Anadolu Üniversitesi AÖF ünite özetleri ve 2022–2026 güz ara sınavları. Sorular kendi cümlelerimle yazıldı.</p>
+  </div>
+</section>
+<div id="gen"></div>
+<script>
+{
+const C=[];
+C.push({k:'in',n:'İslâm İnanç Esasları',s:'İnanç Esasları',code:'İLH1001',day:'Hafta sonu',col:'#1f6b4f',
+u:[
+{t:'Din ve İnanç',s:'Din nedir, iman nedir, kaç çeşit iman vardır?',b:[
+['h','Din kelimesi ve dinlerin sınıflandırılması'],
+['p','Din kelimesi Arapça <b>deyn</b> kökünden gelir: itaat, ceza, mükâfat, örf, hüküm, tutulan yol. Türkçe karşılığı <b>borç ve yükümlülük</b>: insanın kendisini var edene duyduğu minnet ve iç bağlılık, yani <b>itaat</b>.'],
+['grid',[['Hak / batıl din','İslam âlimlerinin genel ayrımı. “Allah katında din İslam’dır” (Âl-i İmrân 3/19).'],['Muharref din','İlahi vahye dayanır ama Allah’tan geldiği şekli <b>korunamamış</b> din: Yahudilik, Hıristiyanlık.',1],['Semavi / beşeri','Kaynağına göre: vahye dayanan ve insan ürünü dinler.'],['Ehl-i kitap','Kitabı olanlar: Yahudi ve Hıristiyanlar. Kitabı şüpheli: Mecûsiler, Maniheistler.']]],
+['p','Ayrıca tek tanrılı / çok tanrılı ve ilkel, milli, dünya dinleri şeklinde sınıflamalar da vardır.'],
+['krit','Kur’an’da “din” kelimesi <b>92 yerde</b> geçer, 3 yerde de türevleri vardır. <b>Mekke</b> döneminde önce <b>âhiret günü</b>, sonra tevhid ve teslimiyet; <b>Medine</b> döneminde <b>ümmet</b> (bir dine mensup topluluk) anlamı öne çıkar.'],
+['p','Din insanı kuşatan, düşünce ve davranışlarını temellendiren, <b>yüce bir varlığa bağlılık</b> ilkesine dayanan sistemdir. İnsanın düşünce, tavır ve sosyal davranışlarını belirleyen ilkelerin tümü → <b>din</b>. Dini Allah koyar; dinî hükümlerin kaynağı Allah’tır.'],
+['h','İnanç ve iman'],
+['p','İnancın Arapça karşılığı <b>iman</b> ve <b>itikad</b>. İman eden: <b>mü’min</b>; inancın gereklerini tam teslimiyetle yapan: <b>müslim</b>; Farsça çoğulu: <b>Müslüman</b>.'],
+['vs','İmanın iki ayağı',['Tasdik','İmanın kalple onaylanması. Delil: “İman henüz kalplerinize yerleşmedi” (Hucurât 49/14).'],['İkrar','İçten hissedilenin <b>dil ile</b> ifade edilmesi. Tasdik ve ikrarın birlikte olmasını özellikle Hanefîler savunur.']],
+['p','Bilgi kaynakları: <b>beş duyu, doğru haber, akıl</b>.'],
+['tbl',['Görüş','Kim savunur?'],[['İman = tasdik + ikrar + amel (amel imanın parçası, iman artar-eksilir)','Hâriciyye, Mu’tezile, Şia, Zeydiyye, Selef'],['İman ve İslam aynıdır','İmam Mâtürîdî (Yûnus 10/84 ayetini delil gösterir)'],['Kalple tasdik olmadan dille ikrar yeterli','Mürcie (sınavda çıktı)']]],
+['dik','Sınavda “imanı tasdik, ikrar ve amel olarak geniş tanımlayan mezhep” sorusunda cevap anahtarı iki yıl üst üste <b>Eşariyye</b> şıkkını vermiş; özette ise bu görüş Hâriciyye, Mu’tezile, Şia, Zeydiyye ve Selef’e atfediliyor. Şıklarda bu isimlerden biri yoksa Eşariyye’yi işaretle.'],
+['h','İman türleri'],
+['flow',[['İcmalî iman','Allah’ın birliğine, sonsuz kudretine, Hz. Muhammed’in son elçi olduğuna <b>toptan</b>, şeksiz inanmak. Kelime-i tevhid / şehadet yeterli: imanın en kısa yolu.'],['Tafsîlî iman','İman esaslarına <b>tek tek, ayrıntılı</b> ve geniş biçimde inanmak; daha bilinçli inanmak için araştırmaya yönelmek.'],['Taklidî iman','Anne, baba, hoca gibi çevreye bakarak, araştırmadan inanmak. Sahibi: <b>mukallit</b>.'],['Tahkikî iman','Delile, akla, tefekküre dayanan iman. Sahibi: <b>muhakkik</b>. En yüksek iman şekli.']]],
+['ipu','<b>İcmal = icmalen, toptan.</b> <b>Tafsil = tafsilat, ayrıntı.</b> <b>Taklit = kopya.</b> <b>Tahkik = tahkikat, araştırma.</b>'],
+['orn','Hz. Yakup ölmeden önce çocuklarına “Benden sonra kime kulluk edeceksiniz?” diye sorar; onlar “Senin ve ataların İbrahim, İsmail, İshak’ın ilahına” derler (Bakara 2/133) → <b>taklidî iman</b> örneği (sınavda çıktı).'],
+['p','<b>İmanda istisna:</b> “İnşallah müminim” demek. Şüphe ve endişe anlamı taşıdığı için tartışılmıştır.'],
+['h','İmanın geçerlilik şartları'],
+['list',['Son nefese, ümitsizlik (<b>ye’s</b>) anına kalmamalı.','Dinin esaslarını yok sayan, yalana kaçan davranış olmamalı.','Hz. Peygamber’in getirdiklerinin <b>tamamı</b> kabul edilmeli.','Alçakgönüllü olmalı; azaptan emin olmamalı ama rahmetten de ümit kesmemeli (Zümer 39/53).']],
+['dik','“İman eden her gün imanını tazelemelidir” geçerlilik şartı <b>değildir</b> (sınavda çıktı).'],
+['cik',['İçten hissedileni dille söylemek → <b>ikrar</b>','Allah’ın birliğine, Hz. Peygamber’in son elçi olduğuna toptan inanmak → <b>icmalî iman</b> (5 sınavda 4 kez!)','Ayrıntılı, tek tek inanmak → <b>tafsîlî iman</b>','Peygamber’in vahiyle getirdiklerini tereddütsüz tasdik edip teslim olmak → <b>iman</b> (terim anlamı)','Namaz, oruç, zekâtı imanın parçası sayan → <b>Mu’tezile</b>']]
+],c:[['Deyn','Din kelimesinin kökü: borç, yükümlülük, itaat'],['Muharref din','Vahye dayanıp aslını koruyamamış din'],['İkrar','İçtekini dille söylemek'],['Mukallit','Taklidî iman sahibi'],['Muhakkik','Tahkikî iman sahibi, en yüksek derece'],['Mürcie','Dille ikrar yeterli dedi'],['İmanda istisna','“İnşallah müminim” demek'],['Ye’s','Ümitsizlik anı; iman bu ana kalmamalı']]},
+{t:'İslâm Dini ve İnancı',s:'İslam ne demek, inanç esaslarının özellikleri neler?',b:[
+['h','İslam kelimesi'],
+['p','Kökü <b>silm / selm</b>: kurtuluşa ermek, boyun eğmek, teslim olmak, barış yapmak. Her şeye değil, yalnızca <b>hakka boyun eğiş</b>. İslam’ın tarihi Hz. Peygamber’le (VII. yy) başlasa da aslında <b>Hz. Âdem’le</b> başlar: insanlığın İslam’dan başka dini olmamıştır.'],
+['h','Kavramlar'],
+['grid',[['İtikat','Bir şeye gönül bağlamak, <b>düğüm atmışçasına</b> kesin inanmak.',1],['Akîde / akâid','Gönülden bağlanılan şey, kesin inanılan değer.'],['Aslî esaslar','İnançla ilgili hükümler.'],['Fer’î esaslar','İbadet ve muamelatla ilgili hükümler.']]],
+['p','Allah’ın kullarıyla ilgili hükümleri üç başlıkta toplanır: <b>itikâdî, amelî, ahlâkî</b>. İslam dininin yapısı da üç ayaklıdır: <b>inanç (itikat), davranış (muâmelât), ahlak</b>.'],
+['h','İnanç esaslarının 6 özelliği'],
+['flow',[['Zorlama yoktur','“Dinde zorlama yoktur.” “Dileyen iman etsin, dileyen inkâr etsin” (Kehf 18/29).'],['Kesin bilgi verir','Kur’an ve mütevâtir sünnete dayanır; şüphe inkârdır. “Doğru iseniz delillerinizi getirin” (Bakara 2/111).'],['Açık ve sadedir','Müphem değil. Teslis gibi anlaşılması güç inançların aksine.'],['Bir bütündür','Bölünme, parçalanma (<b>tecezzî</b>) kabul etmez; biri olmazsa diğerleri de olmaz.'],['Değişmez','Zamana, mekâna, topluma göre değişmez (<b>lâ yeteğayyer</b>). Şûrâ 42/13: Nuh’a, İbrahim’e, Musa’ya, İsa’ya aynı din.'],['Fıtrata uygundur','İnsan yaratılışına en uygun yapıdadır.']]],
+['ipu','<b>“ZoKeA BüDeF”</b>: Zorlama yok, Kesin bilgi, Açık-sade, Bütün, Değişmez, Fıtrata uygun.'],
+['dik','Tuzak şıklar (özellik <b>değil</b>): “Sorgulamadan bağlanılır”, “Bir kısmını sadece peygamberler anlar”, “Zamana göre değişebilir”, “Uzlaşmacıdır”.'],
+['h','Davranış ve ahlak hükümleri'],
+['p','<b>Muâmelât</b>: insanlar arası ilişkileri düzenleyen hükümler; <b>adalet</b> ilkesine dayanır, daha çok fıkıh ilgilenir. Üç ana konu: <b>ibadetler, muameleler, cezalar</b>. Farz ibadetler değişmez; yapılışı fiilî mütevâtir sünnete dayanır.'],
+['p','Ahlak ilkeleri <b>Kur’an ve sahih hadislere</b> dayanır. Hz. Âişe: “Onun ahlakı Kur’an’dı.” Hz. Peygamber: “Güzel ahlakı tamamlamak için gönderildim.” Bunlara uymayan örf ve âdetin ahlaki değeri yoktur.'],
+['cik',['Ayetle eşleştirme: Bakara 2/111 → <b>kesin bilgi verir</b>; Kehf 18/29, İsrâ 17/107 → <b>zorlama yok</b>; Şûrâ 42/13 → <b>değişmez</b>; teslis örneği → <b>açıklık ve sadelik</b>','İnsanlar arası ilişkileri düzenleyen alan → <b>muâmelât</b> (3 sınavda)','“Tecezzî kabul etmez” → <b>bölünmez</b>','Hz. Âişe’nin sözü → ahlak ilkelerinin <b>Kur’an ve Sünnet’e dayandığı</b>']]
+],c:[['Silm / selm','İslam kelimesinin kökü'],['İtikat','Düğüm atmışçasına kesin inanmak'],['Tecezzî','Bölünme; inanç esasları kabul etmez'],['Lâ yeteğayyer','Değişmez'],['Muâmelât','İnsanlar arası ilişki hükümleri, adalete dayanır'],['Fer’î esaslar','İbadet ve muamelat hükümleri']]},
+{t:'Allah İnancı',s:'Allah’ın varlığının delilleri, isimleri ve sıfatları',b:[
+['h','Allah’ın varlığı'],
+['p','Allah inancı doğuştandır: <b>fıtrat</b> (Rûm 30). Kur’an buna <b>gayba iman</b> der. Kur’an Allah’ın varlığından çok <b>birliğine</b> vurgu yapar; çünkü insanlar yaratıcıyı inkârdan çok ona <b>ortak koşmaya</b> (şirk) eğilimlidir.'],
+['krit','Allah’ın varlığını ispat için yapılan tüm çabalara <b>isbât-ı vâcib</b> denir. Amacı imanda <b>taklitten tahkike</b> yükselmektir.'],
+['h','Varlık delilleri'],
+['grid',[['Hudûs delili','Evren sonradan olmuştur (yaratılmıştır), her yaratılanın bir yaratıcısı vardır. Cisimlerin değişmesinden yola çıkar.',1],['İmkân delili','Varlıklar <b>vâcib</b> (zorunlu) ve <b>mümkün</b> diye ikiye ayrılır. Daha çok İslam <b>filozofları</b> kullandı; Aristo’da da var.'],['Gaye ve nizam','Teleolojik delil: evrende düzen var, her şey bir amaca yönelik; düzen kendiliğinden olamaz.',1],['Dinî tecrübe / ahlak','Modern dönem delilleri; kişinin manevi deneyimine dayanır.']]],
+['ipu','<b>Hudûs = hadis (sonradan olan)</b>. <b>Nizam = düzen</b>. İmkân = mümkün varlık.'],
+['orn','Hz. İbrahim’in yıldız, ay ve güneşe bakıp “bunlar ilah olamaz, bunları yöneten biri var” demesi → <b>akıl yürütme</b> (sınavda çıktı).'],
+['h','Tevhid'],
+['p','Tevhid, İslam’ın merkezidir; bu yüzden İslam’a <b>tevhid dini</b> denir. Cahiliye Arapları Allah’a inanıyor ama putları <b>aracı</b> kılıyordu (Zümer 39/3). Hıristiyanlar üçlü tanrı (teslis) anlayışındaydı. Müslümanlar Kur’an’da <b>mutedil ümmet</b> (Bakara 2/143).'],
+['h','Esmâ-i hüsnâ (isimler)'],
+['p','Allah’ın zâtı idrak edilemez: “Yarattıkları üzerinde düşünün, zâtı üzerinde düşünmeyin.” Kur’an’da sıfatlardan değil <b>isimlerden</b> söz edilir. 99 ismi “sayan” cennete girer; saymak = ezberlemek, anlamını düşünmek, gereğince yaşamak.'],
+['tbl',['Grup','Örnek isimler'],[['Zâtî isimler','el-Evvel, es-Samed, el-Kuddûs, el-Celîl'],['Kâinatla ilgili (yaratılış, işleyiş)','<b>el-Hâlık, el-Bârî, el-Musavvir</b>'],['İnsanla ilgili','el-Adl, el-Hakem, el-Fettâh']]],
+['h','Sıfatlar'],
+['tbl',['Grup','Sıfatlar'],[['Selbî / tenzihî (ne olmadığı)','Vücûd, Kıdem, Bekâ, Kıyâm bi-nefsihî, Vahdâniyet, Muhâlefetün li’l-havâdis'],['Sübûtî / zâtî (ne olduğu)','Hayat, İlim, Semî’, Basar, Kudret, İrade, Kelâm'],['Fiilî','Tekvîn: yapmak, yaratmak, oluşturmak']]],
+['grid',[['Vücûd','Var olması; <b>nefsî</b> sıfat.'],['Kıdem','Varlığının başlangıcı yok (ezelî).'],['Bekâ','Varlığının sonu yok (ebedî).',1],['Kıyâm bi-nefsihî','Kendi kendine var; başkasına muhtaç değil.'],['Vahdâniyet','Tek, eşi ortağı yok.'],['Muhâlefetün li’l-havâdis','Yaratılanlara benzemez: “Hiçbir şey O’nun benzeri değildir” (Şûrâ 42/11).',1]]],
+['ipu','Selbî sıfatlar: <b>“Vü-Kı-Be-Kı-Va-Mu”</b>. Sübûtî: <b>“HİS BaKİK”</b> → Hayat, İlim, Semî’, Basar, Kudret, İrade, Kelâm.'],
+['krit','<b>Tekvîn</b>: Mâtürîdîler yaratmayı açıklamak için ayrı sıfat kabul eder; Eş’arîler irade ve kudreti yeterli görüp reddeder. <b>Kelâm</b> sıfatı: Mu’tezile ile Ehl-i sünnet arasında en çok tartışılan sıfat.'],
+['cik',['Semî’ → her şeyi işitmesi (3 sınavda boşluk doldurma)','Kâinatın yaratılışına ait isim → <b>el-Musavvir</b>','Sübûtî sıfat örneği → <b>Kudret</b>; İrade → dilemesi, istemesi','Sonunun olmaması → <b>Bekâ</b>','“Dinî tecrübe delili insanın şahsî tecrübesiyle edinilir” ifadesi bir sınavda “yanlış” olarak anahtarlanmış; dikkat.']]
+],c:[['İsbât-ı vâcib','Allah’ın varlığını ispat çabaları'],['Hudûs delili','Evren sonradan yaratıldı → yaratıcı var'],['İmkân delili','Vâcib / mümkün ayrımı; filozoflar'],['Gaye ve nizam','Düzen ve amaçtan yaratıcıya'],['el-Musavvir','Kâinatla ilgili isim'],['Bekâ','Sonu olmamak'],['Kıdem','Başlangıcı olmamak'],['Muhâlefetün li’l-havâdis','Yaratılanlara benzememek, Şûrâ 42/11'],['Tekvîn','Mâtürîdîlerin ayrı kabul ettiği fiilî sıfat'],['Kelâm','Mu’tezile ile en çok tartışılan sıfat']]},
+{t:'Melek İnancı',s:'Melekler, cinler, şeytan',b:[
+['h','Melek nedir?'],
+['p','Kök: <b>mülk, lek, elk</b> → kudret, kuvvet, <b>elçilik</b>. Nurdan yaratılmış (hadis: Müslim), çeşitli şekillere girebilen, yalnız iyi işler yapan, cinsiyetsiz, Allah’a itaatten ayrılmayan varlıklar. Varlıklar <b>kesîf</b> (görünen) ve <b>latîf</b> (görünmeyen) olarak ikiye ayrılır.'],
+['h','8 özellik'],
+['list',['Nurdan yaratılmışlardır (Kur’an’da açık bilgi yok, hadiste var).','Erkeklik-dişilik yok; “Allah’ın kızları” iddiası batıl.','Yorulmaz, usanmazlar.','İsyan etmez, <b>günah işlemezler</b>.','Çok güçlüdürler.','Kanatları vardır (mahiyeti bilinmez).','Allah’ın izniyle şekle girebilirler (<b>temessül</b>): İbrahim’in misafirleri, Meryem’e görünen Cebrail.','<b>Gaybı bilmezler</b>; yalnız Allah’ın bildirdiğini bilirler.']],
+['dik','“Melekler gaybı bilir” <b>yanlış</b>. “Melekler insanları gaybdan haberdar eder” görevleri arasında <b>yok</b>. “Evren yasalarına müdahale etmek” yaratılış amacı değil.'],
+['h','Görevleri'],
+['grid3',[['Hamd ve secde','Allah’ı yüceltmek'],['Salat-selam','Peygambere'],['Şefaat','Müminlere âhirette; dünyada dua'],['İyiye sevk','Her insanda şâhid (melek) ve sâik (şeytan)'],['Vahiy','Peygamberlere'],['Destek','Müminleri teselli'],['Kayıt','İki katip melek'],['Tabiat','İlahi kanunların icrası'],['Ceza','İlahi cezalar']]],
+['h','Dört büyük melek'],
+['tbl',['Melek','Görevi','Kur’an’da adı?'],[['Cebrail','Vahiy; Rûh, Rûhu’l-emîn, Rûhu’l-kudüs diye de anılır','Var (3 yerde Cibrîl)'],['Mikâil','Tabiat olayları; hadiste rızık ve rahmet','Var (tek ayette)'],['Azrail','Ruh almak','Yok; “ölüm meleği” (melekü’l-mevt)'],['İsrafil','Sûr’a üflemek','Yok; adı hadiste']]],
+['h','Diğer melekler'],
+['grid',[['Mukarrebûn','Ulûhiyet makamına <b>en yakın</b>; huzurda sürekli ibadet. Diğer adları: illiyyûn, kerrûbiyyûn.',1],['Hafaza, Kirâmen kâtibîn','İnsanı korur, iyi-kötü amellerini yazar.'],['Hârût-Mârût','Bâbil halkını <b>sihir</b> konusunda bilinçlendirmek / imtihan için. Günahkâr değildir.'],['Münker-Nekir','Kabirde sorgu. Adları <b>hadiste</b> geçer, Kur’an’da yok.',1],['Mâlik','Cehennem bekçisi (Kur’an). Zebânî de denir.'],['Rıdvân','Cennet meleği (hadis). Genel ad: hâzin.']]],
+['p','Cehennem görevlilerinin sayısı <b>19</b> (Müddessir 74/31). Meleklerin sayısını yalnız Allah bilir.'],
+['krit','<b>Mu’tezile</b> çoğunluğu: melekler Allah’a yakın ve nefsten yoksun oldukları için peygamberlerden ve insanlardan <b>üstündür</b>.'],
+['h','Cin ve şeytan'],
+['vs','Cin ve şeytan',['Cin','Kök: <b>cenne</b> (örtmek, gizlemek). İnsan gibi <b>yükümlü</b>; mümini ve kâfiri var; Hz. Muhammed onlara da gönderildi. Atası <b>cânn</b>: zehirli ateşten. Geleceği bilmezler; göğün haberlerine ulaşamazlar.'],['Şeytan','Kök: <b>şeyt</b> (yanmak, helak) veya <b>şatn</b> (uzak olmak). Ateşten, insanı saptırmaya çalışan, kibirli, görünmez varlık.']],
+['cik',['Mukarrebûn → huzurda sürekli ibadet, en yakın melek (4 sınavda)','Babil, sihir → <b>Hârût-Mârût</b>','Sûr’a üfleyen → <b>İsrafil</b>','Adı Kur’an’da geçmeyen → <b>Münker-Nekir</b>','“Meleklere iman itikad esası değildir” → yanlış (4 sınavda)','Cinlerin özelliği değil → geleceği bilmek']]
+],c:[['Mukarrebûn','Ulûhiyete en yakın melekler'],['Kirâmen kâtibîn','Amelleri yazan melekler'],['Hârût-Mârût','Bâbil, sihir'],['Münker-Nekir','Kabir sorgusu, adı hadiste'],['Mâlik','Cehennem bekçisi'],['Rıdvân','Cennet meleği'],['Temessül','Meleğin şekle girmesi'],['Cânn','Cinlerin atası, zehirli ateş'],['Mikâil','Tabiat olayları, rızık'],['19','Cehennem görevlisi melek sayısı']]},
+{t:'Kutsal Kitap İnancı',s:'Vahiy, suhuf, dört kitap',b:[
+['h','Vahiy'],
+['p','Sözlükte: fısıldamak, telkin etmek, süratle işaret etmek, yazı yazmak, ilham etmek. Terim: Allah’ın, seçtiği peygamberlere dilediği bilgileri <b>doğrudan veya bir vasıtayla</b>, kendisinden geldiğinden şüphe edilmeyecek şekilde ve alışılmamış tarzda <b>gizlice</b> bildirmesi. Mahiyeti nübüvvetin sırrıdır.'],
+['p','Kitaplara iman, Allah’a ve peygamberlerine imanın gereği ve sonucudur.'],
+['h','İlahi hitabın üç şekli (Şûrâ 42/51)'],
+['flow',[['Doğrudan vahiy','Vasıtasız: ilham, kalbe aktarma, <b>rüya</b>. Musa’nın annesi; İbrahim’in kurban rüyası. Hz. Peygamber’e vahiy “sadık rüya” ile başladı.'],['Perde arkasından','İlahi kelamın bir cisimde (ağaç) yaratılması. Hz. Musa, <b>Tur dağı</b>.'],['Elçi ile','<b>Cebrail</b> aracılığıyla; insan suretinde veya aslî şekliyle. Kur’an bu yolla indi.']]],
+['h','Suhuf ve kitaplar'],
+['p','<b>Suhuf</b> = sayfalar. Ebû Zerr rivayeti: <b>Şit’e 50, İdris’e 30, İbrahim’e 10, Musa’ya 10</b> = 100 sayfa. Günümüze ulaşmadı.'],
+['ipu','Sayfa sayıları sırayla azalır: <b>Şit 50 → İdris 30 → İbrahim 10 → Musa 10.</b>'],
+['tbl',['Kitap','Peygamber','Not'],[['Tevrat','Musa','Kanun, şeriat. Tanah’ın ilk bölümü (Torah).'],['Zebur','Davud','“Yazılı kitap”'],['İncil','İsa','Müjde, yeni öğreti. Aslı ulaşmadı.'],['Kur’an','Muhammed','Son kitap, tevatürle ulaştı']]],
+['h','Tevrat’ın 5 bölümü'],
+['flow',[['Tekvin (Yaratılış)','Evren, Âdem-Havva, Nuh, İbrahim, Mısır’a giriş'],['Hurûc (Çıkış)','Mısır’dan çıkış, On Emir’in alınması'],['Levililer','<b>İbadet, ayin, bayram, kefaret, yiyecek, kurban, evlilik</b> hükümleri'],['A’dâd (Sayılar)','Çöl hayatı; Musa’dan sonra Kenan ülkesine giriş'],['Tesniye','Musa’nın ölümü ve defni, On Emir tekrarı']]],
+['dik','Tevrat’ın bölümlerinde “<b>Yasalar</b>” yoktur (sınavda çıktı).'],
+['p','<b>Tanah</b> = Torah + <b>Neviîm</b> (Peygamberler) + <b>Ketuvîm</b> (Kitaplar), 39 kitap. Hıristiyanlar buna <b>Eski Ahid</b> der. <b>Yeni Ahid</b>: 4 İncil (Matta, Markos, Luka, Yuhanna), Resullerin İşleri, Pavlus’un 14 mektubu, 7 genel mektup, Yuhanna’nın Vahyi = <b>27 kitap</b>.'],
+['h','Kur’an’ın toplanması'],
+['tl',[['Hz. Peygamber','Ezberlendi ve vahiy kâtiplerince yazıldı. ~23 yılda parça parça indi.'],['Hz. Ebû Bekir','Zeyd b. Sâbit tarafından <b>bir araya getirildi</b> (çoğaltılmadı).'],['Hz. Osman (h. 25)','Zeyd b. Sâbit, Abdullah b. Zübeyr, Saîd b. el-Âs, Abdurrahman b. Hâris heyetiyle <b>çoğaltılıp</b> İslam ülkelerine gönderildi.']]],
+['dik','“Kur’an Hz. Osman zamanında bir araya getirildi” → <b>yanlış</b> (bir araya getiren Ebû Bekir; Osman çoğalttı). “Tek seferde indirildi” → yanlış. “Hıristiyan kitabında İsa’ya vahyedilen İncil’den söz edilir” → yanlış.'],
+['cik',['Levililer (3 sınavda), A’dâd, Neviîm, Yeni Ahid soruldu','Kur’an’ı çoğaltıp gönderen → <b>Hz. Osman</b> (2 sınavda)','Vahyin tanımı (3 sınavda)','Peygamber Kur’an’ı lafız ve mana olarak aldı; vahyin mahiyeti sırdır → “I ve II” (4 sınavda)']]
+],c:[['Levililer','İbadet, kurban, yiyecek hükümleri'],['A’dâd','Sayılar; Kenan’a giriş'],['Tekvin','Yaratılış'],['Neviîm','Tanah’ın peygamberler bölümü'],['Yeni Ahid','27 kitap'],['Suhuf','Sayfalar; toplam 100'],['Tur dağı','Perde arkasından hitap'],['Zeyd b. Sâbit','Kur’an’ı toplayan vahiy kâtibi']]}
+],
+cmp:[
+['İcmalî / tafsîlî iman','İcmalî','Toptan, kısaca inanmak; kelime-i tevhid yeter','Tafsîlî','Tek tek, ayrıntılı inanmak',''],
+['Taklidî / tahkikî iman','Taklidî','Araştırmadan çevreye bakarak; mukallit','Tahkikî','Delil ve akla dayalı; muhakkik, en yüksek',''],
+['Tasdik / ikrar','Tasdik','Kalbin onaylaması','İkrar','Dille söylemek',''],
+['Hudûs / imkân','Hudûs','Evren sonradan oldu → yaratıcı','İmkân','Vâcib ve mümkün varlık; filozoflar',''],
+['Kıdem / bekâ','Kıdem','Başlangıcı yok','Bekâ','Sonu yok',''],
+['Selbî / sübûtî sıfat','Selbî','Ne olmadığı: vücud, kıdem, bekâ…','Sübûtî','Ne olduğu: hayat, ilim, semî, basar, kudret, irade, kelam',''],
+['Mâtürîdî / Eş’arî','Mâtürîdî','Tekvini ayrı sıfat sayar','Eş’arî','İrade ve kudret yeterli der',''],
+['Mukarrebûn / Kirâmen kâtibîn','Mukarrebûn','En yakın, sürekli ibadet','Kirâmen kâtibîn','Amelleri yazar',''],
+['Mâlik / Rıdvân','Mâlik','Cehennem, Kur’an’da','Rıdvân','Cennet, hadiste',''],
+['Ebû Bekir / Osman','Ebû Bekir','Kur’an’ı topladı','Osman','Çoğaltıp gönderdi',''],
+['Eski / Yeni Ahid','Eski Ahid','Tanah, 39 kitap','Yeni Ahid','27 kitap, 4 İncil',''],
+['Mürcie / Mu’tezile','Mürcie','Dille ikrar yeter','Mu’tezile','Amel imandan; melekler peygamberden üstün','']
+],
+q:[
+[1,'Araştırmadan, ailesine bakarak inanan kişiye ne denir?',['Muhakkik','Mukallit','Mümin','Müslim','Münafık'],1,'Taklidî iman sahibine mukallit denir.'],
+[1,'İman esaslarına tek tek ve ayrıntılı inanmak hangisidir?',['İcmalî iman','Tafsîlî iman','Taklidî iman','Amelî iman','İstisna'],1,'Tafsîlî: ayrıntılı iman.'],
+[1,'“Kalple tasdik olmadan dille ikrar yeterlidir” diyen mezhep hangisidir?',['Mu’tezile','Mürcie','Şia','Hâriciyye','Selef'],1,'Mürcie.'],
+[1,'İman ile İslam’ın aynı olduğunu savunan ve Yûnus 10/84’ü delil gösteren âlim kimdir?',['İmam Eş’arî','İmam Mâtürîdî','Gazzâlî','İbn Teymiyye','Cüveynî'],1,'İmam Mâtürîdî.'],
+[1,'Aşağıdakilerden hangisi imanın geçerlilik şartlarından biri değildir?',['Ümitsizlik anına kalmamak','Getirilen hükümlerin tamamını kabul','Alçakgönüllü olmak','Her gün imanı tazelemek','Rahmetten ümit kesmemek'],3,'Her gün tazeleme şart değildir.'],
+[2,'İslam kelimesinin kökü hangisidir?',['Deyn','Silm / selm','Kelm','Şeyt','Vahy'],1,'Silm/selm: teslim olmak, barış.'],
+[2,'İnanç esaslarının bölünme kabul etmemesine ne denir?',['Lâ yeteğayyer','Tecezzî kabul etmemek','Tevatür','Tekvin','Temessül'],1,'Tecezzî: parçalanma.'],
+[2,'“Doğru iseniz delillerinizi getirin” ayeti inanç esaslarının hangi özelliğini vurgular?',['Zorlama yok','Kesin bilgi verir','Değişmez','Bütündür','Fıtrata uygun'],1,'Kesin bilgi verişi.'],
+[2,'İnsanlar arası ilişkileri düzenleyen hükümler alanı hangisidir?',['İtikat','Muâmelât','Akâid','Ahlak','İbadât'],1,'Muamelat, adalete dayanır.'],
+[2,'Aşağıdakilerden hangisi inanç esaslarının özelliklerinden biridir?',['Uzlaşmacıdır','Zamana göre değişir','Açık ve sadedir','Sorgulanmadan kabul edilir','Bir kısmını yalnız peygamberler anlar'],2,'Açık ve sadedir.'],
+[3,'Allah’ın varlığını ispat çabalarının genel adı nedir?',['Tevhid','İsbât-ı vâcib','Tenzih','Tekvin','Tafsil'],1,'İsbât-ı vâcib.'],
+[3,'Evrenin sonradan yaratıldığından yola çıkan delil hangisidir?',['İmkân','Hudûs','Gaye ve nizam','Dinî tecrübe','Ahlak'],1,'Hudûs delili.'],
+[3,'“Hiçbir şey O’nun benzeri değildir” ayeti hangi sıfata işaret eder?',['Bekâ','Kıdem','Muhâlefetün li’l-havâdis','Vahdâniyet','Kıyâm bi-nefsihî'],2,'Yaratılanlara benzememe.'],
+[3,'Mâtürîdîlerin ayrı sıfat kabul ettiği, Eş’arîlerin reddettiği sıfat hangisidir?',['İrade','Kudret','Tekvîn','Kelâm','İlim'],2,'Tekvin.'],
+[3,'Aşağıdakilerden hangisi kâinatın yaratılışıyla ilgili isimdir?',['el-Celîl','es-Samed','el-Evvel','el-Musavvir','el-Adl'],3,'el-Hâlık, el-Bârî, el-Musavvir.'],
+[3,'Allah’ın varlığının sonu olmamasına ne denir?',['Kıdem','Bekâ','Vücûd','Hayat','Vahdâniyet'],1,'Bekâ.'],
+[4,'Ulûhiyet makamına en yakın, sürekli ibadet eden melekler hangileridir?',['Hafaza','Mukarrebûn','Hârût-Mârût','Münker-Nekir','Zebânî'],1,'Mukarrebûn.'],
+[4,'Kabir sorgusuyla görevli, adı hadiste geçen melekler hangileridir?',['Hârût-Mârût','Münker-Nekir','Mâlik-Rıdvân','Cebrail-Mikâil','Kirâmen kâtibîn'],1,'Münker-Nekir.'],
+[4,'Aşağıdakilerden hangisi meleklerin özelliği değildir?',['Günah işlemezler','Cinsiyetleri yoktur','Gaybı bilirler','Şekle girebilirler','Yorulmazlar'],2,'Gaybı yalnız Allah bilir.'],
+[4,'Meleklerin peygamberlerden üstün olduğunu savunan mezhep çoğunluğu hangisidir?',['Mürcie','Mu’tezile','Eş’ariyye','Mâtürîdiyye','Selefiyye'],1,'Mu’tezile.'],
+[4,'Adı Kur’an’da geçmeyip hadiste geçen melek hangisidir?',['Cebrail','Mikâil','İsrafil','Mâlik','Hârût'],2,'İsrafil adı hadiste geçer.'],
+[5,'İbadet, kurban, yiyecek ve kefaret hükümlerini içeren Tevrat bölümü hangisidir?',['Tekvin','Hurûc','Levililer','A’dâd','Tesniye'],2,'Levililer.'],
+[5,'Kur’an’ı ilk kez bir araya getiren halife hangisidir?',['Hz. Ömer','Hz. Ebû Bekir','Hz. Osman','Hz. Ali','Hz. Muaviye'],1,'Ebû Bekir topladı, Osman çoğalttı.'],
+[5,'Hz. Musa’ya Tur dağında yapılan vahiy hangi türdendir?',['Rüya','İlham','Perde arkasından','Elçi ile','Kalbe aktarma'],2,'Perde arkasından hitap.'],
+[5,'Yeni Ahid kaç kitaptan oluşur?',['22','27','39','50','100'],1,'27 kitap.'],
+[5,'Tanah’ın “Peygamberler” bölümünün adı nedir?',['Torah','Ketuvîm','Neviîm','Talmud','Mişna'],2,'Neviîm.']
+],
+freq:[['İcmalî iman tanımı',4,1],['Meleklere iman itikad esasıdır (yanlış ifade)',4,4],['Mukarrebûn melekleri',4,4],['Kur’an’ı lafız-mana aldı, vahiy sırdır',4,5],['Semî’ sıfatı',3,3],['İnanç esaslarının özellikleri (değildir)',4,2],['Ayet → özellik eşleştirme',4,2],['Kur’an Osman’da toplandı (yanlış)',3,5],['Tafsîlî iman',3,1],['İsbât-ı vâcib',3,3],['Gaye ve nizam delili',2,3],['Muâmelât',3,2],['Tevrat bölümleri (Levililer, A’dâd)',3,5],['Vahiy tanımı',3,5],['Mu’tezile (melekler üstün, amel imandan)',3,4],['Tekvîn sıfatı',2,3],['Muhâlefetün li’l-havâdis',3,3],['Mürcie',2,1],['Taklidî iman',1,1],['Hârût-Mârût, İsrafil',2,4]],
+strat:'Her sınavda her üniteden yaklaşık 4 soru geliyor. <mark>İman türleri, inanç esaslarının özellikleri, sıfatlar, melek türleri ve Kur’an’ın toplanması</mark> neredeyse her yıl var. Sorular yıllar arasında çok tekrar ediyor; çıkanları ezberle.',
+son:[['Ünite 1',['İcmalî = toptan · Tafsîlî = ayrıntılı · Taklidî = mukallit · Tahkikî = muhakkik (en üst)','İkrar = dille söylemek','Mürcie: ikrar yeter · Mu’tezile vb.: amel imandan']],['Ünite 2',['6 özellik: zorlama yok, kesin bilgi, açık-sade, bütün (tecezzî yok), değişmez, fıtri','Muâmelât = insanlar arası ilişkiler, adalet']],['Ünite 3',['İsbât-ı vâcib · Hudûs · İmkân (filozof) · Gaye-nizam','Selbî: vücud, kıdem, bekâ, kıyam bi-nefsihî, vahdaniyet, muhalefet','Sübûtî: hayat, ilim, semî, basar, kudret, irade, kelam','Tekvin: Mâtürîdî evet, Eş’arî hayır · Kelam: Mu’tezile tartışması']],['Ünite 4',['Mukarrebûn: en yakın · Hârût-Mârût: Babil-sihir · Münker-Nekir: kabir, hadiste','Azrail ve İsrafil adı Kur’an’da yok','Melekler gaybı bilmez']],['Ünite 5',['Şûrâ 42/51: doğrudan, perde arkası (Tur), elçi (Cebrail)','Suhuf: Şit 50, İdris 30, İbrahim 10, Musa 10','Tevrat: Tekvin, Hurûc, Levililer, A’dâd, Tesniye','Ebû Bekir topladı, Osman çoğalttı (h. 25)']]]
+});
+C.push({k:'ib',n:'İslâm İbadet Esasları',s:'İbadet Esasları',code:'İLH1002',day:'Hafta sonu',col:'#145c7a',
+u:[
+{t:'İbadet ve Temel Kavramlar',s:'İbadet türleri, mükellefin fiilleri, fıkıh terimleri',b:[
+['h','İbadet nedir?'],
+['p','Sözlükte boyun eğme, itaat, kulluk. Terim: Allah’a içten ve gönüllü yönelmek, itaat etmek. Üç boyutu: <b>zikir</b> (anmak), <b>fikir</b> (düşünmek), <b>şükür</b>. Bunları özetleyen dua; duayı özetleyen <b>namaz</b>. “İbadetin özü duadır.”'],
+['grid',[['Taabbüd','İbadeti sırf Allah rızası için, dünyevi menfaat beklemeden yapmak.',1],['Tâat','Emri benimseyip yerine getirmek.'],['Kurbet','İnsanı Allah’a yaklaştıran her güzel iş.'],['Ubûdiyet','Allah’a teslimiyet, bağlılık, kulluk.']]],
+['p','İlkeler: değişmez alan; <b>denge</b> (din dünyaya, dünya dine feda edilmez); <b>kolaylık</b>; <b>devamlılık</b> (ölünceye kadar, Hicr 15/99). Faydalarına ibadetin <b>sır ve hikmetleri</b> denir. Yaratılış amacı ibadettir (Zâriyât 51/56).'],
+['h','İbadetin 5 ayrımı'],
+['tbl',['Ölçüt','Türler'],[['Beden / mal','Bedenî (namaz, oruç) · Malî (zekât, sadaka) · İkisi birden (<b>hac</b>)'],['Herkes yükümlü mü?','<b>Aynî</b> (herkes bizzat) · <b>Kifâî</b> (topluca; biri yapınca düşer: <b>cenaze namazı</b>)'],['Vakit','Vakte bağlı = <b>mukayyed</b> · Vakitten bağımsız = <b>mutlak</b>'],['Miktar','Miktarı belli (5 vakit, zekât oranı) · Belirsiz (infak, ikram)'],['Seçim hakkı','Belirli (<b>muayyen</b>) · Seçimlik (<b>muhayyer</b>)']]],
+['dik','“Miktarının az ya da çok olmasına göre” diye bir ayrım <b>yoktur</b> (sınavda çıktı). Kifâî ibadeti yapabilecek tek kişi varsa onun için <b>aynî</b> olur.'],
+['h','Mükellef ve hüküm'],
+['p','Mükellef: <b>âkil ve bâliğ</b>; ehliyet, temyiz (iyiyi kötüden ayırma), güç ve imkân. Mükellefin davranışları: <b>ef’âl-i mükellefîn</b>.'],
+['vs','Hüküm türleri',['Teklîfî hüküm','Mükellefin gücü dâhilinde; yap, yapma veya serbest: “Namaz farzdır”, “Yalan haramdır”.'],['Vad’î hüküm','Mükellefin katkısı önemsiz: “Abdestsiz namaz olmaz”, “Ramazan girmeden oruç tutulmaz”.']],
+['h','Mükellefin fiilleri'],
+['p','Hanefîlere göre 7: <b>farz, vacip, sünnet, müstehap, mubah, haram, mekruh</b>. Diğer mezheplere göre 5: vacip, mendub, haram, mekruh, mubah.'],
+['flow',[['Farz','Kesin delille (ayet, mütevatir/meşhur hadis, icma). <b>Farz-ı ayn</b>: 5 vakit, Ramazan orucu. <b>Farz-ı kifâye</b>: Kur’an ezberlemek, şahitlik, gerekli meslekleri öğrenmek, cenaze namazı.'],['Vacip','Kesin istenir ama delili farz kadar kesin değil: fitre, kurban, vitir, bayram namazı, namazda Fâtiha.'],['Sünnet','Müekked: sürekli yapıp ara sıra terk etti. Gayr-i müekked (müstehap, mendub): çok defa yapıp bazen terk etti (ikindi ve yatsının ilk sünneti).'],['Mubah','Yapıp yapmamakta serbest.'],['Haram / mekruh','Haram: kesin yasak. Mekruh: bağlayıcı olmayan yasak.']]],
+['grid',[['Sünnet-i hüdâ','Dini tamamlayan: cemaat, ezan, kamet.'],['Sünnet-i zevâid','Âdet sünneti: Peygamber’in insani davranışları (beyaz elbise, yeme-içme).',1],['Doğrudan haram','Kendi yapısından: zina, hırsızlık.'],['Dolaylı haram (li-ğayrihî)','Sonradan bir sebeple: bayramda oruç, <b>cuma ezanında alışveriş</b>.',1],['Tahrîmen mekruh','Harama yakın; zannî delil.'],['Tenzîhen mekruh','Helale yakın.']]],
+['h','Fıkıh terimleri'],
+['tbl',['Terim','Anlam'],[['Sahih / Bâtıl / Fâsit','Şartlar tam / hiç yok / eksik'],['Müfsit','İbadeti bozan şey'],['Edâ','Vaktinde, eksiksiz'],['İade','Vakit içinde eksik yapıp vakit içinde tekrar'],['Kazâ','Vakit çıktıktan sonra tam yapmak'],['Azîmet','Geçici sebebe bağlı olmadan ilkten konan hüküm'],['Ruhsat','Kolaylık'],['Rükün / şart','Rükün yapının parçası; şart parçası değil'],['Sebep / mâni','Sebep hükmün alameti; mâni hükmü engeller']]],
+['cik',['Taabbüd (3 sınavda) · Azîmet (3 sınavda) · Kazâ tanımı','Kifâî ibadet → cenaze namazı · Aynî ibadet tanımı','Teklîfî hüküm (3 sınavda)','Gayr-i müekked sünnet tanımı · Sünnet-i zevâid · Müekked: ezan, kamet, sabah sünneti','Cuma ezanında alışveriş → dolaylı (li-ğayrihî) haram','Sistematik ve şekle bağlı ibadet değil → yoksullara yardım']]
+],c:[['Taabbüd','Sırf Allah için, menfaatsiz ibadet'],['Kurbet','Allah’a yaklaştıran iş'],['Ubûdiyet','Teslimiyet, kulluk'],['Mukayyed ibadet','Vakte bağlı'],['Muhayyer ibadet','Seçimlik'],['Vad’î hüküm','“Abdestsiz namaz olmaz”'],['Azîmet','İlkten konan asıl hüküm'],['İade','Vakit içinde tekrar'],['Kazâ','Vakit sonrası'],['Fâsit','Şartları eksik'],['Sünnet-i zevâid','Âdet sünneti'],['Haram li-ğayrihî','Cuma ezanında alışveriş']]},
+{t:'Temizlik',s:'Necâset, hades, su, abdest, gusül, teyemmüm',b:[
+['h','Temel kavramlar'],
+['vs','İki tür kirlilik',['Necâset (maddi)','Beden, elbise, namaz yerindeki hakiki pislik. Temizlenmesi: <b>necâsetten tahâret</b>.'],['Hades (hükmi)','Abdestsizlik, cünüplük. <b>Küçük hades</b> → abdest (tahâret-i suğrâ). <b>Büyük hades</b> (cünüplük, hayız, nifas) → gusül (tahâret-i kübrâ).']],
+['p','<b>Tahâret</b>: hem necâset hem hadesten, hatta kalbin kirlerinden temizlik. <b>Nezâfet</b>: yalnız maddi temizlik. Peygamber’in manevi temizleme görevi: <b>tezkiye</b>.'],
+['h','Necâset türleri'],
+['grid',[['Câmid / mâyi‘','Katı / akıcı'],['Mer’iyye / gayr-i mer’iyye','Kuruyunca görünen / görünmeyen'],['Galîza (ağır)','Katıysa ~3,5 g (1 dirhem), sıvıysa avuç içini aşan miktar namaza engel.',1],['Hafîfe (hafif)','Organın veya elbisenin dörtte birinden azı namaza engel olmaz.']]],
+['p','Affedilen miktarla namaz kılmak <b>mekruhtur</b>. Temizleme yolları: yıkama, kaynatma, silme, ovma, kurutma, kazıma, <b>istihâle</b> (kimyasal dönüşüm), tabaklama… En tabii yol <b>su</b>.'],
+['h','Sular'],
+['flow',[['Temiz ve temizleyici','Rengi, kokusu, tadı bozulmamış.'],['Temiz, temizleyici ama mekruh','Kedi, tavuk, yırtıcı kuş artığı.'],['Temiz ama temizleyici değil','Kullanılmış su (<b>mâ-i müsta‘mel</b>).'],['Temiz de değil','Pis sular.'],['Şüpheli','Eşek ve katır artığı.']]],
+['p','<b>Mutlak su</b>: tabii özelliğini koruyan su. <b>Mukayyet su</b>: içine bir şey katılıp özelliğini kaybeden. <b>İstibrâ</b>: idrar damlalarının kesilmesini beklemek. <b>İstincâ</b>: tuvalet sonrası temizlik.'],
+['h','Abdest'],
+['p','Farsça âb (su) + dest (el). Arapça <b>vudû</b> (parlaklık). Farzları 4 (ayette): <b>yüzü yıkamak, kolları dirseklerle yıkamak, başı meshetmek, ayakları topuklarla yıkamak</b>.'],
+['dik','<b>Niyet</b> dört mezhebin ittifakla kabul ettiği farzlardan değildir (Hanefîde sünnet). “Yüzü yıkamak” sünnet değil farzdır.'],
+['p','Sünnetleri: niyet, besmele, elleri bileklerle 3 kez yıkamak, ağız-burun (mazmaza, istinşak), misvak, parmak arası, başın tamamını meshetmek, boyun meshi, sıra, sağdan başlamak, üçer kez. Adabı: <b>kıbleye dönmek</b>, su sıçratmamak, ölçülü su, sonunda <b>kelime-i şehadet</b>.'],
+['p','Hükmü: namaz ve tilavet secdesi için <b>farz</b>; tavaf için Hanefîde <b>vacip</b>; ezberden Kur’an, ezan için mendup.'],
+['tbl',['Abdesti bozar','Not'],[['Önden-arkadan çıkan her şey','Yellenme dâhil'],['Vücuttan kan, irin akması','Yerine dağılmazsa bozmaz; Şâfiî: bozmaz'],['Ağız dolusu kusmak','Şâfiî: bozmaz'],['Bayılma, uyku, sarhoşluk',''],['Namazda kahkaha','Hanefî: abdest de bozulur'],['Mazeretin bitmesi','Teyemmümde su bulunca, mest süresi dolunca, özürlüde vakit çıkınca']]],
+['h','Mesh, gusül, teyemmüm'],
+['p','<b>Mesh</b>: ıslak elle silmek (mest, sargı). <b>Gusül</b>: tüm vücudu yıkamak; cünüplük, hayız, nifas sonrası farz. Cünüp: namaz, tilavet secdesi, tavaf, Mushaf tutma, camiye girme yasak.'],
+['p','<b>Teyemmüm</b>: hadesi gidermek için temiz toprağa elleri vurup yüz ve kolları meshetmek. Farzları 2: <b>niyet</b> ve <b>iki vuruş</b>. Gerekli olur: su yoksa veya kullanılamıyorsa. Bozan: abdesti bozan şeyler, mazeretin kalkması, namazda suyu görmek.'],
+['h','Kadınların özel halleri'],
+['tbl',['Hal','Bilgi'],[['Hayız','Hanefî: en az 3, en çok <b>10</b> gün. Şâfiî: 1–15 gün. Namaz kazası yok, oruç kaza edilir.'],['Nifas','Doğum sonrası kan'],['İstihâza','Özür kanı; hastalıktan. 3 günden az, 10 günden fazla gelen kan.']]],
+['cik',['Teyemmüm tanımı (4 sınavda)','Mutlak su (3 sınavda)','Necâsetten tahâret (4 sınavda)','“Hanefîlere göre hayız 10 günden fazla olabilir” → yanlış (3 sınavda)','Abdest sünneti olmayan → yüzü yıkamak · Abdest adabı → kıbleye dönmek, şehadet','Aynı abdestle birkaç vakit kılmak abdesti bozmaz']]
+],c:[['Hades','Hükmi kirlilik'],['Necâset','Maddi pislik'],['Tahâret-i suğrâ','Abdest'],['Tahâret-i kübrâ','Gusül'],['Galîza','Ağır necâset, 1 dirhem'],['Mâ-i müsta‘mel','Kullanılmış su: temiz ama temizletmez'],['İstihâle','Kimyasal dönüşümle temizlenme'],['İstibrâ','İdrar sızıntısının kesilmesini beklemek'],['Teyemmümün farzları','Niyet ve iki vuruş'],['İstihâza','Özür kanı']]},
+{t:'Namaz: Genel Esaslar',s:'Namazın farzları, vacipleri, sünnetleri, bozanlar',b:[
+['h','Namaz'],
+['p','Farsça; Arapçası <b>salât</b> (dua, rahmet). Kılan: <b>musallî</b>. Hanefîye göre farz, vacip, sünnet, nâfile. Yükümlülük şartları: Müslüman, bâliğ, akıllı. Farz ve vaciplerden önce-sonra kılınan sünnetlere <b>revâtib</b> denir.'],
+['h','12 farz'],
+['vs','6 şart + 6 rükün',['Şartlar (namaz öncesi)','Hadesten tahâret · Necâsetten tahâret · Setr-i avret · İstikbâl-i kıble · <b>Vakit</b> · Niyet'],['Rükünler (namaz içinde)','İftitah tekbiri · Kıyam · Kıraat · Rükû · Secde · Ka’de-i ahîre']],
+['ipu','Şartlar: <b>“Ha-Ne-Se-İs-Va-Ni”</b>. Rükünler: <b>“İf-Kı-Kı-Rü-Se-Ka”</b>.'],
+['dik','“<b>Vakit</b>” ve “<b>kâmet</b>” rükün değildir (vakit şarttır). Vakit namazın hem <b>farz olma sebebi</b> hem <b>edasının şartıdır</b>.'],
+['p','<b>Kıraat</b>: Kur’an’dan bir miktarı kendi işiteceği sesle okumak. Kıyam + kıraat + rükû + secde = 1 rekât.'],
+['h','Vacipler (Hanefî)'],
+['list',['Fâtiha okumak; farzların ilk iki rekâtında zamm-ı sûre','Fâtiha’yı sureden önce okumak','Secdede alınla birlikte burnu koymak','3-4 rekâtlıda ilk oturuş (ka’de-i ûlâ) ve tahiyyat','Sıraya (tertip) uymak, selam vermek','<b>Ta’dîl-i erkân</b> (Ebû Yusuf ve diğer mezheplere göre farz)','Vitirde <b>kunut</b>, bayramda üçer ilave tekbir','Sehiv ve tilavet secdesi']],
+['h','Sünnetler (Hanefî)'],
+['list',['Ezan ve kamet','İftitahta elleri kaldırmak; sağ el sol el üzerine','<b>Sübhâneke</b>','Rükû ve secdede üçer tesbih','Son oturuşta salli-bârik, dua','Selamda başı sağa sonra sola çevirmek']],
+['p','Sünnetlerin terki namazı bozmaz, sehiv secdesi gerektirmez. Adabı: <b>huşû</b> ve tevazu.'],
+['h','Mekruhlar, bozanlar, mekruh vakitler'],
+['grid',[['Mekruhlar','Özürsüz dayanmak, yürümek, kol sıvamak, secdeye ellerle inmek, elbiseyle oynamak.'],['Bozanlar (müfsit)','Konuşmak, yemek-içmek, özürsüz kıbleden dönmek, kahkaha, <b>özürsüz öksürmeye çalışmak</b>.',1],['Bozulmaz','<b>Rükû ve secdede tesbihleri terk</b> namazı bozmaz (sünnettir).'],['Bozmak vacip','Can-mal tehlikesi: yangın, acil hasta, yırtıcı hayvan.']]],
+['tbl',['Kerâhet vakitleri'],[['Güneş doğarken, bir-iki <b>mızrak boyu</b> yükselene kadar'],['Güneş tam tepedeyken (istivâ) öğle girene kadar'],['Güneş sararıp batana kadar']]],
+['h','Kur’an, ezan, cemaat'],
+['p','Namazın caiz olacağı kadar ezber farz-ı ayın; Fâtiha ve bir sure vacip. Okuma hatası: <b>zelletü’l-kârî</b>. Ezan Hanefîde vacip derecesinde sünnet-i müekkede; okuyan <b>müezzin</b>.'],
+['tbl',['Terim','Anlam'],[['İmâmet / iktidâ','İmamlık / imama uymak (muktedî, me’mûm)'],['Münferid','Tek başına kılan'],['Müdrik','İmamla baştan sona kılan; ilk rekâtın rükûunda yetişen'],['Lâhik','Başladığı halde uyku, abdest bozulması gibi sebeple bir kısmını kaçıran'],['Câmi','Büyük mescid (el-mescidü’l-câmi‘)']]],
+['p','İmamlık şartları: Müslüman, bâliğ, akıllı, yeterli ezber, <b>erkek</b>, özürsüz. Vaktinde kılınmayan farzın kazası <b>farz</b>, vitrin kazası <b>vacip</b>.'],
+['cik',['Rükün olmayan → <b>vakit</b>, kâmet (3 sınavda)','Kıraat tanımı (3 sınavda)','Bozmayan → tesbihleri terk (4 sınavda)','Sübhâneke ve elleri kaldırmak → sünnet','Kerâhet vakti → bir iki mızrak boyu','Şâfiî: imama uyan sessiz namazda Fâtiha okur (farz)']]
+],c:[['Musallî','Namaz kılan'],['Revâtib','Farzlarla birlikte kılınan sünnetler'],['Ka’de-i ahîre','Son oturuş, rükün'],['Ta’dîl-i erkân','Hanefîde vacip'],['Zamm-ı sûre','Fâtiha’dan sonra sure'],['Müdrik','İmamla baştan kılan'],['Lâhik','Arada kaçıran'],['Zelletü’l-kârî','Okuma hatası'],['Kerâhet vakti','Namazın mekruh olduğu vakit']]},
+{t:'Namaz Çeşitleri ve Hükümler',s:'Beş vakit, cuma, vacip ve nâfile namazlar, secdeler, cenaze',b:[
+['h','Farz namazlar'],
+['p','5 vakit ve cuma <b>farz-ı ayın</b>, cenaze <b>farz-ı kifâye</b>. 5 vakit, hicretten <b>1,5 yıl önce Mi‘râc</b>ta farz oldu; ertesi gün Cebrail imamlık yaparak vakitleri öğretti.'],
+['big',[['17','günlük farz rekât (2+4+4+3+4)'],['14','secde ayeti'],['23','vakit teşrik tekbiri'],['75','tesbih namazında her rekâtta tesbih']]],
+['tbl',['Namaz','Vakit'],[['Sabah','İkinci fecirden güneş doğana'],['Öğle','Zevâlden'],['İkindi','Öğle çıkınca, güneş batana'],['Akşam','Güneş batınca, şafak kaybolana'],['Yatsı','Şafak kaybolunca, fecre kadar']]],
+['p','<b>Cem‘u’s-salâteyn</b>: öğle-ikindi ya da akşam-yatsıyı bir vakitte kılmak.'],
+['h','Cuma'],
+['p','İlk cuma: hicret sırasında <b>Rânûnâ vadisi</b>, Benî Sâlim namazgâhı. İki rekât, farz-ı ayın. Cuma ezanında alışveriş yasak (Cuma 62/9).'],
+['vs','Cuma şartları',['Vücup (farz olma)','Erkek, hür, mukim, sağlıklı, mazeretsiz (+ Müslüman, akıllı, bâliğ)'],['Sıhhat (geçerlilik)','Devlet başkanı veya görevlisi, izinli ve açık cami, <b>öğle vakti</b>, <b>cemaat</b>, <b>hutbe</b>, yerleşim yeri']],
+['dik','Cumanın sıhhat şartlarında “vaaz” yoktur. Kılınmayan cuma kaza edilmez, yerine öğle kılınır.'],
+['h','Vacip, sünnet, nâfile'],
+['p','<b>Vacip</b>: vitir (3 rekât), bayram namazları, tavaf namazı, nezir. Bayram namazı Hanefîde vacip, Hanbelîde bir görüşe göre farz-ı kifâye.'],
+['grid3',[['Tahiyyetü’l-mescid','Camiye girince 2 rekât'],['Kuşluk (duhâ)','Güneş yükselince'],['Teheccüd','Uyuyup kalkınca gece'],['İstihâre','Hayırlısını istemek'],['Tesbih','4 rekât, her rekâtta 75 tesbih'],['Hâcet','İhtiyaç için'],['İstiskâ','Yağmur duası'],['Küsûf / husûf','Güneş / ay tutulması'],['Kandil','Özel namazı yok']]],
+['dik','<b>Teheccüd</b> vacip değil, nâfiledir. Sünnetlerin <b>her rekâtında</b> kıraat farzdır (“yalnız ilk rekâtta” yanlış).'],
+['h','Hastalık, yolculuk, korku'],
+['p','Hasta oturarak, yatarak <b>îmâ</b> ile kılar. Hanefîde yolculukta 4 rekâtlıları 2 kılmak <b>vacip</b>. Yolcu, mukim imama uyabilir ve 4 kılar. Korku namazı: <b>salâtü’l-havf</b>.'],
+['h','Secdeler'],
+['flow',[['Namaz secdesi','Her rekâtta iki; rükün'],['Sehiv secdesi','Yanılarak <b>farzın geciktirilmesi</b> veya <b>vacibin terki/geciktirilmesi</b>; son oturuşta sağa selamdan sonra'],['Tilâvet secdesi','Secde ayetini okuyunca veya duyunca'],['Şükür secdesi','Allah’a şükür için']]],
+['dik','Farzın <b>terki</b> sehiv secdesiyle telafi edilmez, namaz yeniden kılınır (ör. akşamın 3. rekâtında rükû yapılmaması).'],
+['h','Cenaze ve şehitlik'],
+['p','Yıkamak, kefenlemek, namaz, defin <b>farz-ı kifâye</b>. Kefen erkekte 3 parça (kamîs, izâr, lifâfe), kadında 5. Cenaze namazının rükünleri: <b>4 tekbir ve kıyam</b>; kıraat, rükû, secde yok; selam vacip.'],
+['vs','Şehit',['Dünya ve âhiret şehidi','Savaşta öldürülen; yıkanmaz, kanlı elbiseyle defnedilir.'],['Âhiret şehidi','Yaralandıktan sonra yer, içer, tedavi görür, sonra ölür.']],
+['cik',['Sehiv secdesi gerektiren → farzın te’hîri ve vacibin terki (4 sınavda)','Tilâvet secdesi (3 sınavda)','Yolcu mukim imama uyamaz → yanlış (3 sınavda)','Vacip olmayan → teheccüd · Revâtib → akşamın sünneti','Cumanın sıhhat şartları: hutbe, cemaat, vakit']]
+],c:[['17','Günlük farz rekât'],['Mi‘râc','5 vaktin farz kılındığı gece'],['Rânûnâ','İlk cuma'],['Teşrik tekbiri','Arefe sabahından bayramın 4. günü ikindiye, 23 vakit'],['Salâtü’l-havf','Korku namazı'],['Sehiv secdesi','Farz gecikmesi, vacip terki'],['İstiskâ','Yağmur duası'],['Lifâfe','Kefende sargı']]},
+{t:'Oruç',s:'Orucun hükümleri, bozanlar, keffâret, itikâf, fitre',b:[
+['h','Tanım ve tarih'],
+['p','<b>Savm / sıyâm</b>: geri durmak. İmsaktan güneş batana kadar yemekten, içmekten, cinsel ilişkiden uzak durmak. <b>Fecr-i kâzib</b> (yalancı, dikey) sonra <b>fecr-i sâdık</b> (gerçek, enine) → oruç başlar (imsak).'],
+['krit','Ramazan orucu <b>hicretin 2. yılı Şaban</b> ayında farz kılındı. Delili: <b>Bakara 2/183</b>. Farz olduğu icmâ ile sabit.'],
+['h','Oruç çeşitleri'],
+['tbl',['Hüküm','Örnek'],[['Farz','Ramazan, kazası da farz'],['Vacip','Adak (nezir); başlanıp bozulan nâfilenin kazası'],['Sünnet / mendup','Peygamber’in tavsiye ettiği günler'],['Haram','Ramazan bayramının 1. günü, Kurban bayramının 4 günü']]],
+['h','Şartlar'],
+['vs','Orucun şartları',['Farz olma','Akıllı, bâliğ, Müslüman'],['Edânın farz olması','+ <b>Sağlıklı</b> ve <b>mukim</b> olmak']],
+['p','Sıhhat şartları: <b>niyet</b> ve hayız-nifastan temiz olmak. Rükün: oruca aykırı şeylerden uzak durmak.'],
+['p','Müstehapları: sahuru geciktirmek, iftarı erkene almak, <b>sadaka</b>, <b>iftar yemeği vermek</b>, hurma veya suyla açmak, Kur’an, son on günde <b>itikâf</b>.'],
+['dik','Niyet sünnet değil şarttır. “Oruç tutmak istemeyen fidye ödeyerek kurtulur” <b>yanlış</b>.'],
+['h','Engeller ve ruhsatlar'],
+['p','Engel: <b>hayız, nifas</b>. Ruhsat: yolculuk, hastalık, yaşlılık, aşırı açlık-susuzluk, hamilelik-emzirme, tehdit. Kaza: bayram günleri dışında yılın her günü.'],
+['h','Bozanlar ve bozmayanlar'],
+['tbl',['Durum','Sonuç'],[['Bile bile cinsel ilişki; Hanefîde bile bile yemek-içmek, sigara','<b>Kaza + keffâret</b> (60 gün aralıksız oruç; gücü yetmezse 60 fakir doyurmak)'],['Hata ile boğaza su kaçması, orucun bozulduğunu sanıp yemek, kasten ağız dolusu kusmak, duman çekmek, nohut kadar artığı yutmak','<b>Sadece kaza</b>'],['Unutarak yemek, ihtilam, diş fırçalamak, yıkanmak, krem, istemeden toz yutmak, kan vermek','<b>Bozmaz</b>'],['Tadına bakmak, şekersiz sakız, ağır iş','<b>Bozmaz ama mekruh</b>']]],
+['dik','Oruçlu iken uyumak kazayı gerektirmez. Aldanmamak için alacağı gıdanın tadına bakmak mekruh <b>değildir</b>. Diyanet (2005): makattan fitil bozmaz; gıda ve keyif veren iğne bozar; oruçluya kan verilmesi bozar.'],
+['h','İtikâf ve fitre'],
+['p','<b>İtikâf</b> (‘akefe): Allah rızası için bir süre mescitte kalmak; <b>sünnet</b>, özellikle son on gün (vacip değil).'],
+['p','<b>Fitre</b> (sadakatü’l-fıtr): bayramda verilen malî ibadet; farz veya vacip. Yükümlülük <b>bayram sabahı imsakla</b> başlar; bayram namazından önce verilir. Usûl (anne, baba) ve fürû (çocuk, torun) hısımlarına verilmez.'],
+['cik',['Orucun sünnetleri → sadaka, iftar, itikâf (3 sınavda)','Bozmayan → unutarak yemek · Kazayı gerektirmeyen → uyumak','Kaza gerektiren → bozulduğunu sanıp yemek, hata ile su kaçması','Edânın şartı → sağlıklı, mukim · Farz olma → akıllı, Müslüman (reşit değil)','Fidye ile kurtulma → yanlış (2 sınavda) · Son 10 günde itikâf vacip → yanlış']]
+],c:[['Fecr-i sâdık','Gerçek fecir, imsak'],['Fecr-i kâzib','Yalancı fecir'],['Keffâret','60 gün oruç veya 60 fakir'],['Haram oruç','Bayram günleri'],['İtikâf','Mescitte kalmak, sünnet'],['Fitre','Bayram sabahı imsakla vacip olur'],['Bakara 2/183','Orucun farziyeti'],['Hicretin 2. yılı','Orucun farz kılınışı']]}
+],
+cmp:[
+['Aynî / kifâî','Aynî','Herkes bizzat yapar','Kifâî','Biri yapınca diğerlerinden düşer: cenaze namazı',''],
+['Teklîfî / vad’î','Teklîfî','Yap, yapma, serbest','Vad’î','Şart, sebep, mâni: abdestsiz namaz olmaz',''],
+['Edâ / iade / kazâ','Edâ, iade','Vaktinde; vakit içinde tekrar','Kazâ','Vakit çıktıktan sonra',''],
+['Azîmet / ruhsat','Azîmet','Asıl, ilkten konan hüküm','Ruhsat','Kolaylık',''],
+['Müekked / gayr-i müekked','Müekked','Sürekli yapıp ara sıra terk','Gayr-i müekked','Çok yapıp bazen terk; müstehap',''],
+['Hades / necâset','Hades','Hükmi kirlilik','Necâset','Maddi pislik',''],
+['Galîza / hafîfe','Galîza','1 dirhem / avuç içi','Hafîfe','Dörtte bir',''],
+['Şart / rükün','Şart','Namaz öncesi: tahâret, setr, kıble, vakit, niyet','Rükün','Namaz içi: tekbir, kıyam, kıraat, rükû, secde, son oturuş',''],
+['Müdrik / lâhik','Müdrik','Baştan sona imamla','Lâhik','Başlayıp bir kısmını kaçıran',''],
+['Sehiv / tilâvet','Sehiv','Yanılma telafisi','Tilâvet','Secde ayeti',''],
+['Kaza / keffâret','Sadece kaza','Hata, bozuldu sanıp yemek, kusmak','Kaza + keffâret','Bile bile ilişki, yemek-içmek',''],
+['Fecr-i kâzib / sâdık','Kâzib','Dikey, kaybolur','Sâdık','Enine, imsak','']
+],
+q:[
+[1,'İbadeti sırf Allah rızası için, menfaat beklemeden yapmaya ne denir?',['Tâat','Kurbet','Taabbüd','Ubûdiyet','Azîmet'],2,'Taabbüd.'],
+[1,'Cenaze namazı hangi ibadet türüne örnektir?',['Aynî','Kifâî','Mutlak','Muhayyer','Malî'],1,'Kifâî ibadet.'],
+[1,'Geçici bir sebebe bağlı olmadan ilkten konan bağlayıcı hükme ne denir?',['Ruhsat','Azîmet','Mâni','Sebep','Şart'],1,'Azîmet.'],
+[1,'Cuma ezanı okunurken alışveriş yapmanın hükmü nedir?',['Mubah','Tenzîhen mekruh','Dolaylı (li-ğayrihî) haram','Doğrudan haram','Vacip'],2,'Haram li-ğayrihî.'],
+[1,'Hz. Peygamber’in beyaz elbise giymesi gibi insani davranışları hangi sünnettir?',['Sünnet-i hüdâ','Müekked sünnet','Sünnet-i zevâid','Gayr-i müekked sünnet','Revâtib'],2,'Âdet sünneti.'],
+[1,'Bir ibadeti vakti çıktıktan sonra tam yapmaya ne denir?',['Edâ','İade','Kazâ','Azîmet','Fâsit'],2,'Kazâ.'],
+[2,'Hükmi kirliliğe ne ad verilir?',['Necâset','Hades','Nezâfet','İstihâle','İstincâ'],1,'Hades.'],
+[2,'Abdest veya gusülde kullanılmış su nasıldır?',['Temiz ve temizleyici','Temiz ama temizleyici değil','Pis','Şüpheli','Mekruh'],1,'Mâ-i müsta‘mel.'],
+[2,'Teyemmümün farzları hangileridir?',['Niyet ve iki vuruş','Yüz ve ayak','Besmele ve niyet','Üç vuruş','Niyet ve kıble'],0,'Niyet ve iki darbe.'],
+[2,'Hanefîlere göre hayızın en uzun süresi nedir?',['3 gün','7 gün','10 gün','15 gün','40 gün'],2,'10 gün; fazlası istihâza.'],
+[2,'Aşağıdakilerden hangisi abdestin farzıdır?',['Niyet','Ağza su vermek','Başı meshetmek','Boynu meshetmek','Sağdan başlamak'],2,'Dört farzdan biri.'],
+[3,'Aşağıdakilerden hangisi namazın rükünlerinden değildir?',['Kıyam','Kıraat','Vakit','Secde','Son oturuş'],2,'Vakit bir şarttır.'],
+[3,'Kur’an’dan bir miktarı kendi duyacağı sesle okumaya ne denir?',['Kıyam','Kıraat','Tilâvet','Teşehhüd','Tesbih'],1,'Kıraat.'],
+[3,'Hanefîlere göre aşağıdakilerden hangisi namazı bozmaz?',['Konuşmak','Kahkaha','Rükû ve secdede tesbihi terk','Yemek','Özürsüz kıbleden dönmek'],2,'Tesbihler sünnettir.'],
+[3,'İmamla namaza başlayıp uyku veya abdest bozulması yüzünden bir kısmını kaçıran kimdir?',['Müdrik','Mesbûk','Lâhik','Münferid','Muktedî'],2,'Lâhik.'],
+[3,'Aşağıdakilerden hangisi namazın sünnetidir?',['Kunut','Sübhâneke','Ta’dîl-i erkân','Fâtiha','Zamm-ı sûre'],1,'Sübhâneke sünnettir; diğerleri vacip.'],
+[4,'Sehiv secdesi hangi durumda gerekir?',['Farzın terki','Vacibin sehven terki','Sünnetin terki','Mekruh işlemek','Abdestin bozulması'],1,'Vacibin terki veya farzın geciktirilmesi.'],
+[4,'Aşağıdakilerden hangisi vacip namaz değildir?',['Vitir','Bayram namazı','Tavaf namazı','Teheccüd','Nezir namazı'],3,'Teheccüd nâfiledir.'],
+[4,'Günlük farz namazların toplam rekât sayısı kaçtır?',['15','17','20','40','23'],1,'2+4+4+3+4=17.'],
+[4,'İlk cuma namazı nerede kılındı?',['Kuba','Rânûnâ vadisi','Mescid-i Nebevî','Mekke','Bedir'],1,'Benî Sâlim namazgâhı, Rânûnâ.'],
+[4,'Cenaze namazının rükünleri nelerdir?',['Kıyam ve rükû','Dört tekbir ve kıyam','Kıraat ve secde','Selam ve tekbir','Niyet ve kıraat'],1,'4 tekbir ve kıyam.'],
+[5,'Ramazan orucu ne zaman farz kılındı?',['Hicretten önce','Hicretin 2. yılı Şaban','Hicretin 5. yılı','Mekke’nin fethinde','Veda haccında'],1,'Hicri 2, Şaban.'],
+[5,'Hangisi orucu bozar ve yalnız kazayı gerektirir?',['Unutarak yemek','Orucun bozulduğunu sanıp yemek','Bile bile ilişki','Diş fırçalamak','Uyumak'],1,'Sadece kaza.'],
+[5,'Orucun edâsının farz olması için hangi şart ek olarak aranır?',['Reşit olmak','Sağlıklı ve mukim olmak','Zengin olmak','Evli olmak','Hür olmak'],1,'Sağlıklı ve mukim.'],
+[5,'Fitre yükümlülüğü ne zaman başlar?',['Ramazanın ilk günü','Kadir gecesi','Bayram sabahı imsak','Bayram namazından sonra','Arefe akşamı'],2,'Bayram sabahı imsakla.'],
+[5,'Oruç keffâreti nedir?',['10 gün oruç','30 fakir doyurmak','60 gün aralıksız oruç','Kurban kesmek','Fitre vermek'],2,'Gücü yetmezse 60 fakir.']
+],
+freq:[['Teyemmüm',4,2],['Necâsetten tahâret',4,2],['Namazı bozmayan: tesbihleri terk',4,3],['Sehiv secdesi gerektirenler',4,4],['Taabbüd',3,1],['Azîmet',3,1],['Teklîfî hüküm',3,1],['Kifâî ibadet (cenaze)',3,1],['Mutlak su',3,2],['Hayız 10 günden fazla (yanlış)',3,2],['Namazın rüknü olmayan (vakit)',3,3],['Kıraat',3,3],['Yolcu namazı',3,4],['Tilâvet secdesi',3,4],['Orucun sünnetleri',3,5],['Fidye ile kurtulma (yanlış)',2,5],['Orucun şartları',4,5],['Kazayı gerektirmeyen (uyumak)',3,5],['Sünnet namazlarda kıraat',3,4],['Bayram namazı hükmü',3,4]],
+strat:'İbadet sorularının çoğu <mark>tanım ve “hangisi değildir”</mark> şeklinde. Yıllar arasında aynı sorular tekrar ediyor: teyemmüm, taabbüd, azîmet, kıraat, tilâvet secdesi, tesbihleri terk etmek, orucun şartları ve sünnetleri.',
+son:[['Ünite 1',['Taabbüd · Kurbet · Ubûdiyet','Aynî / kifâî (cenaze) · Mukayyed / mutlak · Muayyen / muhayyer','Teklîfî / vad’î · Azîmet / ruhsat · Edâ, iade, kazâ']],['Ünite 2',['Hades: küçük → abdest, büyük → gusül','Galîza 1 dirhem, hafîfe 1/4','Abdestin 4 farzı · Teyemmümün 2 farzı','Hayız 3–10 gün (Hanefî)']],['Ünite 3',['Şartlar: hades, necâset, setr, kıble, vakit, niyet','Rükünler: tekbir, kıyam, kıraat, rükû, secde, son oturuş','Tesbihleri terk bozmaz']],['Ünite 4',['17 rekât · 14 secde ayeti · 23 vakit teşrik','Sehiv: farz gecikmesi, vacip terki','Vacip: vitir, bayram, tavaf, nezir · Teheccüd nâfile','Cenaze: 4 tekbir + kıyam']],['Ünite 5',['Hicri 2 Şaban · Bakara 183','Edâ şartı: sağlıklı + mukim','Keffâret: 60 gün / 60 fakir','Fitre: bayram sabahı imsak']]]
+});
+C.push({k:'ah',n:'İslâm Ahlâk Esasları',s:'Ahlâk Esasları',code:'İLH103U',day:'Hafta sonu',col:'#7a2e5c',
+u:[
+{t:'İslâm ve Ahlâk',s:'Din, ahlak, ahlak ilmi, ahlak felsefesi, edep',b:[
+['h','Din'],
+['p','Peygamberlerin insanlığa öğrettiği hayat düzenine <b>din</b> denir. Klasik tanım: “Akıl sahiplerini <b>hüsn-i ihtiyarları</b> ile bizzat hayırlara sevk eden <b>ilahi vaz</b>.” Arapça din ile borç anlamındaki deyn aynı yazılır; Latince <b>religio = bağ</b>.'],
+['grid',[['Hüsn-i ihtiyar','İnsanın kendi isteğiyle, bilerek iyiyi seçmesi.'],['Sevk eden','Zorlamadan yönlendiren (motif).'],['Vaz-ı ilahi','Dini Allah koyar; tabii değildir.'],['Zevi’l-ukûl','Akıl sahipleri. Aklı olmayanın dini yoktur. İnsan: nâtık hayevân.']]],
+['p','İslam = <b>sahih iman (hakk)</b> + <b>salih amel (hayr)</b>. Hakkı kabul edip hayrı gerçekleştirmek.'],
+['h','Ahlak'],
+['krit','<b>Ahlak</b>: bir kişinin hayatında etkin olan veya toplumda genel kabul görmüş <b>davranış düzeni</b>. Sistemli kazanılmış alışkanlık “düşünmeden” karar verdirince <b>hulk / karakter / ikinci tabiat</b> olur.'],
+['p','Ahlaki eğitimin amacı: ahlaklı davranmayı <b>meleke / karakter</b> haline getirmek. Ahlaklı insanın göstergesi: iyiliği yapmayı ve kötülükten kaçmayı karakter haline getirmesi.'],
+['tbl',['Disiplin','Ne inceler?'],[['Ahlak psikolojisi','Davranış düzenini <b>ferdin iç dünyasını</b> dikkate alarak'],['Ahlak sosyolojisi','Düzenin <b>toplumca benimsenmesinin</b> fert üzerindeki etkisi'],['Ahlak ilmi','<b>Olması gerekeni</b> (normatif); ilkeleri sistemli öğretmek'],['Ahlak felsefesi','Ahlakiliğin varlığı, ahlaki terim ve önermelerin anlamı ve temellendirilmesi']]],
+['p','Klasik ahlak eserlerinin 3 sorunu: ahlaki davranışın <b>kuralları</b>, kuralların <b>nasıl uygulanacağı</b>, ahlaki <b>eğitimin amacı</b>.'],
+['h','Din ve ahlak'],
+['p','“Din samimiyettir.” “Güzel ahlakı tamamlamak için gönderildim.” “Sen yüksek bir ahlak üzeresin.” İki ahlak anlayışı: <b>faziletli olma</b> (sufiler, filozoflar) ve <b>kurallı yaşama</b> (muhaddis, fakih, kelamcı).'],
+['dik','“Ahlak dinin kaynağı ve dayanağıdır” → <b>yanlış</b> (3 sınavda). Ahlakilik dindarlığın tamamlayıcı parçasıdır.'],
+['orn','Ağaç diken Müslümanın meyvesinden insan ya da hayvan yerse <b>sadaka</b> olur: ağaç dikmek, başkasının varlığını sürdürmesine katkı olduğu için ahlaki bir fiildir. “Hayra vesile olan, onu yapan gibidir.”'],
+['h','Ahlak ve edep'],
+['p','<b>Hasen</b> hem ahlaki <b>iyi</b> hem estetik <b>güzel</b> demektir. Örnek literatür: <b>edebü’l-kâdî</b> (hakimin davranışı), <b>âdâbü’l-bahs ve’l-münâzara</b> (tartışma ahlakı). Fârâbî: el-Medînetü’l-fâzıla.'],
+['cik',['Davranış düzeni → ahlak · Peygamberlerin öğrettiği hayat düzeni → din (4 sınavda)','Toplumun benimsemesi → ahlak sosyolojisi · Ferdin iç dünyası → ahlak psikolojisi','Ahlaki eğitimin amacı → meleke/karakter (3 sınavda)','Hem iyi hem güzel → <b>hasen</b>','Ahlak dinin kaynağıdır → yanlış']]
+],c:[['Ahlak','Davranış düzeni'],['Hulk','Karakter, ikinci tabiat'],['Hüsn-i ihtiyar','İyiyi kendi isteğiyle seçmek'],['Hasen','Hem iyi hem güzel'],['Ahlak sosyolojisi','Toplumun benimsemesinin ferde etkisi'],['Ahlak psikolojisi','Ferdin iç dünyası'],['Ahlak felsefesi','Ahlaki önermelerin anlam ve temeli'],['Religio','Bağ']]},
+{t:'İslâm Ahlâkının Kaynakları',s:'Nakil ve akıl, Kur’an, Hz. Peygamber, eserler',b:[
+['h','Kaynak'],
+['p','<b>Ahlaki görecelik (rölativizm)</b>: davranış düzenleri arasında makul tercih yapılamayacağını, bütün kararların eşdeğer (değersiz) olduğunu savunan tavır.'],
+['p','Kaynağın üç anlamı: ahlakın <b>varlık</b> kaynağı, <b>bilgi</b> kaynağı, <b>sistematik düşünce</b> kaynağı. Ahlaki bilginin önemli kısmı <b>yol-yordam bilgisi</b>dir; ahlaklı insanları gözleyerek öğrenilir.'],
+['vs','Ana kaynaklar: nakil ve akıl',['Nakil = güneş','Vahiy; Peygamber’in hayatında gerçekleşir, sahabe gözleyerek üstlenir, sonraki nesillere <b>tevatür</b>le geçer.'],['Akıl = göz','Kendi başına kural koymaz; <b>naklin anlaşılması</b> ve ahlakın <b>ilim haline getirilmesi</b>dir.']],
+['krit','Nakli güneşe, aklı göze benzeten: <b>Gazzâlî</b>. İslam ahlakının ana kaynağı: <b>akıl ve nakil</b> (felsefi eser, edebi eser, siyasetname değil).'],
+['h','Hz. Peygamber'],
+['list',['“Rasulde sizin için <b>üsve-i hasene</b> (en güzel örnek) vardır” → <b>Ahzâb 33/21</b>','“Sen büyük bir ahlak üzeresin” → Kalem 68/4','“Âlemlere rahmet” (Enbiyâ 21/107) → rahmet = <b>varoluş imkânı</b>; Peygamber insanlığa <b>yeni bir varoluş imkânı</b> sağladı','“Emrolunduğun gibi dosdoğru ol” (Hûd 11/112) → bir kural/norm; Ahzâb ve Nisâ 4/59 → ilke']],
+['p','Bir fiile ahlaki değer veren, Peygamber’in onu yapması, tavsiye etmesi ya da yasaklamasıdır. Sahabenin ittifakla, tevatürle yaşayarak naklettiği ana çerçeveye <b>zarurât-ı diniye</b> denir. Tevatürde <b>varlık ile bilgi özdeştir</b>.'],
+['p','Abdullah Draz: Kur’an kuralları hem katı hem esnek, sertlikle yumuşaklığı birleştirir.'],
+['h','İlim olarak ahlak'],
+['flow',[['Tasnif','Rivayetleri sınıflamak'],['Tafsil','Fasıllara ayırmak'],['Tahsil','Anlamak'],['Tahkik','Yeni durumlara uygulama yöntemi']]],
+['p','İslam ahlakının <b>rivayet</b> (varlık ve bilgisi) ve <b>dirayet</b> (sistematik anlama, savunma, öğretme) kısmı vardır.'],
+['h','Eserler'],
+['tbl',['Tür','Örnekler'],[['Hadis','Kütüb-i sitte; Buhârî <b>el-Edebü’l-müfred</b>; Abdullah b. Mübârek <b>Kitâbü’z-Zühd ve’r-rekâik</b>'],['Edep','Mâverdî <b>Edebü’d-dünyâ ve’d-dîn</b>; âdâbü’l-bahs; edebü’l-kazâ'],['Tasavvuf','Muhâsibî er-Riâye · Kelâbâzî et-Taarruf · Mekkî Kûtü’l-kulûb · Serrâc el-Lüma‘ · Kuşeyrî er-Risâle · Hücvîrî Keşfü’l-mahcûb · Gazzâlî İhyâ · Sühreverdî Avârif · <b>İbn Arabî el-Fütûhât el-Mekkiyye</b> · Mevlânâ Mesnevî'],['Felsefe','Kindî, Ebû Bekir er-Râzî, İhvân-ı Safâ, Fârâbî, İbn Sînâ, <b>İbn Miskeveyh</b>, Gazzâlî, Fahreddin er-Râzî']]],
+['dik','İbn Rüşd’ün <b>Tehâfütü’t-Tehâfüt</b>’ü tasavvufi ahlak eseri <b>değildir</b>.'],
+['cik',['Ahlaki görecelik (5 sınavın 5’inde!)','Üsve-i hasene → Ahzâb suresi','Aklın rolü → naklin anlaşılması, ahlakın ilim haline gelmesi (4 sınavda)','Güneş-göz benzetmesi → Gazzâlî (3 sınavda)','Âlemlere rahmet → yeni varoluş imkânı','Fütûhât → İbn Arabî · Kitâbü’z-Zühd → Abdullah b. Mübârek']]
+],c:[['Ahlaki görecelik','Bütün kararlar eşdeğer'],['Üsve-i hasene','Ahzâb 33/21'],['Nakil = güneş','Akıl = göz (Gazzâlî)'],['Zarurât-ı diniye','Tevatürle nakledilen ana çerçeve'],['Rahmet','Varoluş imkânı'],['Tahkik','Yeni durumlara uygulama yöntemi'],['el-Edebü’l-müfred','Buhârî'],['el-Fütûhât el-Mekkiyye','İbn Arabî']]},
+{t:'İslâm Ahlâk Teorileri',s:'Kuralcı ve karakterci teoriler',b:[
+['h','Ahlak teorisi'],
+['p','<b>Ahlak teorisi</b>: ahlakın temel kavram, ilke ve kurallarını temellendiren düzenli, tutarlı açıklamalar. Sorular: İnsan nedir? İyi ve kötü fiiller neler? Fiili iyi/kötü yapan ne? Neden iyiyi seçeriz? İyiyi gerçekleştirmek için ne yapmalı? (“<b>Varlığın doğası nedir?</b>” bu sorular arasında yok.)'],
+['p','Râgıb el-İsfahânî: insan üç görev için yaratıldı: <b>yeryüzünü imar</b>, <b>ibadet</b>, <b>Allah’ın halifesi olmak</b>.'],
+['tree',''],
+['tbl',['Grup','Alt türler','Özellik'],[['A. Kuralcı','Nassî ahlak; kelami ahlak (Mu’tezile, Eş’arî, Mâtürîdî)','Ahlakı önermeler, emir-yasak, iyi-kötü fiil tasviri olarak ifade eder'],['B. Karakterci','Felsefi ahlak; tasavvufi ahlak','Ahlakı bir <b>yeti / meleke</b> olarak görür']]],
+['h','Nassî ahlak'],
+['p','Hadisçi, müfessir, fakihlerin yaklaşımı. Helal-haram, sevap-günah. Doğru için: hayır, birr, kıst, adl, hakk, ma’rûf, takva; doğru fiiller <b>salihat</b>, yanlışlar <b>seyyiat</b>.'],
+['h','Kelami teoriler'],
+['tbl',['Mezhep','Görüş'],[['Mu’tezile','İnsan kendi fiillerini yaratır. Ahlaki değerler <b>mutlaktır</b>, fiillerin değişmez niteliğidir; akıl ve din yalnız açığa çıkarır. Ahlaki iyinin bilgisi <b>zorunlu (zaruri) bilgi</b>dir. <b>İstitaat</b> fiilden önce vardır.'],['Eş’arî','Hayır ve şerrin yaratıcısı Allah; şer yaratması zulüm değildir. <b>Akıl kendi başına bir şeyi ahlaki/dini vazife yapamaz</b>; vahiy belirler. Zorunlu ve kazanılmış tüm fiilleri Allah yaratır.'],['Mâtürîdî','Fiiller <b>yaratma yönünden Allah’a, kazanma (kesb) yönünden kişiye</b> aittir; insan hür iradesiyle seçer. Değerler mutlak ve göreli olarak ikiye ayrılır.']]],
+['krit','Mu’tezile’nin beş esası (<b>usûl-i hamse</b>): <b>Tevhid, Adalet, Emr bi’l-ma’rûf nehy ani’l-münker, Va’d ve va’îd, el-Menzile beyne’l-menzileteyn</b>. Ahlak için en önemlisi <b>adalet</b>.'],
+['ipu','<b>“TAEVM”</b>: Tevhid, Adalet, Emr-i ma’ruf, Va’d-va’îd, Menzile. <b>İstitaat</b> ve <b>içtihad</b> beş esastan değildir (tuzak!).'],
+['p','Eş’arî, Mu’tezile’ye 3 konuda karşı çıktı: halku’l-Kur’an, rü’yetullah, kulların fiilleri.'],
+['h','Karakterci teoriler'],
+['p','Fârâbî, İbn Sînâ ve Gazzâlî’nin ortak tarifi: ahlak, “insan nefsinden <b>düşünüp taşınmaya gerek kalmadan</b> fiillerin çıkmasını sağlayan <b>meleke</b>.” İyi meleke fazilet, kötü meleke rezilet doğurur.'],
+['vs','Felsefi hikmet',['Nazari hikmet','Teorik'],['Ameli hikmet','<b>Ahlak, tedbîrü’l-menzil</b> (ev idaresi), <b>siyâsetü’l-müdün</b> (siyaset)']],
+['p','<b>Tasavvufi ahlak</b>: kötü huy ve çirkin davranışların kaynağı <b>nefis</b>tir; seyr ü sülûk önemlidir. İslam filozof ve mutasavvıfları <b>karakterci</b> dille yazdı.'],
+['cik',['Mâtürîdî: yaratma Allah’a, kazanma kişiye (5 sınavın 5’inde!)','Usûl-i hamse’den olmayan → istitaat / içtihad (4 sınavda)','Kaynağı nefis gören → tasavvufi ahlak (4 sınavda)','Değerler mutlak → Mu’tezile · Akıl vazife koyamaz → Eş’arî','Ahlak teorisi tanımı · Karakterci teori · Ameli hikmet']]
+],c:[['Usûl-i hamse','Tevhid, adalet, emr-i ma’ruf, va’d-va’îd, menzile'],['İstitaat','Fiili yapma gücü; beş esastan değil'],['Kesb','Kazanma; Mâtürîdî/Eş’arî'],['Salihat / seyyiat','Doğru / yanlış fiiller'],['Ameli hikmet','Ahlak, ev, siyaset'],['Tasavvufi ahlak','Kötülüğün kaynağı nefis'],['Râgıb el-İsfahânî','İmar, ibadet, halifelik'],['Meleke','Düşünmeden fiil çıkaran yeti']]},
+{t:'İslâm Ahlâkının Temel Kavramları',s:'Hayat, halifelik, hürriyet, vazife, vicdan',b:[
+['h','Hayat ve insan'],
+['p','Ahlak ilmi ve felsefesinin konusu <b>insan fiilleri</b>dir. İslam ahlakının temel kavramı <b>hayat</b> (dünya ve âhiret bütünlüğü). Kavram dilden bağımsız varlık; dildeki ifadesi <b>terim / ıstılah</b>.'],
+['grid',[['Eşref-i mahlûkat','Yaratılmışların en şereflisi'],['Halîfetullah fi’l-arz','Yeryüzünde Allah’ın halifesi (Bakara 2/30-33); Allah adına iş yürüten'],['Tecelligâh','İnsan, Allah’ın isim ve sıfatlarının en yüce tecelli yeri; bu yüzden en şerefli',1],['Kalp','Hakk’ın nazargâhı; beden halkın nazargâhı']]],
+['h','Hürriyet ve vazife'],
+['krit','<b>İrade özgürlüğü</b>: insanın hangi fiili yapacağına ve neyi tercih edeceğine <b>kendisinin karar verebilmesi</b>. Ahlakın ön şartıdır; fiillerin ahlaki değer kazanması ve <b>sorumluluk</b> için zorunludur. İnsan <b>fâil-i muhtâr</b>dır (yaptıklarında özgür).'],
+['p','<b>İhtiyar</b>: bilerek hayra yönelmek. Gazzâlî: insan <b>“ihtiyara mecbur”</b>, yani hayırla şer arasında seçim yapmak zorundadır. Kant: <b>ahlaki otonomi</b>; insanın kendine zulmetmeyeceğini varsaydı. İslam’da ise insan <b>nefsine zulmedebilir</b>.'],
+['p','Vazife dışarıdan yüklenen mecburiyet değil, insandaki hayır hissinin etkinleşmesidir. Fayda vazifenin esası değil, sonucudur.'],
+['h','Hayır, vicdan, dayanışma'],
+['list',['<b>Mutlak hayr</b>: varlığı muhafaza etmek ve geliştirmek','<b>Salih amel</b>: diğer insan ve varlıkları koruyup geliştiren eylemler','Sorumluluk yerine gelmeyince ilk yaptırım: <b>vicdan azabı</b>','<b>Ülfet</b>: insanların birbirine bağımlılığını fark edip bunu şuurlu bir bağa dönüştürmesi','<b>İsti‘âne (dayanışma)</b>: toplumların teşkilatlanma ilkesi; Azîzüddin <b>Nesefî</b>’ye göre insan-ı kâmilin en önemli vazifesi: <b>insanlara yardım ve dayanışma</b>','<b>Makâsıdü’ş-şerîa</b>: aklı, dini, nesli, nefsi ve malı korumak','Âhiret bilinciyle davranışlara çeki düzen vermek']],
+['dik','“İnsan müstağni (kimseye muhtaç olmayan) bir varlıktır” ifadesi muhtaç olma şuuruyla <b>bağdaşmaz</b>.'],
+['cik',['Ahlak ilminin konusu → insan fiilleri (5 sınavın 4’ünde)','İrade hürriyeti / özgürlüğü (5 sınavda)','Vicdan azabı (3 sınavda)','Ülfet (2 sınavda) · Mutlak hayr · Salih amel','Eşref-i mahlûkat → isim ve sıfatların tecellisi','Nesefî → yardım ve dayanışma · Makâsıdü’ş-şerîa','Fâil-i muhtâr · İhtiyara mecbur']]
+],c:[['Fâil-i muhtâr','Yaptıklarında özgür'],['İhtiyara mecbur','Hayırla şer arasında seçmek zorunda (Gazzâlî)'],['Ülfet','İnsanlar arası şuurlu bağ'],['Mutlak hayr','Varlığı korumak ve geliştirmek'],['Vicdan azabı','İlk yaptırım'],['Makâsıdü’ş-şerîa','Akıl, din, nesil, can, mal'],['Nesefî','İnsan-ı kâmil: yardım, dayanışma'],['Ahlaki otonomi','Kant']]},
+{t:'Güzel Ahlâk: Faziletler',s:'Nefsin güçleri ve dört temel erdem',b:[
+['h','Fazilet ve rezilet'],
+['p','Fazilet iyi fiilleri, rezilet kötü fiilleri doğuran melekedir. İslam ahlakı fazilet, rezilet ve <b>vicdan</b> üçgeninde belirlenir. Kur’an’da güzel ahlak için kullanılan kavramlar arasında <b>fıtrat yoktur</b>.'],
+['p','<b>İbn Hazm</b> (Endülüs; el-Ahlâk ve’s-siyer): akıllı olmayı kulluk bilinci ve erdemli olmak olarak tanımlar; aklın zıddı ahmaklıktır. Gazzâlî: Mîzânü’l-amel. Şablonu geliştirenler: Tûsî, Devvânî, <b>Kınalızâde</b> (Ahlâk-ı Alâî).'],
+['h','Üç nefis, üç güç'],
+['tbl',['Nefis','Güç','Erdem (orta hal)'],[['Nebatî','Şehevî kuvve (arzu)','<b>İffet</b>'],['Hayvanî','Gazabî kuvve (öfke)','<b>Cesaret</b>'],['Melekî','Nutuk kuvvesi','<b>Hikmet</b>']]],
+['p','İnsan <b>âlem-i sağîr</b> (küçük âlem, mikrokozmos), “zübde-i âlem”dir.'],
+['h','Dört temel erdem'],
+['grid',[['Hikmet','Eşya hakkında bilgi edinme gücü. Eksiği <b>ahmaklık</b>. Altında: zekâ, çabuk anlama, zihin açıklığı, <b>kolay öğrenme, iyi düşünme, ezberleme</b>, hatırlama.'],['Cesaret','<b>Öfke (gazap) gücü</b>nün orta hali; üstünlük sağlama güdüsü. Fazlası saldırganlık, eksiği korkaklık. Altında: sebat, yumuşak huy, dayanıklılık, <b>tevazu</b>, onur, rikkat.',1],['İffet','Şehvet gücünün orta hali. Altında: hayâ, sabır, kanaat, vakar, cömertlik, <b>kerem</b>.'],['Adalet','Bütün aşırılıkların ortası, erdemlerin <b>en tam ve ortağı</b>. Altında: sadakat, <b>ülfet</b>, vefa, şefkat, insaf.',1]]],
+['krit','<b>İbn Rüşd</b>: adalet, bilgelik, yiğitlik, ölçülülük (iffet) ve cömertlikten oluşan dört erdemin toplumda gerçekleşmesinin <b>teminatıdır</b>. Kindî: cesaret, gerekeni yapmak için riski göze almaktır.'],
+['dik','<b>Tevazu → cesaret</b> altında (iffet değil!). <b>Kerem → iffet</b> altında, adalet değil. <b>Dayanıklılık → cesaret</b> altında, adalet değil.'],
+['cik',['Cesaret / öfke gücü (4 sınavda)','Adalet: erdemlerin en tamı · İbn Rüşd (4 sınavda)','Kur’an’da fazilet kavramı olmayan → fıtrat (4 sınavda)','Adalete dahil olmayan → kerem, dayanıklılık','Kolay öğrenme, ezberleme → hikmet · İbn Hazm']]
+],c:[['Hikmet','Nutuk gücü; altında zekâ, ezber'],['Cesaret','Gazap gücü; altında tevazu, sebat'],['İffet','Şehvet gücü; altında hayâ, kerem'],['Adalet','Erdemlerin en tamı; altında ülfet, vefa'],['İbn Rüşd','Adalet diğer erdemlerin teminatı'],['İbn Hazm','Akıllı olmak = erdemli olmak'],['Kınalızâde','Ahlâk-ı Alâî'],['Âlem-i sağîr','Küçük âlem: insan']]}
+],
+cmp:[
+['Ahlak psikolojisi / sosyolojisi','Psikoloji','Ferdin iç dünyası','Sosyoloji','Toplumun benimsemesinin ferde etkisi',''],
+['Ahlak ilmi / felsefesi','İlim','Olması gerekeni sistemli öğretir','Felsefe','Ahlaki önermelerin anlam ve temelleri',''],
+['Nakil / akıl','Nakil','Güneş; asıl kaynak','Akıl','Göz; naklin anlaşılması',''],
+['Kuralcı / karakterci','Kuralcı','Önermeler, emir-yasak','Karakterci','Meleke, yeti (filozof, sufi)',''],
+['Mu’tezile / Eş’arî','Mu’tezile','İnsan fiilini yaratır; değerler mutlak, akılla bilinir','Eş’arî','Allah yaratır; akıl vazife koyamaz',''],
+['Eş’arî / Mâtürîdî','Eş’arî','Tüm fiilleri Allah yaratır','Mâtürîdî','Yaratma Allah’a, kazanma kişiye',''],
+['Felsefi / tasavvufi ahlak','Felsefi','Akli, teorik; hakikatin ölçüsü akıl','Tasavvufi','Kötülüğün kaynağı nefis; seyr ü sülûk',''],
+['Cesaret / iffet','Cesaret','Öfke gücü; tevazu, sebat','İffet','Şehvet gücü; hayâ, kerem, sabır',''],
+['Hikmet / adalet','Hikmet','Bilgi gücü; ezber, zekâ','Adalet','Orta yol; sadakat, ülfet','']
+],
+q:[
+[1,'Bir kişinin hayatında etkin olan veya toplumda kabul görmüş davranış düzenine ne denir?',['Din','Ahlak','Örf','Hukuk','Edep'],1,'Ahlak.'],
+[1,'Davranış düzenini ferdin iç dünyasını dikkate alarak inceleyen disiplin hangisidir?',['Ahlak sosyolojisi','Ahlak psikolojisi','Ahlak felsefesi','Ahlak ilmi','Kelam'],1,'Ahlak psikolojisi.'],
+[1,'Hem ahlaki iyiyi hem estetik güzeli ifade eden kavram hangisidir?',['Hayr','Hasen','Birr','Kubh','Hikmet'],1,'Hasen.'],
+[1,'İslam’da ahlaki eğitimin asıl amacı nedir?',['Kuralları ezberletmek','Ahlaklı davranmayı meleke haline getirmek','Cezalandırmak','Toplumu düzenlemek','Felsefe öğretmek'],1,'Meleke/karakter.'],
+[1,'Din ile ahlak ilişkisi için hangisi yanlıştır?',['Ahlakilik dindarlığın parçasıdır','Din samimiyettir','Ahlak dinin kaynağıdır','Peygamber ahlakı tamamlamak için gönderildi','Din hayırlara sevk eder'],2,'Ahlak dinin kaynağı değildir.'],
+[2,'Bütün kararların eşdeğer olduğunu savunan tavır hangisidir?',['Ahlaki mutlakçılık','Ahlaki görecelik','Faydacılık','Tasavvuf','Kuralcılık'],1,'Rölativizm.'],
+[2,'“Üsve-i hasene” ayeti hangi surededir?',['Kalem','Enbiyâ','Ahzâb','Nisâ','Hûd'],2,'Ahzâb 33/21.'],
+[2,'Nakli güneşe, aklı göze benzeten düşünür kimdir?',['İbn Rüşd','Gazzâlî','Fârâbî','Kindî','İbn Hazm'],1,'Gazzâlî.'],
+[2,'“el-Fütûhât el-Mekkiyye” kimin eseridir?',['Kuşeyrî','Gazzâlî','İbn Arabî','Mevlânâ','Hücvîrî'],2,'İbn Arabî.'],
+[2,'İslam ahlakında aklın rolü nedir?',['Bağımsız kural koymak','Naklin anlaşılması ve ahlakın ilim haline gelmesi','Vahyi değiştirmek','Yalnız siyaset','Görecelik'],1,'Akıl naklin anlaşılmasıdır.'],
+[3,'Fiilleri yaratma yönünden Allah’a, kazanma yönünden kişiye ait gören mezhep hangisidir?',['Mu’tezile','Eş’arî','Mâtürîdî','Cebriye','Hâricî'],2,'Mâtürîdî.'],
+[3,'Aşağıdakilerden hangisi Mu’tezile’nin beş esasından biri değildir?',['Tevhid','Adalet','İstitaat','Va’d ve va’îd','Menzile beyne’l-menzileteyn'],2,'İstitaat beş esastan değildir.'],
+[3,'Kötü huyların kaynağını nefis olarak gören teori hangisidir?',['Nassî','Kelami','Felsefi','Tasavvufi','Kuralcı'],3,'Tasavvufi ahlak.'],
+[3,'Ahlak, ev idaresi ve siyaset hangi hikmetin altındadır?',['Nazari','Ameli','İlahi','Tabii','Mantıki'],1,'Ameli hikmet.'],
+[3,'Ahlakı bir meleke olarak gören yaklaşım hangisidir?',['Nassî','Kuralcı','Karakterci','Kelami','Görecelik'],2,'Karakterci teori.'],
+[4,'Ahlak ilmi ve felsefesinin konusu nedir?',['Varlık','İnsan fiilleri','Evren','Dil','Toplum'],1,'İnsan fiilleri.'],
+[4,'Sorumluluk yerine getirilmeyince karşılaşılan ilk yaptırım hangisidir?',['Hapis','Vicdan azabı','Kınama','Tazminat','Dışlanma'],1,'Vicdan azabı.'],
+[4,'Gazzâlî’nin “ihtiyara mecbur” ifadesi ne demektir?',['İnsan seçemez','İnsan hayırla şer arasında seçmek zorundadır','İnsan özgür değildir','İnsan hep iyiyi seçer','Kader yoktur'],1,'Seçim zorunluluğu.'],
+[4,'Azîzüddin Nesefî’ye göre insan-ı kâmilin en önemli vazifesi nedir?',['İbadet','Yardım ve dayanışma','İlim','Cihad','Zühd'],1,'İsti‘âne.'],
+[4,'Akıl, din, nesil, can ve malı korumak hangi kavramla ifade edilir?',['Usûl-i hamse','Makâsıdü’ş-şerîa','Zarurât-ı diniye','Ameli hikmet','Edep'],1,'Makâsıdü’ş-şerîa.'],
+[5,'Tevazu hangi temel erdemin altındadır?',['Hikmet','Cesaret','İffet','Adalet','Sabır'],1,'Cesaret.'],
+[5,'Cesaret erdemi nefsin hangi gücüyle ilgilidir?',['Şehvet','Öfke (gazap)','Nutuk','Hafıza','Hayal'],1,'Gazap gücü.'],
+[5,'Adaleti diğer dört erdemin toplumda gerçekleşmesinin teminatı gören filozof kimdir?',['İbn Sînâ','Fârâbî','İbn Rüşd','Kindî','Miskeveyh'],2,'İbn Rüşd.'],
+[5,'Kur’an’da güzel ahlak için kullanılan kavramlardan hangisi değildir?',['Birr','Ma’rûf','Takva','Fıtrat','Hayr'],3,'Fıtrat.'],
+[5,'Kolay öğrenme ve ezberleme hangi erdemin altındadır?',['Hikmet','Cesaret','İffet','Adalet','Kerem'],0,'Hikmet.']
+],
+freq:[['Ahlaki görecelik',5,2],['Mâtürîdî: yaratma Allah’a, kazanma kişiye',5,3],['Ahlak ilminin konusu: insan fiilleri',4,4],['Mu’tezile beş esası (değildir)',4,3],['Tasavvufi ahlak: nefis',4,3],['Kur’an’da fazilet kavramı olmayan: fıtrat',4,5],['Cesaret / öfke gücü',4,5],['Aklın kaynak değeri',4,2],['İrade hürriyeti',5,4],['Ahlaki eğitimin amacı',3,1],['Din (peygamberlerin hayat düzeni)',3,1],['Gazzâlî güneş-göz',3,2],['Vicdan azabı',3,4],['Ahlak dinin kaynağı (yanlış)',3,1],['Adalet: erdemlerin en tamı, İbn Rüşd',4,5],['Ahlak teorisi tanımı',3,3],['Ülfet',2,4],['Üsve-i hasene: Ahzâb',2,2],['Tevazu / kerem / dayanıklılık yeri',3,5],['Ameli hikmet',2,3]],
+strat:'Ahlak sorularının çoğu <mark>tanım eşleştirme</mark>. Ahlaki görecelik, Mâtürîdî tanımı, tasavvufi ahlak (nefis), usûl-i hamse, irade hürriyeti ve dört erdem neredeyse her yıl çıkıyor. Erdemlerin altındaki alt erdemler (tevazu → cesaret) tuzak soru oluyor.',
+son:[['Ünite 1',['Ahlak = davranış düzeni; din = peygamberlerin öğrettiği hayat düzeni','Psikoloji: iç dünya · Sosyoloji: toplumun etkisi','Hasen: iyi + güzel']],['Ünite 2',['Ahlaki görecelik · Ahzâb 33/21 üsve-i hasene','Nakil güneş, akıl göz (Gazzâlî)','Rahmet = varoluş imkânı · Fütûhât = İbn Arabî']],['Ünite 3',['Usûl-i hamse: tevhid, adalet, emr-i ma’ruf, va’d-va’îd, menzile','Mâtürîdî: yaratma Allah, kazanma kul','Tasavvuf: nefis · Ameli hikmet: ahlak, ev, siyaset']],['Ünite 4',['Konu: insan fiilleri · İrade hürriyeti şart','Vicdan azabı · Ülfet · Mutlak hayr','Nesefî: dayanışma · Makâsıd: 5 zaruri']],['Ünite 5',['Hikmet (nutuk) · Cesaret (gazap) · İffet (şehvet) · Adalet','Tevazu → cesaret · Kerem → iffet','İbn Rüşd: adalet teminattır · Fıtrat fazilet kavramı değil']]]
+});
+C.push({k:'ta',n:'İlk Dönem İslâm Tarihi',s:'İslâm Tarihi',code:'İLH1004',day:'Hafta sonu',col:'#8a4b14',
+u:[
+{t:'İslâm Öncesi Arabistan',s:'Coğrafya, devletler, Mekke, Kâbe, câhiliye toplumu',b:[
+['h','Coğrafya'],
+['p','Batıda Kızıldeniz kıyısında <b>Tihâme</b>, doğusunda <b>Hicaz</b> (Mekke, Medine, Tâif), ortada <b>Necid</b>. Yemâme ile Bahreyn’e el-Arûd denir.'],
+['h','Devletler'],
+['tbl',['Bölge','Devlet','Merkez / not'],[['Güney','Maîn, <b>Sebe</b>, Himyer','Sebe’nin merkezi Me’rib'],['Kuzey','<b>Nabatîler</b>','Başkent <b>Petra</b>'],['Kuzey','Tedmürlüler','Palmira'],['Kuzey','<b>Gassânîler</b>','Kahtânî, Suriye; Bizans’a bağlı, Hıristiyan'],['Kuzey','<b>Hîreliler (Lahmîler)</b>','Sâsânîlere bağlı']]],
+['h','Mekke ve Kâbe'],
+['p','Kâbe yeryüzünde Allah’a kulluk için yapılan <b>ilk mâbed</b>dir. Bilinen tarihi Hz. İbrahim’e iner; Hz. İbrahim ve İsmail Kâbe’yi <b>yeniden</b> inşa etti (“ilk defa onlar inşa etti” ifadesi yanlış sayıldı).'],
+['p','Mekke’nin isimleri <b>Harem, el-Beledü’l-Emîn, el-Beledü’l-Harâm</b> → şehrin <b>güvenli</b> olması. Önce İsmail, sonra Cürhümlüler; Huzâalılar (<b>Amr b. Luhay</b>, putperestliği getirdi); sonra <b>Kusay b. Kilâb</b> Kureyş’i Mekke’ye hâkim kıldı.'],
+['krit','<b>Kusay</b>: Mekke’nin dinî-siyasi yönetimini (riyâset) üstlendi; <b>Dârü’n-Nedve</b>’yi (Kureyş meclisi) kurdu.'],
+['grid',[['Hicâbe (sidâne)','Kâbe’nin bakımı, kapısı, <b>anahtarları</b>.',1],['Sikâye','Hacılara su.'],['Rifâde','Hacıları ağırlama, yiyecek.'],['Kıyâde','<b>Ordu kumandanlığı, kafile başkanlığı</b>.',1],['Livâ','Sancağın muhafazası.'],['Nedve','Meclis başkanlığı.']]],
+['p','Fetihten sonra Hz. Peygamber <b>hicâbe ve sikâye</b> dışındaki görevleri kaldırdı. Abdümenâfoğullarından <b>Hâşim</b>, Şam’a giden kervanların güvenliği için anlaşmalar yaptı (îlâf).'],
+['h','Ekonomi ve din'],
+['p','Mekke’de tarım yok, ekonomi <b>ticaret</b>. Çarşılara <b>sûk</b> denir; en meşhuru <b>Ukâz</b>; ayrıca Mecenne, Zülmecâz. Haram aylar (Zilkade, Zilhicce, Muharrem, Recep) barış dönemiydi; bu aylarda yapılan savaşlara <b>Ficâr</b> denir.'],
+['p','Putlar: <b>Hübel</b>, İsâf-Nâile, Lât, Menât, Uzzâ. Araplar <b>Allah’ı tanıyordu</b> ama putları aracı sayıyordu. Hac ibadeti put dolu Kâbe’ye rağmen yapılıyordu. <b>Hanîfler</b>: İbrahim’in tevhidine bağlı, putperestliği, Yahudiliği ve Hıristiyanlığı reddeden az sayıda kişi.'],
+['dik','Yanlış ifadeler: “Araplar Allah’ın varlığını kabul etmezdi”, “Putlar yüzünden hac yapılamıyordu”, “Toplum hür, asil, parya, mevâlî ve kölelerden oluşurdu” (parya yok).'],
+['cik',['Nabatî başkenti → Petra','Kıyâde → ordu kumandanlığı · Hicâbe → anahtarlar','Ukâz → en meşhur pazar · Harem ve el-Beledü’l-Emîn → güvenlik (2 sınavda)','Dârü’n-Nedve → Kusay · Kâbe ilk mâbed','Haram aylarda savaş → Ficâr']]
+],c:[['Petra','Nabatî başkenti'],['Kıyâde','Ordu kumandanlığı'],['Hicâbe','Kâbe anahtarları'],['Sikâye','Hacılara su'],['Rifâde','Hacılara yemek'],['Dârü’n-Nedve','Kusay’ın meclisi'],['Ukâz','En meşhur pazar'],['Ficâr','Haram aylarda savaş'],['Hanîf','İbrahim tevhidine bağlı'],['Amr b. Luhay','Putperestliği getiren Huzâalı']]},
+{t:'Hz. Muhammed’in Hayatı (Nübüvvet Öncesi)',s:'Soy, doğum, çocukluk, gençlik',b:[
+['h','Soy ve aile'],
+['p','Soyu 21. kuşaktan <b>Adnân</b> üzerinden Hz. İsmail’e ulaşır (<b>Adnânîler</b>). Babası <b>Abdullah b. Abdülmuttalib</b> (Kureyş, <b>Benî Hâşim</b>); annesi <b>Âmine</b>: Kureyş’in <b>Benî Zühre</b> kolundan Vehb b. Abdümenâf’ın kızı.'],
+['ipu','<b>Anne Zühre, baba Hâşim.</b> (5 sınavın 5’inde soruldu!)'],
+['p','Babası, Şam’dan dönüşte Medine’de vefat etti; Peygamber doğmadan yetim kaldı.'],
+['h','Hayat çizgisi'],
+['tl',[['571, Rebîülevvel','Fil Vakası’ndan 50-55 gün sonra, pazartesi doğdu.'],['0–4/5 yaş','Sütannesi <b>Halîme</b> (Hevâzin, Benî Sa‘d b. Bekir) yanında; çöl havası ve fasih Arapça için.'],['6 yaş','Annesi Âmine Ebvâ’da vefat etti; dedesi Abdülmuttalib’in himayesi.'],['8 yaş','Dedesi vefat etti; amcası <b>Ebû Tâlib</b>’in yanına geçti.'],['Gençlik','Amcasıyla <b>Şam kervanı</b> (Bahîrâ), <b>Ficâr</b> savaşı, <b>Hilfü’l-fudûl</b>.'],['25 yaş','<b>Hz. Hatice</b> ile evlilik; Hatice onun güvenilir ve dürüst ahlakı için evlenmek istedi.'],['35 yaş','<b>Kâbe hakemliği</b>: Hacerülesved’i yerine koyma anlaşmazlığını çözdü.']]],
+['dik','Halîme İslam’a <b>yetişmiştir</b> (“yetişmedi” yanlış). Sütanne yoksul bir kadındı.'],
+['h','Hilfü’l-fudûl'],
+['p','Haram aylarda bile süren haksızlıkları önlemek, Mekke’yi hac ve ticaret için yeniden güvenli kılmak için kurulan “erdemliler yemini”. Peygamber gençken katıldı. Tetikleyen olay Âs b. Vâil’in bir tüccara haksızlığıydı ama <b>yalnızca bunun için kurulmadı</b>.'],
+['p','Kâbe tamirinde malzeme yetmeyince dışarıda bırakılan alan: <b>Hatîm (Hicr)</b>; Kâbe’den sayılır.'],
+['p','Ev halkından olup kendi çocuğu olmayan: <b>Zeyd b. Hârise</b> (evlatlığı) ve Hz. Ali.'],
+['cik',['Âmine → Benî Zühre (5/5)','Hilfü’l-fudûl “sadece Âs b. Vâil için” → yanlış (4 sınavda)','Hatice’nin sebebi → güvenilirlik','Zeyd b. Hârise · Halîme İslam’a yetişti','Doğum → Rebîülevvel']]
+],c:[['Benî Zühre','Âmine’nin kolu'],['Benî Hâşim','Babasının kolu'],['Halîme','Sütanne, Benî Sa‘d'],['Hilfü’l-fudûl','Erdemliler yemini'],['Hatîm','Kâbe dışında kalan alan'],['Zeyd b. Hârise','Evlatlık'],['Kâbe hakemliği','35 yaş, Hacerülesved'],['Ebû Tâlib','8 yaşından sonra himaye']]},
+{t:'Mekke Dönemi ve Hicret',s:'Davet, baskılar, Habeşistan, Akabe, hicret',b:[
+['h','Davet'],
+['flow',[['Gizli davet (~3 yıl)','Hatice, Ebû Bekir, Ali, Zeyd ilk Müslümanlar; Dârü’l-Erkam merkez.'],['Akrabaya davet','Yakın akrabalar.'],['Açık davet','Bütün Kureyş’e.']]],
+['p','Kureyş’in karşı çıkma sebepleri: atalar dini, ekonomik çıkar (Kâbe ve putlar), kabile rekabeti, eşitlik fikri, âhiret inancı; peygamberin zengin ve kabile lideri olmaması.'],
+['dik','“Hz. Peygamber’in istediği <b>zekâtı</b> vermek istememeleri” sebep <b>değildir</b> (4 sınavda!).'],
+['h','Baskı yılları'],
+['tl',[['615 (nübüvvetin 5. yılı)','<b>Habeşistan hicreti</b>: adil hükümdar Necâşî.'],['616–619','Hâşimoğullarına <b>boykot</b>; Şi‘b-i Ebû Tâlib’de ~3 yıl.'],['619','Ebû Tâlib ve Hatice vefat etti: <b>hüzün yılı</b>.'],['620','<b>Tâif</b> yolculuğu (Zeyd ile, Sakîf’ten destek). Dönüşte Mekke’ye girme güvencesi: <b>Mut‘im b. Adî</b>.'],['620–622','Akabe biatları.']]],
+['h','Akabe ve hicret'],
+['p','<b>I. Akabe (621)</b> sonrası Medine’ye İslam’ı öğretmek ve imamlık için <b>Mus‘ab b. Umeyr</b> gönderildi. <b>II. Akabe (622)</b>: Medineliler Peygamber’i koruma sözü verdi → <b>hicretin önü açıldı</b>.'],
+['p','Hicret kafilesi: Hz. Peygamber, Hz. Ebû Bekir, azatlı <b>Âmir b. Füheyre</b> ve kılavuz Abdullah b. Uraykıt. Medine’de, mescit yanında ev yapılana kadar <b>Ebû Eyyûb el-Ensârî</b>’nin evinde kaldı.'],
+['vs','Medine (Yesrib) seçilme sebepleri',['Evet','Akabe biatları, Medinelilerin desteği, Evs-Hazrec’in birliğe ihtiyacı, ticaret yolu üzerinde olması'],['Hayır (yanlış şıklar)','“Mekke’ye çok uzak olduğu için”, “güçlü bir otorite olduğu için” (merkezi otorite yoktu)']],
+['p','Medine’de: Arap <b>Evs ve Hazrec</b> (Güney Arabistan kökenli), Yahudi <b>Kurayza, Kaynukâ, Nadîr</b>. Peygamber şehre <b>Tâbe / Taybe</b> adını verdi.'],
+['dik','Medine’de yaşamayan kabileler: <b>Benî Temîm, Kudâa, Benî Hâşim</b>. Hicret kişilerin isteğine bırakılmamıştı. Hicret Müslümanları hemen zengin yapmadı; Medine hemen tam istikrara kavuşmadı.'],
+['cik',['Mus‘ab b. Umeyr (4 sınavda)','Zekât sebebi değil (4 sınavda) · Medine seçilme sebebi değil (4 sınavda)','Ebû Eyyûb el-Ensârî · Mut‘im b. Adî','II. Akabe → hicretin önü açıldı','Medine’de olmayan kabile → Temîm / Kudâa / Hâşim']]
+],c:[['Dârü’l-Erkam','Gizli dönem merkezi'],['615','Habeşistan hicreti'],['Hüzün yılı','619: Ebû Tâlib ve Hatice'],['Mut‘im b. Adî','Tâif dönüşü güvence'],['Mus‘ab b. Umeyr','Medine’ye öğretmen'],['Ebû Eyyûb el-Ensârî','Peygamber’i misafir eden'],['Âmir b. Füheyre','Hicret kafilesinde'],['Evs ve Hazrec','Medine’nin Arap kabileleri']]},
+{t:'Medine Dönemi I: Hudeybiye’ye Kadar',s:'Mescid, muâhât, Medine Sözleşmesi, Bedir, Uhud, Hendek',b:[
+['h','Medine’de ilk işler'],
+['list',['<b>Mescid-i Nebevî</b>: ibadet, eğitim, karargâh, misafirhane; askeri görüşmeler de yapılırdı. Yapımında özel usta tutulmadı, herkes çalıştı.','<b>Muâhât</b>: muhacir-ensar kardeşliği (Medine kabilelerini birleştirmek amacı değil).','<b>Medine Sözleşmesi</b>: Müslüman-Yahudi birlikte yaşama ve ortak savunma.','Nüfus sayımı: ~1.500 Müslüman.','Ezan, oruç, zekât gibi ibadetler (ilk iki yıl). <b>Hac sonra farz oldu</b>.']],
+['dik','“Medine Sözleşmesi başlamadan bitti” yanlış. “Mescid’de askeri görüşme yapılmazdı” yanlış. Devlet başkanlarına davet mektupları Hudeybiye <b>sonrası</b>.'],
+['h','Savaş izni'],
+['p','Hac 22/39-41 ile savaş izni verildi. <b>Gazve</b>: Peygamber’in bizzat katıldığı sefer. <b>Seriyye</b>: katılmadığı, bir sahabinin komutasındaki birlik.'],
+['h','Gazveler'],
+['tbl',['Gazve','Yıl','Bilgi'],[['<b>Bedir</b>','624 (h. 2)','Sebeplerinden biri müşrikleri ekonomik zarara uğratmak. Müşriklerden <b>70 ölü, 70 esir</b> (Ebû Cehil öldü); Müslümanlar 14 şehit. Esirlere iyi davranıldı. Müşrikler cesaretini <b>kaybetmedi</b>, Uhud’a sebep oldu.'],['<b>Uhud</b>','625 (h. 3)','Sancak Mus‘ab b. Umeyr’de. Okçuların yerini terk etmesi.'],['<b>Hendek</b>','627 (h. 5)','7 Şevval–1 Zilkade, 23 gün. Medine etrafına hendek. <b>Nuaym b. Mes‘ûd</b>’un müttefikler arasına ayrılık sokması, soğuk ve rüzgâr. <b>Kurayza</b> anlaşmayı bozdu.']]],
+['p','Kaynukâ ve Nadîr de antlaşmayı bozup müşriklerle işbirliği yaptı ve sürgün edildi.'],
+['cik',['Mescid-i Nebevî yanlış ifade (3 sınavda)','Bedir: 70 ölü, 70 esir; müşrikler cesaretini kaybetmedi','Hendek: Nuaym b. Mes‘ûd · Kurayza ihanet','Seriyye tanımı','İlk iki yılda hac farz olmadı']]
+],c:[['Muâhât','Muhacir-ensar kardeşliği'],['Gazve','Peygamberin katıldığı sefer'],['Seriyye','Katılmadığı birlik'],['Bedir','624; 70 ölü, 70 esir'],['Uhud','625'],['Hendek','627; Nuaym b. Mes‘ûd'],['Kurayza','Hendek’te ihanet eden Yahudi kabilesi'],['Hac 22/39','Savaş izni']]},
+{t:'Medine Dönemi II: Hudeybiye’den Vefata',s:'Hudeybiye, Hayber, Mûte, Mekke’nin fethi, Huneyn, Tebük, Vedâ',b:[
+['h','Hudeybiye (h. 6 / 628)'],
+['p','Umre için gelindi; Hz. Osman elçi gönderildi, tutuklanınca <b>Bey‘atü’r-Rıdvân</b>. Müşrikler adına <b>Süheyl b. Amr</b> imzaladı. Kâtip <b>Hz. Ali</b>’dir (Ömer değil).'],
+['list',['Süre <b>10 yıl</b>, savaş yok.','Müslümanlar bu yıl dönecek, <b>ertesi yıl</b> 3 gün umre yapacak (istedikleri her zaman değil).','Mekke’den Medine’ye kaçan iade edilecek, tersi edilmeyecek.','Kabileler istediği tarafla ittifak yapabilir (Huzâa → Müslümanlar, Bekir → Mekke).']],
+['p','Sonrası: hükümdarlara <b>davet mektupları</b>, <b>Hayber</b>’in fethi (7), Fedek barışla. <b>Umretü’l-kazâ</b>: hicri 7, Zilkade.'],
+['h','Mûte (h. 8 / 629)'],
+['p','Bizans’la <b>ilk savaş</b>. Sebep: elçi Hâris b. Umeyr’in Gassânî emiri Şurahbil tarafından öldürülmesi. Komutanlar sırayla: <b>Zeyd b. Hârise → Cafer b. Ebû Tâlib → Abdullah b. Revâha</b>; sonra <b>Hâlid b. Velîd</b> (“Seyfullah”).'],
+['dik','İlk komutan Cafer değil, <b>Zeyd b. Hârise</b>.'],
+['h','Mekke’nin fethi (h. 8 / 630)'],
+['p','Bekiroğulları Huzâa’ya saldırıp antlaşmayı bozdu. <b>20 Ramazan</b> (11 Ocak 630) Mekke’ye girildi; Kâbe putlardan temizlendi. Fetih günü <b>bağışlama günü</b> ilan edildi, genel af.'],
+['h','Huneyn, Tebük, Vedâ'],
+['tbl',['Olay','Bilgi'],[['Huneyn (h. 8)','Hevâzin ve Sakîf; Hevâzin komutanı <b>Mâlik b. Avf</b> (Sakîf lideri değil). Ganimetten müellefe-i kulûba fazla pay.'],['Tebük (h. 9)','Medine’nin 700 km kuzeyi. Sebep: <b>Bizans</b> ve Hıristiyan Arapların saldırı hazırlığı (İran değil). Savaş olmadan dönüldü.'],['Vedâ Haccı (h. 10)','~140.000 kişi; Arafat’ta Vedâ Hutbesi (insan hakları belgesi). <b>Haccetü’l-İslâm</b> denmesi: Peygamber’in <b>ilk ve tek haccı</b>.']]],
+['cik',['Mekke fethi → bağışlama günü (4 sınavda)','Hudeybiye yanlış ifadeler (5 sınavda)','Mûte ilk komutan (4 sınavda)','Umretü’l-kazâ (3 sınavda) · Vedâ = ilk ve tek hac (3 sınavda)','Tebük sebebi Bizans · Huneyn komutanı Sakîf’ten değil','Hudeybiye → mektuplar → Hayber sırası']]
+],c:[['Süheyl b. Amr','Hudeybiye’yi müşrikler adına imzalayan'],['Bey‘atü’r-Rıdvân','Hudeybiye’de biat'],['Umretü’l-kazâ','Hicri 7 Zilkade umresi'],['Mûte','Bizans’la ilk savaş'],['Zeyd → Cafer → Abdullah b. Revâha','Mûte komutanları'],['Seyfullah','Hâlid b. Velîd'],['20 Ramazan 8','Mekke’nin fethi'],['Haccetü’l-İslâm','İlk ve tek hac']]}
+],
+cmp:[
+['Gazve / seriyye','Gazve','Peygamber bizzat katıldı','Seriyye','Bir sahabi komutasında',''],
+['Hicâbe / sikâye','Hicâbe','Kâbe’nin anahtarları','Sikâye','Hacılara su','Fetihten sonra bu ikisi devam etti'],
+['Kıyâde / livâ','Kıyâde','Ordu kumandanlığı','Livâ','Sancak muhafazası',''],
+['I. / II. Akabe','I. Akabe (621)','Mus‘ab b. Umeyr gönderildi','II. Akabe (622)','Koruma sözü, hicretin önü açıldı',''],
+['Habeşistan / Medine hicreti','Habeşistan','615, Necâşî','Medine','622, Akabe sonrası',''],
+['Âmine / Abdullah','Âmine','Benî Zühre','Abdullah','Benî Hâşim',''],
+['Kurayza / Kaynukâ-Nadîr','Kurayza','Hendek’te ihanet','Kaynukâ, Nadîr','Daha önce bozup sürgün edildi',''],
+['Mûte / Tebük','Mûte','8, Bizans’la ilk savaş','Tebük','9, savaşsız dönüş','']
+],
+q:[
+[1,'Nabatîlerin başkenti neresidir?',['Me’rib','Petra','Hîre','San‘a','Tedmür'],1,'Petra.'],
+[1,'Câhiliye Mekke’sinde ordu kumandanlığına ne denirdi?',['Livâ','Kıyâde','Hicâbe','Rifâde','Nedve'],1,'Kıyâde.'],
+[1,'Kâbe’nin anahtarlarını muhafaza görevi hangisidir?',['Sikâye','Rifâde','Hicâbe','Livâ','Kıyâde'],2,'Hicâbe (sidâne).'],
+[1,'Mekke’nin en meşhur pazarı hangisidir?',['Mecenne','Zülmecâz','Ukâz','Dûmetülcendel','Hayber'],2,'Ukâz.'],
+[1,'Dârü’n-Nedve’yi kim kurdu?',['Hâşim','Kusay b. Kilâb','Abdülmuttalib','Amr b. Luhay','Ebû Süfyan'],1,'Kusay.'],
+[2,'Hz. Âmine Kureyş’in hangi kolundandır?',['Hâşim','Ümeyye','Zühre','Mahzûm','Teym'],2,'Benî Zühre.'],
+[2,'Peygamber’in sütannesi kimdir?',['Ümmü Eymen','Halîme','Süveybe','Fâtıma bint Esed','Hatice'],1,'Halîme, Benî Sa‘d.'],
+[2,'Kâbe tamirinde bina dışında kalan bölüme ne denir?',['Makam-ı İbrahim','Hatîm','Mültezem','Safa','Zemzem'],1,'Hatîm (Hicr).'],
+[2,'Hilfü’l-fudûl için hangisi yanlıştır?',['Haksızlıkları önlemek için kuruldu','Peygamber katıldı','Yalnız Âs b. Vâil’in haksızlığı için kuruldu','Mekke’yi güvenli kılmak amaçlandı','İslam öncesidir'],2,'Sadece o olay için değil.'],
+[3,'I. Akabe’den sonra Medine’ye öğretmen olarak gönderilen kimdir?',['Ebû Eyyûb','Mus‘ab b. Umeyr','Zeyd b. Hârise','Cafer','Ali'],1,'Mus‘ab b. Umeyr.'],
+[3,'Tâif dönüşünde Peygamber’e güvence veren kimdir?',['Ebû Tâlib','Mut‘im b. Adî','Ebû Leheb','Hamza','Abbas'],1,'Mut‘im b. Adî.'],
+[3,'Kureyş’in yeni dine karşı çıkma sebeplerinden hangisi değildir?',['Atalar dini','Ekonomik çıkar','Kabile rekabeti','İstenen zekâtı vermek istememek','Âhiret inancı'],3,'Zekât sebebi değil.'],
+[3,'Hicretten sonra Peygamber’i evinde misafir eden kimdir?',['Ebû Bekir','Ebû Eyyûb el-Ensârî','Sa‘d b. Muâz','Esad b. Zürâre','Abdullah b. Selâm'],1,'Ebû Eyyûb.'],
+[3,'Hicret sırasında Medine’de bulunmayan kabile hangisidir?',['Evs','Hazrec','Kurayza','Benî Temîm','Nadîr'],3,'Temîm.'],
+[4,'Peygamber’in katılmadığı, sahabi komutasındaki birliğe ne denir?',['Gazve','Seriyye','Muâhât','Biat','Ganimet'],1,'Seriyye.'],
+[4,'Bedir’de müşriklerin kaybı ne kadardır?',['14 ölü','70 ölü, 70 esir','300 ölü','700 ölü','Esir yok'],1,'70 ölü, 70 esir.'],
+[4,'Hendek’te müttefiklerin arasına ayrılık sokan kimdir?',['Selmân','Nuaym b. Mes‘ûd','Huyey b. Ahtab','Ebû Süfyan','Sa‘d b. Muâz'],1,'Nuaym b. Mes‘ûd.'],
+[4,'Muâhâtın amacı hangisi değildir?',['Muhacirlere destek','Sosyal dayanışma','Medine’deki bütün kabileleri birleştirmek','Kardeşlik bağı','Ensarın yardımı'],2,'Bu muâhâtın sonucu sayılmadı.'],
+[5,'Hudeybiye’yi müşrikler adına kim imzaladı?',['Ebû Süfyan','Süheyl b. Amr','Ebû Cehil','Hâlid b. Velîd','Ikrime'],1,'Süheyl b. Amr.'],
+[5,'Mûte’de ilk komutan kimdir?',['Cafer','Abdullah b. Revâha','Zeyd b. Hârise','Hâlid b. Velîd','Ali'],2,'Zeyd b. Hârise.'],
+[5,'Hicri 7 Zilkade’deki umrenin adı nedir?',['Umretü’l-kazâ','Umretü’l-Ci‘râne','Vedâ','Haccetü’l-İslâm','Umretü’l-Hudeybiye'],0,'Umretü’l-kazâ.'],
+[5,'Tebük Gazvesi’nin sebebi nedir?',['İran saldırısı','Bizans ve Hıristiyan Arapların hazırlığı','Mekke’nin ihaneti','Yahudilerin ihaneti','Hevâzin'],1,'Bizans.'],
+[5,'Vedâ Haccı’na Haccetü’l-İslâm denmesinin sebebi nedir?',['Son hac olması','İlk ve tek haccı olması','En kalabalık hac','Mekke’nin fethi','Hutbe okunması'],1,'İlk ve tek haccı.']
+],
+freq:[['Âmine: Benî Zühre',5,2],['Hilfü’l-fudûl (yanlış ifade)',4,2],['Mus‘ab b. Umeyr',4,3],['Kureyş’in karşı çıkma sebebi değil (zekât)',4,3],['Hudeybiye',5,5],['Mekke fethi: bağışlama günü',4,5],['Mûte komutanları',4,5],['Haram aylar (Ficâr)',4,1],['Medine seçilme sebebi değil',4,3],['Mescid-i Nebevî (yanlış ifade)',3,4],['Hatîm',3,2],['Umretü’l-kazâ',3,5],['Vedâ: ilk ve tek hac',3,5],['Harem / Beledü’l-Emîn: güvenlik',2,1],['Kâbe (yanlış ifade)',3,1],['Bedir',3,4],['Hendek',2,4],['Medine kabileleri',3,3],['Şam kervanları anlaşması (Hâşim)',3,1],['Tebük',2,5]],
+strat:'Tarih sorularının çoğu <mark>“yanlış olan hangisidir”</mark> tipinde. Âmine’nin kolu, Hilfü’l-fudûl, Mus‘ab b. Umeyr, Hudeybiye maddeleri, Mûte komutanları ve Mekke’nin fethi her yıl çıkıyor.',
+son:[['Ünite 1',['Petra · Kıyâde · Hicâbe · Ukâz · Ficâr','Kusay: Dârü’n-Nedve · Hâşim: Şam kervanları','Kâbe ilk mâbed; İbrahim-İsmail yeniden inşa']],['Ünite 2',['Anne Zühre, baba Hâşim','571 Rebîülevvel · Halîme · 25 yaş Hatice · 35 yaş hakemlik','Hilfü’l-fudûl sadece bir olay için değil · Hatîm']],['Ünite 3',['615 Habeşistan · 616-619 boykot · 619 hüzün yılı','Tâif → Mut‘im b. Adî · Mus‘ab b. Umeyr','Ebû Eyyûb · Zekât sebep değil']],['Ünite 4',['Seriyye / gazve · Muâhât','Bedir 70/70 · Uhud · Hendek: Nuaym, Kurayza']],['Ünite 5',['Hudeybiye: 10 yıl, Süheyl, kâtip Ali','Mûte: Zeyd → Cafer → Abdullah · Tebük: Bizans','Fetih: 20 Ramazan, af · Vedâ: ilk ve tek hac']]]
+});
+C.push({k:'ha',n:'Hadis Tarihi ve Usulü',s:'Hadis',code:'İLH1007',day:'Hafta sonu',col:'#2c3e8c',nx:4,
+u:[
+{t:'Hadis İlmi: Temel Kavramlar',s:'Sünnet, hadis, haber, eser, isnad, metin, alt dallar',b:[
+['h','Sünnet'],
+['p','Kök <b>s-n-n</b>: devamlı yürünen yol, hayat tarzı. Bilinçli ve sürekli davranışları kapsar. Hadis ilminde: Hz. Peygamber’in söz ve davranışları.'],
+['grid3',[['Kavlî','Sözleri'],['Fiilî','Davranışları'],['Takrîrî','Sahabenin söz ve davranışlarını <b>onaylaması / karşı çıkmaması</b>']]],
+['p','Peygamber’in görevleri: <b>tebliğ</b>, <b>beyan/tebyîn</b> (açıklama), <b>tezkiye</b> (arındırma). Peygamberlerin 5 sıfatı: sıdk, emanet, <b>ismet</b>, fetanet, tebliğ. <b>İsmet</b>: görevleriyle ilgili hatadan Allah tarafından korunmuş olmak; hataları devam etmez.'],
+['p','Sahabe söz ve uygulamaları <b>mevkûf</b>, tâbiûnunkiler <b>maktû‘</b>; sünnete aykırı uygulama <b>bid‘at</b>. Fıkıhta sünnet = teşvik edilen, zorunlu olmayan amel.'],
+['h','Hadis, haber, eser'],
+['tbl',['Terim','Anlam'],[['Hadis','“Tahdîs”ten; haber, söz. Sünnetin sözle aktarılmış hali'],['Haber','Tanığın görmeyenlere bildirmesi; bazen sahabe-tâbiûn nakilleri'],['Eser','İz, kalıntı; bazen sahabe nakilleri']]],
+['h','İsnad ve metin'],
+['vs','Hadisin iki ögesi',['İsnad / sened','Râvî zinciri; kök s-n-d (dayamak). Arapça isnadda kitap yazarı başta, Peygamber sonda. Senedi zikredilmeyen hadis: <b>muallak</b>.'],['Metin','Nakledilen içerik; isnaddan sonra gelen Peygamber’in söz ve davranışları.']],
+['p','Bir hadisin farklı isnad kanallarının her biri: <b>tarîk</b> veya <b>vech</b> (varyant). Her isnad ayrı bir hadis sayılır. İsnad sorgusu Hz. Osman’ın şehadeti ve fitnelerle başladı.'],
+['p','Tanımlar: İbn Cemâa “sened ve metinlerin halleriyle ilgili kurallar ilmi”; İbn Hacer “râvî ve mervînin hallerini bildiren kaideler”. Konusu: râvîler ve rivayetler.'],
+['h','Hadis ilminin alt dalları'],
+['tbl',['Dal','Konu'],[['Ricâlü’l-hadîs','Râvîlerin rivayete ehil olup olmadığına dair her bilgi'],['Cerh ve ta‘dîl','Râvîleri kusurlu veya güvenilir bulmak'],['<b>İlelü’l-hadîs</b>','Ancak uzmanların görebileceği gizli kusurlar'],['<b>Garîbü’l-hadîs</b>','Az kullanılan, anlaşılması zor kelimeler'],['<b>Muhtelifü’l-hadîs</b>','Çelişkili görünen hadisleri uzlaştırmak (ihtilâfü’l-hadîs)'],['<b>Esbâbü vürûdi’l-hadîs</b>','Hadislerin söylenme sebepleri'],['Nâsih-mensûh','Hükmü kaldıran ve kaldırılan hadisler'],['Tabakât','Râvîleri nesillere göre']]],
+['ipu','<b>İlel = illet = gizli hastalık</b>; <b>Garîb = garip kelime</b>; <b>Esbab = sebepler</b>.'],
+['cik',['Takrîrî sünnet (2 sınavda) · İsmet (3 sınavda)','İlelü’l-hadîs (3 sınavda) · Garîbü’l-hadîs (3 sınavda)','Esbâbü vürûdi’l-hadîs · Metin · Sened tanımı']]
+],c:[['Takrîrî sünnet','Onay veya sessiz kalma'],['İsmet','Görevle ilgili hatadan korunma'],['Mevkûf','Sahabeye ait'],['Maktû‘','Tâbiûna ait'],['Muallak','Senedi zikredilmeyen'],['Tarîk / vech','İsnad kanalı, varyant'],['İlelü’l-hadîs','Gizli kusurlar'],['Garîbü’l-hadîs','Zor kelimeler'],['Esbâbü vürûd','Söylenme sebebi'],['Tezkiye','Arındırma görevi']]},
+{t:'Hadislerin Korunması: Tesbit Dönemi',s:'Öğrenim, güvenilirlik, yazım',b:[
+['h','Dönemler'],
+['flow',[['Tesbit','Hadislerin sözlü ve yazılı öğretilip hafızaya ve malzemeye kaydedilmesi. <b>Hicri 1. asrın sonuna</b> kadar; sahabe ve büyük tâbiûn.'],['Tedvin','Toplanıp kitaplarda bir araya getirilmesi. Ömer b. Abdülazîz’in emri.'],['Tasnif','Râvî ve konulara göre sınıflandırma; 2. asır ortası–3. asır sonu.']]],
+['p','Bu dönemlerin hepsine <b>mütekaddimûn</b> (öncüler) dönemi denir (ilk 4 asır).'],
+['h','Öğrenim'],
+['p','Peygamber elçi ve mektuplarla hadis yaydı; heyetleri camide ağırladı. Hz. Ömer komşusuyla nöbetleşe Peygamber’i dinlerdi. Binden fazla sahabe, yüzden fazla hanım sahabe rivayeti var. İbn Abbas ve Ebû Hüreyre kendini bu işe verdi.'],
+['p','Hadis için yapılan yolculuk: <b>rihle</b>. Öğrenme yolu çoğunlukla <b>semâ</b> (hocadan işitme). Lafzen rivayet esastır; zaruret varsa <b>mana ile rivayet</b> caizdir.'],
+['h','Güvenilirlik önlemleri'],
+['list',['Rivayeti azaltmak','Şahit istemek','Yemin ettirmek (Hz. Ali)','Kur’an ve bilinen hadislerle karşılaştırmak','Hadisi <b>ilk duyandan</b> almaya çalışmak','Râvîleri incelemek; <b>sened</b> kullanımı (Müslümanlara has)']],
+['dik','“Yazılı kaynaklar dışındaki rivayetleri almamak”, “muksirûn râvîlerden almak” güvenilirlik önlemi <b>değildir</b>.'],
+['h','Yazım'],
+['p','Yasaklayan ve izin veren hadisler birlikte var (muhtelifü’l-hadîs); yasak sebebi <b>Kur’an’la karışma endişesi</b>; sonra kaldırıldı, yazımın caizliğinde görüş birliği oluştu.'],
+['tbl',['Peygamber hayattayken yazılanlar'],[['Medine Sözleşmesi, nüfus sayımı tutanağı'],['İmtiyaz belgeleri, Yahudilerle yazışmalar, davet mektupları, talimatnameler'],['Mekke fethi hutbesi: Yemenli <b>Ebû Şâh</b> için yazıldı'],['Abdullah b. Amr b. el-Âs, Enes b. Mâlik, Ebû Râfi‘ yazdıkları']]],
+['dik','“Vahiy kâtiplerinin yazılı belgeleri” hadis yazımına delil sayılmaz (onlar Kur’an’dır).'],
+['p','Sahabe arasında hadisin değerini tartışan olmadı; sonra bazı <b>Hâricîler</b> Kur’an’da olmayan hükümleri reddetti.'],
+['cik',['Rihle (2 sınavda) · Ömer b. Abdülazîz → tedvin (2 sınavda)','Güvenilirlik önlemi olmayan (4 sınavda)','Tesbit dönemi: sözlü ve yazılı; 1. asır; sahabe ve tâbiûn','Yazma yasağı ve izni birlikte var; Kur’an’la karışma endişesi']]
+],c:[['Tesbit','1. asır, sözlü-yazılı koruma'],['Tedvin','Toplama; Ömer b. Abdülazîz'],['Tasnif','Sınıflandırma'],['Rihle','Hadis yolculuğu'],['Semâ','Hocadan işitme'],['Ebû Şâh','Fetih hutbesini yazdıran Yemenli'],['Mütekaddimûn','İlk 4 asır'],['Mana ile rivayet','Zaruret halinde caiz']]},
+{t:'Hadislerin Tasnifi ve Temel Kitaplar',s:'Tedvin, tasnif, mihne, kitap türleri, Kütüb-i sitte',b:[
+['h','Tedvin ve tasnif'],
+['p','<b>Tedvin</b>: toplamak. İlk başlatanlar hadis yazan sahabeler; tâbiûn sahîfe, cüz yazdı. Fetihler, sahabenin azalması, mezhep çatışması ve uydurma tedvini hızlandırdı.'],
+['p','<b>Tasnif</b>: toplanan hadislerin <b>râvîlerine ve konularına göre</b> gruplanması. 2. asrın ortasından önce başladı, <b>3. asrın ortası olgunluk</b> (altın çağ). Oryantalistler tedvini tasnifle karıştırıp hadislerin geç yazıldığını iddia etti.'],
+['krit','<b>Mihne</b> (218–234 / 833–849): Me’mûn’la başlayıp Mütevekkil’le biten, âlimleri Mu’tezile’nin “Kur’an mahlûktur” görüşüne zorlama dönemi.'],
+['p','Tasnifin amaçları: hadisleri korumak (sünnet arşivi), düzenli ve kolay kullanılır hale getirmek, konu araştırmasını kolaylaştırmak.'],
+['h','Kitap türleri'],
+['tbl',['Tür','Düzen'],[['<b>Müsned</b>','Sahabe râvîlerine göre (Ahmed b. Hanbel’in Müsned’i)'],['<b>Mu‘cem</b>','Sahabe, hoca (mu‘cemü’ş-şüyûh) veya şehir adına göre alfabetik; en önemlisi <b>Taberânî</b>. Konulara göre (ale’l-ebvâb) değildir.'],['Musannef','Konulara göre; merfû, mevkûf, maktû‘ (İbn Ebî Şeybe)'],['<b>Câmi‘</b>','Akaid, ahkâm, ahlak… her konu; Buhârî, Müslim, Tirmizî'],['<b>Sünen</b>','Daha çok <b>ahkâm</b> hadisleri, fıkıh bablarına göre'],['Zühd, megâzî, cüz, erbaîn','Zühd: dünyanın geçiciliği; <b>megâzî</b>: Peygamber’in savaşları']]],
+['h','Kütüb-i sitte'],
+['tbl',['Eser','Yazar','Not'],[['el-Câmi‘u’s-sahîh','<b>Buhârî</b>','Câmi‘, ale’l-ebvâb; <b>Firebrî</b> rivayetiyle ulaştı; İshak b. Râhûye’nin teşvikiyle'],['el-Câmi‘u’s-sahîh','<b>Müslim</b>','Sahih'],['Sünen','Ebû Dâvûd','4 sünenden'],['Sünen (Câmi‘)','Tirmizî','4 sünenden'],['Sünen','Nesâî','4 sünenden'],['Sünen','İbn Mâce','6. kitap']]],
+['ipu','<b>Sahîhayn</b> = Buhârî + Müslim. <b>Kütüb-i erbaa</b> = 4 sünen. <b>Kütüb-i hamse</b> = Buhârî, Müslim, Ebû Dâvûd, Tirmizî, Nesâî. <b>Kütüb-i sitte</b> = + İbn Mâce.'],
+['dik','“Müslim Kütüb-i sitte yazarı değildir” → yanlış, Müslim yazarlardandır. Sünen yazarı olmayan: Buhârî, Müslim.'],
+['cik',['Tasnif tanımı (3 sınavda)','Buhârî: Firebrî, İshak b. Râhûye (2 sınavda)','Mu‘cem: Taberânî, mu‘cemü’ş-şüyûh','Sünen: ahkâm ağırlıklı; Tirmizî’nin eseri de sünen sayılır','Zühd ve megâzî eserleri · Mihne']]
+],c:[['Tedvin','Toplamak'],['Tasnif','Râvî ve konuya göre gruplama'],['Mihne','218–234; Kur’an mahlûk dayatması'],['Müsned','Sahabeye göre'],['Mu‘cem','Alfabetik; Taberânî'],['Sünen','Ahkâm hadisleri'],['Câmi‘','Bütün konular'],['Firebrî','Buhârî’nin rivayeti'],['Megâzî','Savaşlar']]},
+{t:'Temel Kaynaklar Üzerine Çalışmalar',s:'Müstedrek, müstahrec, cem‘, zevâid, şerh, etrâf, tahrîc',b:[
+['h','Tamamlayıcı eserler'],
+['grid',[['Müstedrek','Önceki müellifin <b>şartlarına uyduğu halde almadığı</b> hadisleri toplar. En meşhuru <b>Hâkim en-Nîsâbûrî</b>, el-Müstedrek ale’s-Sahîhayn (8803 rivayet; titiz değil).',1],['Müstahrec','Bir kitaptaki hadisleri yazarın senedinden <b>başka senedle</b> rivayet eder (âlî isnad). Ebû Avâne, <b>Ebû Nuaym</b> (Müslim’e).',1]]],
+['h','Derleme (cem‘)'],
+['tbl',['Eser','Yazar'],[['el-Cem‘ beyne’s-Sahîhayn (ilk)','Cevzakî'],['el-Cem‘ beyne’l-usûli’s-sitte (İbn Mâce yerine Muvatta)','Rezîn b. Muâviye'],['Câmi‘u’l-usûl','İbnü’l-Esîr'],['<b>Mesâbîhu’s-sünne</b> (isnadları ilk terk eden; 40+ şerh)','Beğavî'],['Cem‘u’l-cevâmi‘, el-Câmi‘u’s-sağîr','Süyûtî'],['el-Lü’lü’ ve’l-mercân (Buhârî-Müslim ortakları)','Muhammed Fuâd Abdülbâkî']]],
+['h','Diğer türler'],
+['tbl',['Tür','Ne yapar?'],[['<b>Zevâid</b>','Bir kitabın, başka kitaplardan <b>fazla</b> olan hadislerini toplar (Heysemî, Mecma‘u’z-zevâid)'],['<b>Etrâf</b>','Hadislerin <b>baş kısmı</b> zikredilerek sahabe adına veya metne göre alfabetik dizin'],['<b>Tahrîc</b>','Hadislerin temel kaynaklardaki yerini gösterip değerlendirmek'],['Şerh','Açıklama; belli bir kitaba ilk şerh <b>Hattâbî</b>; Nevevî Müslim’e bab başlıkları koydu; en çok şerh Buhârî’ye'],['Riyâzü’s-sâlihîn','<b>Nevevî</b>; fert, aile, toplum için ayet ve hadisler'],['el-Makâsıdü’l-hasene','Sehâvî; halk arasında meşhur sözler']]],
+['ipu','<b>Etrâf = uç, baş</b> → hadisin başı. <b>Zevâid = ziyade, fazla</b>. <b>Müstedrek = idrak edilmeyeni tamamlamak</b>. <b>Müstahrec = başka senetle çıkarmak</b>.'],
+['p','İbn Haldûn “el-Ümmehâtü’l-hamse” dedi: Kütüb-i sitte’nin otoritesi 8. asırdan itibaren yaygın.'],
+['cik',['Etrâf (4 sınavda) · Zevâid (3 sınavda) · Müstahrec (3 sınavda) · Müstedrek','el-Müstedrek → Hâkim en-Nîsâbûrî','Riyâzü’s-sâlihîn → Nevevî · Lü’lü’ ve’l-mercân → M. Fuâd Abdülbâkî','Şerh ifadeleri: Hattâbî ilk']]
+],c:[['Müstedrek','Şartlara uyan ama alınmayan'],['Müstahrec','Başka senetle'],['Zevâid','Fazla olan hadisler'],['Etrâf','Hadis başlarıyla dizin'],['Tahrîc','Kaynak gösterme'],['Mesâbîhu’s-sünne','Beğavî; isnadı terk'],['Hâkim en-Nîsâbûrî','el-Müstedrek'],['Nevevî','Riyâzü’s-sâlihîn']]},
+{t:'Yakın Dönem Hadis Çalışmaları',s:'Osmanlı, Türkiye, Hint alt kıtası, oryantalistler',b:[
+['h','Osmanlı'],
+['tl',[['I. Murad','<b>İlk dârülhadis İznik</b>’te, Çandarlı Hayreddin Paşa. İbn Melek (Tire) Sâgânî’ye şerh.'],['1435','II. Murad, <b>Edirne Dârülhadisi</b>.'],['1485 / 1557','Amasya Abdullah Paşa; <b>Süleymaniye</b> Dârülhadisi.'],['Mısır’ın fethi','Dönüm noktası; Münâvî, Rudânî.']]],
+['grid',[['Gümüşhânevî','1813–1893; dergâhı dârülhadis oldu; <b>Râmûzü’l-ehâdîs</b>; yeni kitap tasnifi ve sıhhat değerlendirmesi çağrısı.',1],['Zâhid el-Kevserî','1878 Düzce–1952 Mısır; fakih-muhaddis; ittihatçılarla mücadele.']]],
+['p','Molla Gürânî Buhârî’ye şerh yazdı. Osmanlı’da çok eser verilmemesinin sebepleri: hadis eğitiminin belli kitaplarla yürümesi, şerh-hâşiye geleneği vb.'],
+['h','Türkiye Cumhuriyeti'],
+['p','Diyanet, <b>Zebîdî</b>’nin Sahîh-i Buhârî muhtasarını (Tecrîd-i Sarîh) tercüme ettirdi: <b>Babanzâde Ahmed Naim</b> ilk 3 cilt, <b>Kâmil Miras</b> tamamladı; 1928–1949, 12 cilt. Akademik hadisçiliğin başlatıcısı: <b>M. Tayyib Okiç</b>.'],
+['h','Hint alt kıtası ve oryantalistler'],
+['p','Sind’in fethi h. 93. <b>Şah Veliyyullah ed-Dehlevî</b> en büyük etki. Ehl-i Hadis medresesi mezhepsiz, <b>Diyobend</b> Hanefî. Enver Şah Keşmîrî.'],
+['vs','Oryantalistler',['Şüpheci','Goldziher, Schacht: isnadlar sonradan; <b>müşterek râvî</b> (common link): isnad kümesinde tarîklerin ayrılmaya başladığı râvî, uydurmanın kaynağı sayıldı.'],['Güvenilir','<b>Josef Horovitz</b>: isnad sisteminin güvenilir olduğunu savunan akımı başlattı.']],
+['cik',['Râmûzü’l-ehâdîs → Gümüşhânevî (2 sınavda)','İlk dârülhadis İznik','Zebîdî muhtasarı tercümesi, Babanzâde ve Kâmil Miras','Josef Horovitz · Müşterek râvî','Dârülhadislerde okutulmayan → Mecma‘u’z-zevâid']]
+],c:[['İznik','İlk Osmanlı dârülhadisi'],['Râmûzü’l-ehâdîs','Gümüşhânevî'],['Zâhid el-Kevserî','Düzceli fakih-muhaddis'],['Babanzâde Ahmed Naim','Tecrîd-i Sarîh tercümesi'],['M. Tayyib Okiç','Akademik hadisçiliğin öncüsü'],['Josef Horovitz','İsnadı güvenilir gören oryantalist'],['Müşterek râvî','Common link'],['Şah Veliyyullah','Hint’te en büyük etki']]}
+],
+cmp:[
+['Kavlî / fiilî / takrîrî','Kavlî-fiilî','Söz ve davranış','Takrîrî','Onay veya sessiz kalma',''],
+['Mevkûf / maktû‘','Mevkûf','Sahabeye ait','Maktû‘','Tâbiûna ait',''],
+['İlel / garîb','İlelü’l-hadîs','Gizli kusur','Garîbü’l-hadîs','Zor kelime',''],
+['Tedvin / tasnif','Tedvin','Toplama','Tasnif','Sınıflandırma',''],
+['Müsned / mu‘cem','Müsned','Sahabeye göre','Mu‘cem','Alfabetik (sahabe, hoca, şehir)',''],
+['Câmi‘ / sünen','Câmi‘','Her konu','Sünen','Ahkâm ağırlıklı',''],
+['Müstedrek / müstahrec','Müstedrek','Alınmayanı tamamlar','Müstahrec','Başka senetle rivayet',''],
+['Zevâid / etrâf','Zevâid','Fazla olan hadisler','Etrâf','Hadis başlarıyla dizin','']
+],
+q:[
+[1,'Peygamber’in sahabenin söz ve davranışını onaylamasıyla oluşan sünnet hangisidir?',['Kavlî','Fiilî','Takrîrî','Mevkûf','Maktû‘'],2,'Takrîrî sünnet.'],
+[1,'Peygamberlerin görevleriyle ilgili hatadan korunmasına ne denir?',['Fetanet','Emanet','İsmet','Sıdk','Tebliğ'],2,'İsmet.'],
+[1,'Hadislerdeki gizli kusurları inceleyen ilim hangisidir?',['Garîbü’l-hadîs','İlelü’l-hadîs','Esbâbü vürûd','Ricâl','Muhtelif'],1,'İlelü’l-hadîs.'],
+[1,'Hadislerin söylenme sebeplerini inceleyen ilim hangisidir?',['Esbâbü vürûdi’l-hadîs','Garîbü’l-hadîs','Nâsih-mensûh','İlel','Tabakât'],0,'Esbâbü vürûd.'],
+[1,'Senedi zikredilmeyen hadise ne denir?',['Mevkûf','Muallak','Maktû‘','Merfû','Müsned'],1,'Muallak.'],
+[2,'Hadis öğrenmek için yapılan yolculuğa ne denir?',['Semâ','Rihle','Tedvin','Kitâbet','İcâzet'],1,'Rihle.'],
+[2,'Valilere mektup yazıp hadislerin toplanmasını emreden halife kimdir?',['Hz. Ömer','Ömer b. Abdülazîz','Me’mûn','Hârûn','Muâviye'],1,'Tedvin.'],
+[2,'Aşağıdakilerden hangisi sahabenin güvenilirlik önlemlerinden değildir?',['Şahit istemek','Yemin ettirmek','Yalnız yazılı kaynaklardan almak','Kur’an’la karşılaştırmak','İlk duyandan almak'],2,'Yazılı kaynak şartı yoktu.'],
+[2,'Mekke fethi hutbesi kimin isteğiyle yazıldı?',['Ebû Hüreyre','Ebû Şâh','Enes','Abdullah b. Amr','Ebû Râfi‘'],1,'Yemenli Ebû Şâh.'],
+[2,'Tesbit dönemi yaklaşık ne zamana kadar sürdü?',['Hicri 1. asrın sonu','3. asır','5. asır','Abbasilerin sonu','Osmanlı'],0,'Sahabe ve büyük tâbiûn dönemi.'],
+[3,'Hadislerin râvî ve konulara göre gruplanmasına ne denir?',['Tedvin','Tasnif','Tesbit','Tahrîc','Şerh'],1,'Tasnif.'],
+[3,'Mu‘cem türünün en önemli müellifi kimdir?',['Buhârî','Taberânî','Nesâî','Beğavî','Süyûtî'],1,'Taberânî.'],
+[3,'Mihne hangi görüşü dayatmıştır?',['Kader','Kur’an’ın mahlûk olduğu','İmamet','Ru’yet','Tenasüh'],1,'Mu’tezile görüşü.'],
+[3,'Ahkâm hadislerinin ağırlıkta olduğu kitap türü hangisidir?',['Müsned','Mu‘cem','Sünen','Zühd','Megâzî'],2,'Sünen.'],
+[3,'Buhârî’nin Sahîh’i günümüze kimin rivayetiyle ulaştı?',['Firebrî','Hattâbî','Hâkim','Nevevî','Beğavî'],0,'Firebrî.'],
+[4,'Bir kitaptaki hadisleri başka senetle rivayet eden eser türü hangisidir?',['Müstedrek','Müstahrec','Zevâid','Etrâf','Cem‘'],1,'Müstahrec.'],
+[4,'Hadislerin baş kısmıyla alfabetik dizin yapan eser türü hangisidir?',['Zevâid','Etrâf','Tahrîc','Şerh','Mu‘cem'],1,'Etrâf.'],
+[4,'el-Müstedrek ale’s-Sahîhayn kimin eseridir?',['Ebû Nuaym','Hâkim en-Nîsâbûrî','Dârekutnî','Beyhakî','Heysemî'],1,'Hâkim.'],
+[4,'Riyâzü’s-sâlihîn’in yazarı kimdir?',['Süyûtî','Nevevî','Beğavî','Gazzâlî','İbn Hacer'],1,'Nevevî.'],
+[4,'Bir kitabın diğerlerinden fazla olan hadislerini toplayan tür hangisidir?',['Zevâid','Etrâf','Müstahrec','Müstedrek','Şerh'],0,'Zevâid.'],
+[5,'İlk Osmanlı dârülhadisi nerede kuruldu?',['Bursa','Edirne','İznik','İstanbul','Amasya'],2,'İznik.'],
+[5,'Râmûzü’l-ehâdîs’in müellifi kimdir?',['Zâhid el-Kevserî','Gümüşhânevî','Babanzâde','Kâmil Miras','Molla Gürânî'],1,'Gümüşhânevî.'],
+[5,'İsnad sistemini güvenilir bulan oryantalist akımı kim başlattı?',['Goldziher','Schacht','Josef Horovitz','Juynboll','Motzki'],2,'Horovitz.'],
+[5,'Türkiye’de akademik hadisçiliğin başlatıcısı kimdir?',['Talat Koçyiğit','M. Tayyib Okiç','Kâmil Miras','Mücteba Uğur','Yaşar Kandemir'],1,'Okiç.']
+],
+freq:[['Etrâf',4,4],['İlelü’l-hadîs',3,1],['Garîbü’l-hadîs',3,1],['İsmet',3,1],['Zevâid',3,4],['Müstahrec',3,4],['Tasnif tanımı',3,3],['Güvenilirlik önlemi olmayan',4,2],['Rihle',2,2],['Tedvin: Ömer b. Abdülazîz',2,2],['Takrîrî sünnet',2,1],['Buhârî: Firebrî',2,3],['Râmûzü’l-ehâdîs: Gümüşhânevî',3,5],['Lü’lü’ ve’l-mercân',2,4],['Dârülhadislerde okutulmayan',3,5],['Müstedrek',2,4],['Sened / metin',3,1],['Oryantalistler',2,5]],
+strat:'Hadis sınavlarında <mark>kitap türleri (etrâf, zevâid, müstahrec, müstedrek), hadis ilminin dalları (ilel, garîb) ve eser-yazar eşleştirmesi</mark> öne çıkıyor. Not: Hadis için bulunan sınavlar bahar dönemine ait ve cevap anahtarları PDF’ten sağlıklı okunamadı; konuları kullandım, cevapları özetten ve bilinen bilgilerden kontrol ettim.',
+son:[['Ünite 1',['Kavlî, fiilî, takrîrî · İsmet','Mevkûf sahabe, maktû‘ tâbiûn · Muallak senetsiz','İlel gizli kusur · Garîb zor kelime · Esbâbü vürûd sebep']],['Ünite 2',['Tesbit (1. asır) → tedvin → tasnif','Rihle · Semâ · Ebû Şâh','Güvenilirlik: azaltma, şahit, yemin, karşılaştırma, ilk duyan']],['Ünite 3',['Mihne 218–234','Müsned sahabe · Mu‘cem Taberânî · Sünen ahkâm','Kütüb-i sitte; Buhârî Firebrî']],['Ünite 4',['Müstedrek Hâkim · Müstahrec Ebû Nuaym','Etrâf baş kısım · Zevâid fazla · Tahrîc kaynak','Mesâbîh Beğavî · Riyâz Nevevî']],['Ünite 5',['İznik ilk dârülhadis · Gümüşhânevî Râmûz','Babanzâde + Kâmil Miras · Okiç','Horovitz · Müşterek râvî']]]
+});
+const A=s=>`<span class="ar">${s}</span>`;
+C.push({k:'ar',n:'Arapça I',s:'Arapça I',code:'ARA1001',day:'Hafta sonu',col:'#9c2a2a',
+u:[
+{t:'Ayrık Özne Zamirleri',s:'Selamlaşma, 14 zamir, eril-dişil, mazi çekimi',b:[
+['h','Selamlaşma'],
+['ar',[['السَّلَامُ عَلَيْكُمْ','Selâmun aleykum','Selam'],['وَعَلَيْكُمُ السَّلَامُ','Ve aleykumu’s-selâm','Aleyküm selam'],['مَرْحَبًا','Merhaben','Merhaba'],['صَبَاحُ الْخَيْرِ','Sabâhu’l-hayr','Günaydın'],['مَسَاءُ الْخَيْرِ','Mesâu’l-hayr','İyi akşamlar'],['لَيْلَةٌ سَعِيدَةٌ','Leyletun sa‘îde','İyi geceler'],['كَيْفَ الْحَالُ؟','Keyfe’l-hâl?','Nasılsın?'],['بِخَيْرٍ شُكْرًا','Bi-hayrin şukran','İyiyim, teşekkürler']]],
+['h','Eril (müzekker) ve dişil (müennes)'],
+['p','Arapçada her sözcük eril ya da dişildir. Sonu <b>tâ merbûta</b> (ـة) ile biten sözcük dişildir: '+A('مُعَلِّمٌ')+' öğretmen → '+A('مُعَلِّمَةٌ')+' kadın öğretmen.'],
+['krit','<b>Semâî müennes</b>: yapısı eril görünüp dişil kullanılan kelimeler; dişilliği “işitmeye” dayanır: '+A('شَمْسٌ')+' güneş, '+A('دَارٌ')+' ev.'],
+['h','14 ayrık özne zamiri'],
+['p','Türkçede 6 zamir varken Arapçada <b>14</b>: eril-dişil ayrımı ve <b>ikil (tesniye)</b> yüzünden.'],
+['tbl',['Şahıs','Tekil (müfred)','İkil (tesniye)','Çoğul (cem‘)'],[['3. eril (gâib)',A('هُوَ')+' o',A('هُمَا')+' o ikisi',A('هُمْ')+' onlar'],['3. dişil (gâibe)',A('هِيَ')+' o',A('هُمَا')+' o ikisi',A('هُنَّ')+' onlar'],['2. eril (muhâtab)',A('أَنْتَ')+' sen',A('أَنْتُمَا')+' siz ikiniz',A('أَنْتُمْ')+' siz'],['2. dişil (muhâtaba)',A('أَنْتِ')+' sen',A('أَنْتُمَا')+' siz ikiniz',A('أَنْتُنَّ')+' siz'],['1. (mütekellim)',A('أَنَا')+' ben','—',A('نَحْنُ')+' biz']]],
+['ipu','İkillerde eril-dişil aynı: '+A('هُمَا')+' ve '+A('أَنْتُمَا')+'. Sadece dişil çoğula özgü: '+A('هُنَّ')+' ve '+A('أَنْتُنَّ')+' (sonları “-nne”).'],
+['h','Nisbet yâsı ve tanıtma'],
+['p','Ülke adının sonuna <b>nisbet yâsı</b> (ـِيٌّ / ـِيَّةٌ) eklenir: '+A('هُوَ عِرَاقِيٌّ')+' O Iraklı, '+A('هِيَ أُرْدُنِيَّةٌ')+' O Ürdünlü. Ya da '+A('مِنْ')+': '+A('أَنَا مِنَ الْعِرَاقِ')+'. Soru edatı '+A('هَلْ')+': '+A('هَلْ زَيْنَبُ طَالِبَةٌ؟')+' Zeynep öğrenci mi? Evet '+A('نَعَمْ')+', hayır '+A('لَا')+'.'],
+['h','Mazi fiil çekimi (geçmiş zaman): كَتَبَ'],
+['tbl',['Zamir','Fiil','Anlam'],[[A('هُوَ'),A('كَتَبَ'),'yazdı'],[A('هِيَ'),A('كَتَبَتْ'),'yazdı (dişil)'],[A('هُمَا'),A('كَتَبَا / كَتَبَتَا'),'ikisi yazdı (e./d.)'],[A('هُمْ'),A('كَتَبُوا'),'yazdılar'],[A('هُنَّ'),A('كَتَبْنَ'),'yazdılar (d.)'],[A('أَنْتَ'),A('كَتَبْتَ'),'yazdın'],[A('أَنْتِ'),A('كَتَبْتِ'),'yazdın (d.)'],[A('أَنْتُمَا'),A('كَتَبْتُمَا'),'ikiniz yazdınız'],[A('أَنْتُمْ'),A('كَتَبْتُمْ'),'yazdınız'],[A('أَنْتُنَّ'),A('كَتَبْتُنَّ'),'yazdınız (d.)'],[A('أَنَا'),A('كَتَبْتُ'),'yazdım'],[A('نَحْنُ'),A('كَتَبْنَا'),'yazdık']]],
+['cik',['“Yazdı” 3. tekil dişil → '+A('كَتَبَتْ')+' (3 sınavda)','Sadece dişil çoğul zamiri → '+A('هُنَّ')+' / '+A('أَنْتُنَّ'),'Dişil olmayan kelime sorusu: tâ merbûta ve semâî müennese bak','Zamir-fiil eşleştirme hatası (2 sınavda): '+A('هُنَّ كَتَبْنَ')+', '+A('نَحْنُ كَتَبْنَا')+' doğrudur']]
+],c:[['14','Arapça zamir sayısı'],['Müzekker','Eril'],['Müennes','Dişil'],['Tâ merbûta','ـة, dişil işareti'],['Semâî müennes','Şems, dâr'],['هِيَ كَتَبَتْ','O (kadın) yazdı'],['نَحْنُ كَتَبْنَا','Biz yazdık'],['هُنَّ','Onlar (kadınlar)'],['Nisbet yâsı','Iraklı: عِرَاقِيٌّ']]},
+{t:'Arapçada Fiiller',s:'Sahih-mu‘tel, muzâri, bitişik nesne zamirleri',b:[
+['h','Sahih ve mu‘tel fiiller'],
+['p','<b>İllet harfleri</b>: '+A('و ا ي')+' (vav, elif, ye). Kökünde illet harfi olmayan fiil <b>sahih</b>, olan <b>mu‘tel</b>dir.'],
+['tbl',['Grup','Tür','Örnek'],[['Sahih','<b>Sâlim</b>: hemze, illet ve aynı harf yok',A('كَتَبَ')+' yazdı'],['Sahih','<b>Mehmûz</b>: kökünde hemze',A('أَكَلَ')+' yedi, '+A('سَأَلَ')+' sordu'],['Sahih','<b>Muzâaf</b>: son iki harf aynı',A('مَدَّ')+' uzattı'],['Mu‘tel','<b>Misâl</b>: ilk harf illet',A('وَصَلَ')+' ulaştı'],['Mu‘tel','<b>Ecvef</b>: orta harf illet',A('قَالَ')+' dedi'],['Mu‘tel','<b>Nâkıs</b>: son harf illet',A('دَعَا')+' çağırdı'],['Mu‘tel','<b>Lefîf</b>: <b>iki</b> illet harfi',A('وَقَى')+' korudu, '+A('رَوَى')+' rivayet etti']]],
+['ipu','Hemzeli ve aynı harfli fiiller de <b>sahih</b> sayılır! Sadece و ا ي fiili mu‘tel yapar. İki illet harfi = <b>lefîf</b>.'],
+['h','Muzâri (şimdiki-geniş zaman): يَكْتُبُ'],
+['p','Önüne <b>muzâraat harfleri</b> gelir: '+A('أ ن ي ت')+' (“eneytu”).'],
+['tbl',['Zamir','Fiil'],[[A('هُوَ'),A('يَكْتُبُ')],[A('هِيَ'),A('تَكْتُبُ')],[A('هُمْ'),A('يَكْتُبُونَ')],[A('هُنَّ'),A('يَكْتُبْنَ')],[A('أَنْتَ'),A('تَكْتُبُ')],[A('أَنْتِ'),A('تَكْتُبِينَ')],[A('أَنْتُمْ'),A('تَكْتُبُونَ')],[A('أَنَا'),A('أَكْتُبُ')],[A('نَحْنُ'),A('نَكْتُبُ')]]],
+['dik','Muzâri olmayan fiili bulmak için başına bak: '+A('أ ن ي ت')+' ile başlamayan, ya da mazi kalıbında olan fiil (ör. '+A('كَتَبْنَا')+') muzâri değildir.'],
+['h','Bitişik nesne zamirleri (mansûb muttasıl)'],
+['tbl',['Kişi','Zamir','Örnek'],[['beni',A('ـنِي'),A('سَأَلَنِي')+' bana sordu'],['seni (e./d.)',A('ـكَ / ـكِ'),A('سَأَلَكَ')],['onu (e./d.)',A('ـهُ / ـهَا'),A('سَأَلَهُ')],['ikinizi / ikisini',A('ـكُمَا / ـهُمَا'),''],['sizi (e./d.)',A('ـكُمْ / ـكُنَّ'),''],['onları (e./d.)',A('ـهُمْ / ـهُنَّ'),''],['bizi',A('ـنَا'),A('سَأَلَنَا')]]],
+['p','Fiile nesne olarak bitişen zamirler; '+A('هُوَ')+', '+A('أَنْتَ')+' gibi ayrık zamirler bitişik nesne zamiri <b>değildir</b>.'],
+['h','Meslek sormak'],
+['p',A('مَا مِهْنَتُكَ؟')+' Mesleğin ne? (kadına: '+A('مَا مِهْنَتُكِ؟')+') — '+A('أَنَا مُهَنْدِسٌ')+' Ben mühendisim. '+A('طَبِيبٌ')+' doktor, '+A('مُمَرِّضَةٌ')+' hemşire.'],
+['cik',['Sahih fiil grubunda olan (sınavda çıktı)','İki illetli harf → lefîf','Bitişik nesne zamiri olan/olmayan (4 sınavda)','“Mesleğin ne?” → '+A('مَا مِهْنَتُكَ؟'),'Muzâri olmayan fiil · “Açtık” = '+A('فَتَحْنَا')]]
+],c:[['İllet harfleri','و ا ي'],['Sâlim','Hemze, illet, aynı harf yok'],['Mehmûz','Hemzeli (sahih)'],['Muzâaf','Son iki harf aynı (sahih)'],['Misâl','İlk harf illet'],['Ecvef','Orta harf illet'],['Nâkıs','Son harf illet'],['Lefîf','İki illet harfi'],['أ ن ي ت','Muzâraat harfleri'],['ـنِي','Beni']]},
+{t:'Arapçada İsimler',s:'Tekil, ikil, çoğul; i‘râb',b:[
+['h','İ‘râb (durumlar)'],
+['tbl',['Durum','Asıl işaret','Görevi'],[['Merfû','Ötre (damme) '+A('ـُ'),'Özne, mubteda, haber'],['Mansûb','Üstün (fetha) '+A('ـَ'),'Nesne (mef‘ûl)'],['Mecrûr','Esre (kesra) '+A('ـِ'),'Harf-i cerden sonra, tamlayan']]],
+['h','İkil (tesniye)'],
+['p','Tekil sözcüğe eklenir: merfû '+A('ـَانِ')+', mansûb ve mecrûr '+A('ـَيْنِ')+'. '+A('طَالِبٌ')+' → '+A('طَالِبَانِ / طَالِبَيْنِ')+'; '+A('طَالِبَةٌ')+' → '+A('طَالِبَتَانِ')+'.'],
+['h','Çoğullar'],
+['tbl',['Tür','Merfû','Mansûb / Mecrûr'],[['Düzenli eril çoğul (cem‘-i müzekker sâlim)',A('مُعَلِّمُونَ'),A('مُعَلِّمِينَ')],['Düzenli dişil çoğul (cem‘-i müennes sâlim)',A('مُعَلِّمَاتٌ'),A('مُعَلِّمَاتٍ')+' (mansûbu da <b>esre</b> ile!)'],['Kırık çoğul (cem‘-i teksîr)','Kalıp değişir',A('كِتَابٌ → كُتُبٌ')+', '+A('طَالِبٌ → طُلَّابٌ')+', '+A('وَلَدٌ → أَوْلَادٌ')]]],
+['krit','<b>Düzenli dişil çoğulun mansûbu da esre</b> ile olur: '+A('رَأَيْتُ الطَّالِبَاتِ')+'. Düzenli eril çoğulda fâil merfû ise işaret <b>vav</b>dır ('+A('ـُونَ')+').'],
+['dik','İkil olmayan kelimeyi ararken '+A('ـَانِ / ـَيْنِ')+' ekine bak; ama kökü “-ân” ile biten tekil kelimeler de var (ör. '+A('إِنْسَانٌ')+' insan, '+A('مَكَانٌ')+' yer).'],
+['cik',['Mansûb düzenli dişil çoğul (sınavda çıktı)','Düzenli çoğul olanı bul (3 sınavda)','İkil olmayan kelime (2 sınavda)','Tekil-çoğul eşleştirme hatası']]
+],c:[['Merfû','Ötre; özne'],['Mansûb','Üstün; nesne'],['Mecrûr','Esre; harf-i cer sonrası'],['İkil eki','ـَانِ / ـَيْنِ'],['Düzenli eril çoğul','ـُونَ / ـِينَ'],['Düzenli dişil çoğul','ـَاتٌ / ـَاتٍ'],['Kırık çoğul','كُتُبٌ, طُلَّابٌ'],['Mansûb dişil çoğul','Esre ile']]},
+{t:'Arapçada Fiil Cümlesi',s:'Fiil + fâil + mef‘ûl',b:[
+['h','Yapı'],
+['p','Fiil cümlesi <b>fiille başlar</b>: fiil + <b>fâil</b> (özne, merfû) + <b>mef‘ûl</b> (nesne, mansûb).'],
+['ar',[['كَتَبَ الطَّالِبُ الدَّرْسَ','Kesebe’t-tâlibu’d-derse','Öğrenci dersi yazdı'],['لَعِبَ الطُّلَّابُ فِي الْحَدِيقَةِ','Le‘ibe’t-tullâbu fi’l-hadîka','Öğrenciler bahçede oynadılar'],['يَجْلِسُ جَدُّهُمَا','Yeclisu ceddu-humâ','O ikisinin dedesi oturuyor']]],
+['krit','Fâil açık isimse fiil <b>tekil</b> kalır, yalnız <b>cinsiyette</b> uyar: '+A('جَاءَ الطُّلَّابُ')+', '+A('جَاءَتِ الطَّالِبَاتُ')+'. Fiil fâilden sonra gelirse sayıca da uyar.'],
+['h','Fâil ve mef‘ûlün i‘râbı'],
+['tbl',['Öğe','Durum','İşaret'],[['Fâil','Merfû','Damme; düzenli eril çoğulda <b>vav</b>, ikilde elif'],['Mef‘ûl','Mansûb','Fetha; düzenli dişil çoğulda kesra, ikil/eril çoğulda <b>ye</b>']]],
+['p','Mef‘ûl bitişik zamirse ya da vurgu gerekiyorsa <b>fâilden önce</b> gelebilir: '+A('سَأَلَنِي الْمُعَلِّمُ')+' Öğretmen bana sordu.'],
+['orn',A('أَذْهَبُ إِلَى غُرْفَتِي يَا أُمِّي')+' “Odama gidiyorum anne.”'],
+['cik',['“Öğrenciler bahçede oynadılar” Arapçası','“O ikisinin dedesi oturuyor”','Mef‘ûlün fâilden önce geldiği cümle','Kelime analizi: fâil merfû (vav ile, düzenli eril çoğul) / mef‘ûl mansûb (fetha)']]
+],c:[['Fâil','Özne, merfû'],['Mef‘ûl','Nesne, mansûb'],['جَاءَ الطُّلَّابُ','Fiil tekil kalır'],['جَاءَتِ الطَّالِبَاتُ','Cinsiyette uyum'],['سَأَلَنِي الْمُعَلِّمُ','Nesne önce']]},
+{t:'Arapçada İsim Cümlesi',s:'Mubteda, haber, harf-i cerler, yer zarfları',b:[
+['h','Yapı'],
+['p','İsim cümlesi isimle başlar: <b>mubteda</b> (özne; merfû, genelde <b>marife</b>) + <b>haber</b> (yüklem; merfû). Mubteda ve haber <b>cinsiyet ve sayıca uyumludur</b>.'],
+['ar',[['الطَّالِبُ مُجْتَهِدٌ','et-Tâlibu muctehidun','Öğrenci çalışkandır'],['الطَّالِبَتَانِ مُجْتَهِدَتَانِ','','İki kız öğrenci çalışkandır'],['مَرْيَمُ طَبِيبَةٌ','Meryemu tabîbe','Meryem doktordur']]],
+['dik','“Mubteda tekilse haberin tekil olma zorunluluğu yoktur” → <b>yanlış</b>. Uyum şarttır.'],
+['h','Haber çeşitleri'],
+['grid3',[['Müfred','Tek kelime: '+A('الْبَيْتُ كَبِيرٌ')],['Cümle','İsim veya fiil cümlesi: '+A('الْوَلَدُ يَلْعَبُ')],['Şibh-i cümle','Cer-mecrur veya zarf: '+A('الْكِتَابُ عَلَى الْمَكْتَبِ')]]],
+['p','<b>Haberin mubtedadan önce gelmesi</b>: mubteda nekire, haber şibh-i cümle ise haber önce gelir: '+A('فِي الْبَيْتِ رَجُلٌ')+' Evde bir adam var. '+A('عَلَى الشَّجَرَةِ عُصْفُورٌ')+' Ağacın üstünde bir serçe var.'],
+['h','Harf-i cerler (sonraki ismi mecrûr yapar)'],
+['ar',[['فِي','fî','içinde'],['مِنْ','min','-den'],['إِلَى','ilâ','-e doğru'],['عَلَى','alâ','üzerinde'],['عَنْ','an','hakkında, -den'],['لِـ','li','için, -in (aidiyet, sebep)'],['بِـ','bi','ile'],['كَـ','ke','gibi']]],
+['h','Yer zarfları'],
+['ar',[['فَوْقَ','fevka','üstünde'],['تَحْتَ','tahte','altında'],['أَمَامَ','emâme','önünde'],['خَلْفَ','halfe','arkasında'],['بَيْنَ','beyne','arasında'],['عِنْدَ','inde','yanında'],['يَمِينَ','yemîne','sağında'],['يَسَارَ','yesâre','solunda']]],
+['ipu','<b>Aidiyet ve sebep</b> → '+A('لِـ')+'. <b>Üstünde</b> → '+A('فَوْقَ')+' (zarf) veya '+A('عَلَى')+' (harf-i cer). Zarflar mansûbdur, sonraki isim tamlama ile mecrûr olur.'],
+['cik',['Yer zarfı hangisi (3 sınavda)','Aidiyet ve sebep bildiren harf-i cer → لِـ','“Üstünde” → فَوْقَ','Mubteda-haber uyumu (yanlış ifade) · Mubteda kullanımı yanlış olan cümle','“Ağacın üstünde bir serçe var”']]
+],c:[['Mubteda','Özne, merfû, marife'],['Haber','Yüklem, merfû, uyumlu'],['Şibh-i cümle','Cer-mecrur / zarf'],['فِي الْبَيْتِ رَجُلٌ','Haber önce'],['لِـ','Aidiyet, sebep'],['فَوْقَ','Üstünde'],['تَحْتَ','Altında'],['أَمَامَ','Önünde'],['خَلْفَ','Arkasında']]}
+],
+cmp:[
+['Sahih / mu‘tel','Sahih','İllet harfi yok (sâlim, mehmûz, muzâaf)','Mu‘tel','و ا ي var (misâl, ecvef, nâkıs, lefîf)',''],
+['Misâl / ecvef / nâkıs','Misâl-ecvef','İlk / orta harf illet','Nâkıs-lefîf','Son harf / iki harf illet',''],
+['Mazi / muzâri','Mazi','كَتَبَ, geçmiş','Muzâri','يَكْتُبُ, أ ن ي ت ile başlar',''],
+['Ayrık / bitişik zamir','Ayrık (merfû)','هُوَ أَنْتَ أَنَا','Bitişik nesne (mansûb)','ـهُ ـكَ ـنِي',''],
+['Eril / dişil düzenli çoğul','Eril','ـُونَ / ـِينَ','Dişil','ـَاتٌ / ـَاتٍ (mansûb da esre)',''],
+['Fâil / mef‘ûl','Fâil','Merfû','Mef‘ûl','Mansûb',''],
+['Fiil / isim cümlesi','Fiil cümlesi','Fiil önce; fiil tekil kalır','İsim cümlesi','Mubteda + haber; tam uyum',''],
+['عَلَى / فَوْقَ','عَلَى','Harf-i cer: üzerinde','فَوْقَ','Zarf: üstünde','']
+],
+q:[
+[1,'“Yazdı” fiilinin 3. tekil dişil hali hangisidir?',['كَتَبَ','كَتَبَتْ','كَتَبْتُ','كَتَبْنَ','كَتَبَا'],1,'هِيَ كَتَبَتْ.'],
+[1,'Sadece dişil çoğula özgü ayrık zamir hangisidir?',['هُمْ','هُمَا','هُنَّ','أَنْتُمْ','نَحْنُ'],2,'هُنَّ.'],
+[1,'Arapçada kaç ayrık özne zamiri vardır?',['6','8','12','14','16'],3,'14.'],
+[1,'Yapısı eril olup dişil kullanılan kelime hangisidir?',['مُعَلِّمَةٌ','شَمْسٌ','طَالِبٌ','كِتَابٌ','قَلَمٌ'],1,'Semâî müennes.'],
+[1,'Hangi zamir-fiil eşleşmesi doğrudur?',['نَحْنُ كَتَبْتُ','أَنْتِ كَتَبْتَ','هُمْ كَتَبُوا','هِيَ كَتَبَ','أَنَا كَتَبْنَا'],2,'هُمْ كَتَبُوا.'],
+[2,'Hangisi sahih fiil grubundadır?',['قَالَ','دَعَا','وَصَلَ','سَأَلَ','وَقَى'],3,'Mehmûz da sahihtir.'],
+[2,'Kökünde iki illet harfi olan fiile ne denir?',['Misâl','Ecvef','Nâkıs','Lefîf','Muzâaf'],3,'Lefîf.'],
+[2,'Hangisi bitişik nesne zamiridir?',['هُوَ','أَنَا','ـنِي','أَنْتَ','هُمْ'],2,'ـنِي = beni.'],
+[2,'“Mesleğin ne?” (erkeğe) Arapçası hangisidir?',['مَا اسْمُكَ؟','مَا مِهْنَتُكَ؟','كَيْفَ الْحَالُ؟','مِنْ أَيْنَ أَنْتَ؟','هَلْ أَنْتَ طَالِبٌ؟'],1,'Mihne = meslek.'],
+[2,'Hangisi muzâri fiil değildir?',['يَكْتُبُ','تَكْتُبِينَ','نَكْتُبُ','كَتَبْنَا','أَكْتُبُ'],3,'كَتَبْنَا mazidir.'],
+[3,'Mansûb düzenli dişil çoğul hangisidir?',['مُعَلِّمَاتٌ','مُعَلِّمَاتٍ','مُعَلِّمُونَ','مُعَلِّمِينَ','مُعَلِّمَتَانِ'],1,'Mansûbu da esreyle.'],
+[3,'Hangisi düzenli eril çoğuldur?',['كُتُبٌ','طُلَّابٌ','مُسْلِمُونَ','أَوْلَادٌ','طَالِبَتَانِ'],2,'ـُونَ eki.'],
+[3,'Hangisi ikil değildir?',['طَالِبَانِ','بَيْتَيْنِ','إِنْسَانٌ','مُعَلِّمَتَانِ','وَلَدَانِ'],2,'إِنْسَانٌ tekildir.'],
+[3,'Kırık çoğul hangisidir?',['مُعَلِّمُونَ','كُتُبٌ','طَالِبَاتٌ','وَلَدَانِ','مُسْلِمِينَ'],1,'كِتَابٌ → كُتُبٌ.'],
+[4,'Fiil cümlesinde fâilin durumu nedir?',['Mansûb','Merfû','Mecrûr','Meczûm','Mebnî'],1,'Fâil merfûdur.'],
+[4,'“Öğrenciler bahçede oynadılar” hangisidir?',['لَعِبُوا الطُّلَّابُ فِي الْحَدِيقَةِ','لَعِبَ الطُّلَّابُ فِي الْحَدِيقَةِ','الطُّلَّابُ لَعِبَ فِي الْحَدِيقَةِ','يَلْعَبُ الطُّلَّابُ الْحَدِيقَةَ','لَعِبَتِ الطُّلَّابُ'],1,'Fiil önde tekil kalır.'],
+[4,'Hangi cümlede mef‘ûl fâilden önce gelmiştir?',['كَتَبَ الطَّالِبُ الدَّرْسَ','سَأَلَنِي الْمُعَلِّمُ','ذَهَبَ الْوَلَدُ','الطَّالِبُ مُجْتَهِدٌ','جَاءَ الطُّلَّابُ'],1,'Bitişik zamir nesne önde.'],
+[5,'Aidiyet ve sebep bildiren harf-i cer hangisidir?',['فِي','عَنْ','لِـ','مِنْ','كَـ'],2,'لِـ.'],
+[5,'“Üstünde” anlamındaki zarf hangisidir?',['تَحْتَ','فَوْقَ','أَمَامَ','خَلْفَ','بَيْنَ'],1,'فَوْقَ.'],
+[5,'Mubteda-haber uyumu için hangisi söylenemez?',['Mubteda merfûdur','Haber merfûdur','Cinsiyette uyarlar','Mubteda tekilse haberin tekil olması gerekmez','Sayıda uyarlar'],3,'Uyum şarttır.'],
+[5,'“Evde bir adam var” hangisidir?',['الرَّجُلُ فِي الْبَيْتِ','فِي الْبَيْتِ رَجُلٌ','رَجُلٌ الْبَيْتُ','الْبَيْتُ رَجُلٌ','فِي رَجُلٍ بَيْتٌ'],1,'Nekire mubteda, haber önce.']
+],
+freq:[['Yer zarfı',4,5],['Bitişik nesne zamiri (olan / olmayan)',4,2],['“Yazdı” 3. tekil dişil',3,1],['Düzenli çoğul',3,3],['Zamir-fiil eşleştirme',2,1],['İkil olmayan kelime',2,3],['Dişil olmayan kelime',2,1],['Arapça cümle karşılığı',4,4],['Sahih fiil / illetli harf',2,2],['Mubteda-haber uyumu',2,5],['Harf-i cer anlamları',2,5],['Muzâri olmayan fiil',1,2]],
+strat:'Arapça sorularının çoğu <mark>şıklarda Arapça kelime</mark> şeklinde: zamir-fiil çekimi, bitişik zamirler, düzenli çoğullar, ikiller, yer zarfları ve harf-i cerler. Not: Arapça sınav PDF’lerinde Arap harfleri bozuk çıktığı için cevap şıklarını okuyamadım; konuları soru köklerinden çıkardım.',
+son:[['Ünite 1',['14 zamir; هُنَّ ve أَنْتُنَّ sadece dişil çoğul','كَتَبَتْ = o (kadın) yazdı','Tâ merbûta dişil; şems, dâr semâî müennes']],['Ünite 2',['İllet harfleri و ا ي · Lefîf = iki illet','Mehmûz ve muzâaf da sahih','Muzâraat harfleri أ ن ي ت · ـنِي beni']],['Ünite 3',['İkil ـَانِ / ـَيْنِ','Eril çoğul ـُونَ / ـِينَ','Dişil çoğul ـَاتٌ, mansûbu ـَاتٍ']],['Ünite 4',['Fiil + fâil (merfû) + mef‘ûl (mansûb)','Fiil önde tekil kalır, cinsiyette uyar']],['Ünite 5',['Mubteda + haber merfû, tam uyum','Nekire mubtedada haber önce: فِي الْبَيْتِ رَجُلٌ','لِـ aidiyet · فَوْقَ üstünde · تَحْتَ altında']]]
+});
+const PLAN=[['1. adım','Ünitenin özetini oku; “Sınavda çıkar” ve yeşil “Sınavda çıktı” kutularına özellikle bak.'],['2. adım','Kavram kartlarını çevir, sonra <b>Ezber</b> sekmesinde bildiklerini ele.'],['3. adım','O ünitenin <b>Test</b>ini çöz; yanlışların otomatik olarak <b>Yanlışlarım</b>’a gider.'],['Akşam','Gün içindeki yanlışlarını tekrar çöz, “Karıştırılanlar”a göz at.'],['Sınav sabahı','Her dersin <b>Son Gün</b> ve <b>Çıkmış Konular</b> sayfalarına bak.']];
+
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const L="ABCDE";
+const store={get(k,d){try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+const BOX={krit:'Sınavda çıkar',ipu:'Hafıza ipucu',orn:'Örnek',dik:'Dikkat, tuzak',cik:'Sınavda çıktı'};
+function blk(b){
+ const [t,a,x,y]=b;
+ if(BOX[t])return `<div class="box ${t}"><span class="tag">${BOX[t]}</span>${Array.isArray(a)?`<ul class="l">${a.map(i=>`<li>${i}</li>`).join('')}</ul>`:`<p>${a}</p>`}</div>`;
+ switch(t){
+ case 'p':return `<p>${a}</p>`;
+ case 'list':return `<ul class="l">${a.map(i=>`<li>${i}</li>`).join('')}</ul>`;
+ case 'grid':return `<div class="grid2">${a.map(g=>`<div class="tile"${g[2]?' style="border:2px solid var(--bord)"':''}><h4>${g[0]}</h4><small>${g[1]}</small></div>`).join('')}</div>`;
+ case 'grid3':return `<div class="grid3">${a.map(g=>`<div class="tile"><h4>${g[0]}</h4><small>${g[1]}</small></div>`).join('')}</div>`;
+ case 'flow':return `<div class="flow">${a.map((s,i)=>`<div class="step"><div class="dot${i===a.length-1?' y':''}">${i+1}</div><div><b>${s[0]}</b><span>${s[1]}</span></div></div>`).join('')}</div>`;
+ case 'tl':return `<div class="tl">${a.map(s=>`<div><b>${s[0]}</b><br>${s[1]}</div>`).join('')}</div>`;
+ case 'vs':return `<div class="vs"><div class="hd">${a}</div><div><h4>${x[0]}</h4><small>${x[1]}</small></div><div><h4>${y[0]}</h4><small>${y[1]}</small></div></div>`;
+ case 'tbl':return `<table class="t"><tr>${a.map(h=>`<th>${h}</th>`).join('')}</tr>${x.map(r=>`<tr>${r.map(c=>`<td>${c}</td>`).join('')}</tr>`).join('')}</table>`;
+ case 'pyr':return `<div class="pyr">${a.map((s,i)=>`<div style="width:${Math.round(36+64*i/Math.max(1,a.length-1))}%">${s[0]}<small>${s[1]||''}</small></div>`).join('')}</div>`;
+ case 'big':return `<div class="big-n">${a.map(s=>`<div><b>${s[0]}</b><span>${s[1]}</span></div>`).join('')}</div>`;
+ case 'ar':return `<div class="arc">${a.map(s=>`<div><span class="ar">${s[0]}</span><i>${s[1]}</i><small>${s[2]||''}</small></div>`).join('')}</div>`;
+ case 'card':return `<div class="card">${x?`<h4 style="margin:0 0 6px;font:700 17px Archivo,sans-serif">${x}</h4>`:''}${a}</div>`;
+ }
+ return '';
+}
+function unitHTML(c,n,u){
+ let h='',open=false;
+ u.b.forEach(b=>{if(b[0]==='h'){if(open)h+='</div>';h+=`<div class="sec"><h3>${b[1]}</h3>`;open=true}else{if(!open){h+='<div class="sec">';open=true}h+=blk(b)}});
+ if(open)h+='</div>';
+ if(u.c&&u.c.length)h+=`<div class="sec"><h3>Kavram kartları</h3><p style="color:var(--mut);font-size:15px">Kartlara dokun, arkası dönsün.</p><div class="flips">${u.c.map(f=>`<button class="flip"><div class="in"><div class="f">${f[0]}</div><div class="b">${f[1]}</div></div></button>`).join('')}</div></div>`;
+ return `<section class="view" id="v-${c.k}-u${n}"><div class="hero"><div class="wrap"><div class="k">Ünite ${n}</div><h2>${u.t}</h2><p>${u.s||''}</p></div></div><div class="wrap"><div class="ucols">${h}</div><div class="donebtn"><button data-done="${c.k}-u${n}">Bu üniteyi bitirdim</button></div></div></section>`;
+}
+const holder=document.getElementById('gen');
+C.forEach(c=>{
+ let s=c.u.map((u,i)=>unitHTML(c,i+1,u)).join('');
+ const hero=(id,t,p)=>`<section class="view" id="v-${c.k}-${id}"><div class="hero"><div class="wrap"><div class="k">${esc(c.n)}</div><h2>${t}</h2><p>${p}</p></div></div><div class="wrap">`;
+ s+=hero('karis','Karıştırılanlar','Sınavda birbirinin yerine konan kavramlar, yan yana.')+`<div class="ucols">${(c.cmp||[]).map(x=>`<div class="cmp sec" style="margin-top:0;padding-top:0"><h4>${x[0]}</h4><div class="g"><div><b>${x[1]}</b>${x[2]}</div><div><b>${x[3]}</b>${x[4]}</div></div>${x[5]?`<div class="k">${x[5]}</div>`:''}</div>`).join('')}</div></div></section>`;
+ s+=hero('ezber','Ezber kartları','Kartı çevir. Bildiysen “Bildim”, bilmediysen “Tekrar”. Bilmediklerin sona eklenir, bitene kadar döner.')+`<div class="ez" data-c="${c.k}"></div></div></section>`;
+ s+=hero('test','Test','Şıkka dokun; doğru mu yanlış mı hemen gör. Yanlışların “Yanlışlarım” sekmesine kaydedilir.')+`<div class="filt" data-c="${c.k}"><button data-f="all" class="on">Hepsi</button>${c.u.map((_,i)=>`<button data-f="${i+1}">Ünite ${i+1}</button>`).join('')}</div><div class="qs" data-c="${c.k}"></div><div class="score"><span class="sc" data-c="${c.k}"></span><button class="reset" data-c="${c.k}">Baştan</button></div></div></section>`;
+ s+=hero('yanlis','Yanlışlarım','Testte yanlış yaptığın sorular burada birikir. Doğru bilince listeden çıkar.')+`<div class="qs" data-w="${c.k}"></div></div></section>`;
+ if(c.freq)s+=hero('cikmis','Çıkmış konular','Son ara sınavlarda neler, kaç kez soruldu?')+`<div class="ucols"><div class="sec" style="margin-top:0"><h3>Kaç sınavda soruldu? (${c.nx||5} sınav)</h3>${c.freq.map(([t,n,u])=>`<div style="margin:9px 0"><div style="display:flex;justify-content:space-between;gap:10px;font-size:15px"><span>${t} <span style="color:var(--mut);font-size:13px">Ü${u}</span></span><b style="white-space:nowrap">${n}/${c.nx||5}</b></div><div style="height:10px;border-radius:99px;background:var(--line);margin-top:4px;overflow:hidden"><i style="display:block;height:100%;width:${n/(c.nx||5)*100}%;border-radius:99px;background:${n>=4?'var(--bord)':n===3?'color-mix(in srgb,var(--bord) 55%,#fff)':'var(--saf)'}"></i></div></div>`).join('')}<p style="font-size:14px;color:var(--mut);margin-top:8px">Aynı sınavda bir konudan iki soru gelse de 1 sayıldı.</p></div>${c.strat?blk(['krit',c.strat]):''}</div></div></section>`;
+ if(c.son)s+=hero('songun','Son gün','Sınav sabahı 15 dakikada göz gezdir.')+`<div class="ucols">${c.son.map(([t,a])=>`<div class="sec" style="margin-top:0"><h3>${t}</h3><ul class="l">${a.map(i=>`<li>${i}</li>`).join('')}</ul></div>`).join('')}</div></div></section>`;
+ holder.insertAdjacentHTML('beforeend',s);
+});
+/* test */
+const ans={},filt={};C.forEach(c=>{ans[c.k]={};filt[c.k]='all'});
+let wrong=store.get('il-wrong',{});
+function ordr(q,i,k){const n=q[2].length,rest=[...Array(n).keys()].filter(j=>j!==q[3]),p=(i*7+k.length*3+3)%n;rest.splice(p,0,q[3]);return rest}
+function qHTML(k,q,i,n,A){return `<div class="q${A[i]!=null?' done':''}" data-i="${i}" data-k="${k}"><div class="n">Soru ${n} · Ünite ${q[0]}</div><h4>${esc(q[1])}</h4>${ordr(q,i,k).map((j,p)=>{let cl='';if(A[i]!=null){if(j===q[3])cl=' dogru';else if(j===A[i])cl=' yanlis'}return `<button class="opt${cl}" data-j="${j}"${A[i]!=null?' disabled':''}>${L[p]}) ${esc(q[2][j])}</button>`}).join('')}<div class="exp">${A[i]===q[3]?'<b>Doğru!</b> ':A[i]!=null?'<b>Doğru cevap '+L[ordr(q,i,k).indexOf(q[3])]+'.</b> ':''}${esc(q[4])}</div></div>`}
+const wans={};
+function renderQ(k){
+ const c=C.find(x=>x.k===k),box=document.querySelector(`.qs[data-c="${k}"]`),sc=document.querySelector(`.sc[data-c="${k}"]`),A=ans[k],f=filt[k];
+ const list=c.q.map((q,i)=>[q,i]).filter(([q])=>f==='all'||String(q[0])===f);
+ box.innerHTML=list.map(([q,i],n)=>qHTML(k,q,i,n+1,A)).join('');
+ const done=list.filter(([,i])=>A[i]!=null),ok=done.filter(([q,i])=>A[i]===q[3]).length;
+ sc.textContent=`${ok} / ${done.length} doğru · ${list.length} soru`;
+}
+function renderW(k){
+ const c=C.find(x=>x.k===k),box=document.querySelector(`.qs[data-w="${k}"]`),W=wrong[k]||[];wans[k]=wans[k]||{};
+ box.innerHTML=W.length?W.filter(i=>c.q[i]).map((i,n)=>qHTML(k,c.q[i],i,n+1,wans[k])).join(''):'<p class="empty">Henüz yanlışın yok. Testi çözdükçe yanlış yaptığın sorular buraya gelir.</p>';
+}
+document.addEventListener('click',e=>{
+ const o=e.target.closest('.opt');
+ if(o){const qd=o.closest('.q'),k=qd.dataset.k,i=+qd.dataset.i,inW=!!o.closest('[data-w]'),A=inW?wans[k]:ans[k];if(A[i]!=null)return;A[i]=+o.dataset.j;const q=C.find(x=>x.k===k).q[i];
+  let W=wrong[k]||[];if(A[i]!==q[3]){if(!W.includes(i))W.push(i)}else if(inW){W=W.filter(x=>x!==i)}wrong[k]=W;store.set('il-wrong',wrong);
+  if(inW){const tmp=document.createElement('div');tmp.innerHTML=qHTML(k,q,i,qd.querySelector('.n').textContent.match(/\d+/)[0],A);qd.replaceWith(tmp.firstChild)}else renderQ(k);paint();return}
+ const fb=e.target.closest('.filt button');
+ if(fb){const k=fb.parentElement.dataset.c;filt[k]=fb.dataset.f;fb.parentElement.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===fb));renderQ(k);return}
+ const r=e.target.closest('.reset');
+ if(r){const k=r.dataset.c;ans[k]={};renderQ(k);window.scrollTo(0,0);return}
+ const fl=e.target.closest('.flip');if(fl){fl.classList.toggle('on');return}
+ const ez=e.target.closest('[data-ez]');if(ez){ezAct(ez.closest('.ez').dataset.c,ez.dataset.ez)}
+});
+C.forEach(c=>renderQ(c.k));
+/* ezber */
+const deck=k=>{const c=C.find(x=>x.k===k);const d=[];c.u.forEach((u,i)=>(u.c||[]).forEach(f=>d.push([f[0],f[1],i+1])));(c.cmp||[]).forEach(x=>d.push([x[0]+'<br><small style="font-weight:500;opacity:.85">'+x[1]+' / '+x[3]+'</small>',`<b>${x[1]}:</b> ${x[2]}<br><br><b>${x[3]}:</b> ${x[4]}`,0]));return d};
+let known=store.get('il-known',{});const ezs={};
+function ezInit(k){const d=deck(k),K=known[k]||[];ezs[k]={q:d.map((_,i)=>i).filter(i=>!K.includes(i)),flip:false};}
+function ezRender(k){
+ const el=document.querySelector(`.ez[data-c="${k}"]`);if(!el)return;if(!ezs[k])ezInit(k);
+ const d=deck(k),s=ezs[k],K=known[k]||[],pct=Math.round(K.length/d.length*100);
+ if(!s.q.length){el.innerHTML=`<div class="ezinfo"><span>${K.length}/${d.length} kart biliniyor</span><span>%${pct}</span></div><div class="ezbar"><i style="width:${pct}%"></i></div><p class="empty"><b>Tebrikler, hepsini bildin!</b><br>Baştan almak istersen sıfırla.</p><div class="ezbtns"><button class="ezno" data-ez="reset" style="grid-column:1/-1">Kartları sıfırla</button></div>`;return}
+ const card=d[s.q[0]];
+ el.innerHTML=`<div class="ezinfo"><span>${K.length}/${d.length} kart biliniyor · sırada ${s.q.length}</span><span>${card[2]?'Ünite '+card[2]:'Karıştırılanlar'}</span></div><div class="ezbar"><i style="width:${pct}%"></i></div><div style="height:12px"></div><button class="ezcard${s.flip?' bk':''}" data-ez="flip">${s.flip?card[1]:card[0]}</button><div class="ezbtns"><button class="ezno" data-ez="no">↻ Tekrar</button><button class="ezyes" data-ez="yes">✓ Bildim</button></div><p style="text-align:center;margin-top:12px"><button class="btn" data-ez="reset">Sıfırla</button></p>`;
+}
+function ezAct(k,a){const s=ezs[k];
+ if(a==='flip')s.flip=!s.flip;
+ else if(a==='yes'){const i=s.q.shift();known[k]=[...(known[k]||[]),i];store.set('il-known',known);s.flip=false}
+ else if(a==='no'){const i=s.q.shift();s.q.splice(Math.min(3,s.q.length),0,i);s.flip=false}
+ else if(a==='reset'){known[k]=[];store.set('il-known',known);ezInit(k)}
+ ezRender(k)}
+/* ilerleme ve yönlendirme */
+let done=store.get('il-done',{});
+const cnt=k=>C.find(x=>x.k===k).u.filter((_,i)=>done[k+'-u'+(i+1)]).length;
+const TOT=C.reduce((a,c)=>a+c.u.length,0);
+function paintDone(){
+ document.querySelectorAll('[data-done]').forEach(b=>{const d=!!done[b.dataset.done];b.classList.toggle('ok',d);b.textContent=d?'✓ Bitirdim (geri al)':'Bu üniteyi bitirdim'});
+ document.getElementById('courses').innerHTML=C.map(c=>{const n=cnt(c.k);return `<a class="course" style="background:${c.col}" href="#${c.k}-u1"><span class="day">${esc(c.day)}</span><b>${esc(c.n)}</b><span class="code">${esc(c.code)} · ${c.u.map((u,i)=>(i+1)+'. '+u.t).join(' · ')}</span><div class="bar"><i style="width:${n/c.u.length*100}%"></i></div><div class="pc">${n}/${c.u.length} ünite bitti${(wrong[c.k]||[]).length?' · '+wrong[c.k].length+' yanlış bekliyor':''}</div></a>`}).join('');
+ document.getElementById('dots').innerHTML=C.map(c=>`<span style="background:${c.col}"></span>`).join('');
+ paint();
+}
+document.querySelectorAll('[data-done]').forEach(b=>b.addEventListener('click',()=>{const u=b.dataset.done;done[u]=!done[u];store.set('il-done',done);paintDone()}));
+let cur='home';
+function paint(){
+ const v=cur,k=v==='home'?'home':v.split('-')[0],c=C.find(x=>x.k===k);
+ document.body.dataset.c=k;
+ const tabs=document.getElementById('tabs');
+ if(!c){document.getElementById('htitle').textContent='İlahiyat Cep Kitabı';document.getElementById('hleft').innerHTML='';document.getElementById('prog').textContent=`${C.reduce((a,x)=>a+cnt(x.k),0)}/${TOT} ünite`;tabs.innerHTML='';return}
+ document.getElementById('htitle').textContent=c.s;
+ document.getElementById('hleft').innerHTML='<a class="back" href="#home">← Dersler</a>';
+ document.getElementById('prog').textContent=`${cnt(k)}/${c.u.length}`;
+ const nw=(wrong[k]||[]).length;
+ const T=[...c.u.map((_,i)=>['u'+(i+1),'Ünite '+(i+1)]),['karis','Karıştırılanlar'],['ezber','Ezber'],['test','Test'],['yanlis','Yanlışlarım'+(nw?' ('+nw+')':'')],['cikmis','Çıkmış Konular'],['songun','Son Gün']].filter(([id])=>document.getElementById('v-'+k+'-'+id));
+ tabs.innerHTML=T.map(([id,t])=>{const vid=k+'-'+id;return `<a href="#${vid}" class="${vid===v?'on':''}${done[vid]?' done':''}"><i class="ok"></i>${t}</a>`}).join('');
+ const on=tabs.querySelector('.on');if(on)on.scrollIntoView({inline:'center',block:'nearest'});
+}
+function show(){
+ let v=decodeURIComponent((location.hash||'#home').slice(1));
+ if(C.some(c=>c.k===v))v=v+'-u1';
+ if(!document.getElementById('v-'+v))v='home';
+ cur=v;
+ document.querySelectorAll('section.view').forEach(s=>s.classList.toggle('on',s.id==='v-'+v));
+ const k=v.split('-')[0];if(v.endsWith('-ezber'))ezRender(k);if(v.endsWith('-yanlis'))renderW(k);
+ paint();window.scrollTo(0,0);
+}
+document.getElementById('plan').innerHTML=(typeof PLAN!=='undefined'?PLAN:[]).map(([d,t])=>`<div><b>${d}</b><span>${t}</span></div>`).join('');
+window.addEventListener('hashchange',show);
+show();paintDone();
+
+}
+</script>
+<script>if("serviceWorker"in navigator)navigator.serviceWorker.register("sw.js").catch(()=>{})</script>
+</body>
+</html>
